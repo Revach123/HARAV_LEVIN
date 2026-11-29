@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "upcoming": [
   {
    "id": 10358,
@@ -753,29 +753,6 @@
     }
    ],
    "chp_number": ""
-  },
-  {
-   "chp_number": "44528798375",
-   "company_name": "נורסטאר החזקות",
-   "draft_no": null,
-   "draft_title": null,
-   "id": 10430,
-   "is_new_company": false,
-   "link_presentation": null,
-   "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1781957",
-   "maya_report_id": 1781957,
-   "new_company_type": null,
-   "securities": [
-    {
-     "maalot_rating": null,
-     "midroog_rating": null,
-     "name": "",
-     "security_type": "אג\"ח להמרה"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-11-25"
   }
  ],
  "open": [
@@ -805,33 +782,6 @@
    ],
    "carried": true,
    "last_seen": "2026-11-26"
-  },
-  {
-   "begins_at": "2026-11-25T10:00:00",
-   "chp_number": "513765859",
-   "ends_at": "2026-11-25T17:00:00",
-   "interest": 0.18,
-   "is_new_company": false,
-   "is_variable_interest": false,
-   "issuer_id": 1349,
-   "issuer_name": "רבוע כחול נדל\"ן",
-   "link_offer_report": "https://maya.tase.co.il/he/reports/1783548",
-   "offer_number": 1247196,
-   "offer_type": "ריבית",
-   "offering_type": "הצעה אחידה",
-   "price_per_unit": 1000,
-   "securities": [
-    {
-     "linkage_type": "ללא",
-     "maalot_rating": "ilA-1+",
-     "midroog_rating": null,
-     "security_id": null,
-     "security_name": "נע\"מ 3",
-     "security_type": "ני\"ע מסחריים"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-11-25"
   },
   {
    "begins_at": "2026-11-26T08:30:00",
@@ -872,13 +822,6 @@
   {
    "chp_number": "2352046",
    "name": "אג'לן",
-   "statuses": [
-    "הנפקה עתידית"
-   ]
-  },
-  {
-   "chp_number": "44528798375",
-   "name": "נורסטאר החזקות",
    "statuses": [
     "הנפקה עתידית"
    ]
@@ -944,13 +887,6 @@
    "name": "גבאי קבוצה",
    "statuses": [
     "הנפקה עתידית"
-   ]
-  },
-  {
-   "chp_number": "513765859",
-   "name": "רבוע כחול נדל\"ן",
-   "statuses": [
-    "בהנפקה"
    ]
   },
   {
