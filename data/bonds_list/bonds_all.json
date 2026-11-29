@@ -869,7 +869,7 @@
    "listed_first_seen": "2026-10-29",
    "midroog_rating": "",
    "maalot_rating": "",
-   "ytm_gross": 9.87,
+   "ytm_gross": 9.88,
    "interest_frequency": 2,
    "list": "כללי+פרטי"
   },
@@ -3392,7 +3392,7 @@
    "listed_first_seen": "2026-10-29",
    "midroog_rating": "Baa1.il",
    "maalot_rating": "",
-   "ytm_gross": 6.27,
+   "ytm_gross": 6.26,
    "interest_frequency": 2,
    "list": "כללי+פרטי"
   },
@@ -9132,7 +9132,7 @@
    "is_tradable": true,
    "first_seen": "2026-10-08",
    "listed_first_seen": "2026-10-29",
-   "midroog_rating": "Baa2.il",
+   "midroog_rating": "Baa1.il",
    "maalot_rating": "",
    "ytm_gross": "",
    "interest_frequency": "",
@@ -9250,7 +9250,7 @@
    "listed_first_seen": "2026-10-29",
    "midroog_rating": "Aa2.il",
    "maalot_rating": "ilAA",
-   "ytm_gross": 3.24,
+   "ytm_gross": 3.25,
    "interest_frequency": 2,
    "list": "כללי+פרטי"
   },
@@ -10584,7 +10584,7 @@
    "listed_first_seen": "2026-10-29",
    "midroog_rating": "",
    "maalot_rating": "ilA+",
-   "ytm_gross": 1.66,
+   "ytm_gross": 1.64,
    "interest_frequency": 2,
    "list": "כללי+פרטי"
   },
