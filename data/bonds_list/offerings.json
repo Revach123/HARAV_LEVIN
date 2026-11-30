@@ -23,15 +23,15 @@
    "chp_number": "520034380"
   },
   {
-   "id": 10444,
-   "maya_report_id": 1783522,
+   "id": 10463,
+   "maya_report_id": 1785551,
    "company_name": "אדגר השקעות",
    "is_new_company": false,
    "new_company_type": null,
    "draft_no": null,
    "draft_title": null,
    "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1783522",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1785551",
    "link_presentation": null,
    "securities": [
     {
@@ -889,6 +889,29 @@
    ],
    "carried": true,
    "last_seen": "2026-11-29"
+  },
+  {
+   "chp_number": "520035171",
+   "company_name": "אדגר השקעות",
+   "draft_no": null,
+   "draft_title": null,
+   "id": 10444,
+   "is_new_company": false,
+   "link_presentation": null,
+   "link_prospectus": null,
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1783522",
+   "maya_report_id": 1783522,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": "A2.il",
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-11-30"
   },
   {
    "chp_number": "517352274",
