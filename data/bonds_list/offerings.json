@@ -335,6 +335,27 @@
    "chp_number": "511809071"
   },
   {
+   "id": 10462,
+   "maya_report_id": 1785183,
+   "company_name": "סנילביץ'",
+   "is_new_company": true,
+   "new_company_type": "חברת אג\"ח חדשה",
+   "draft_no": null,
+   "draft_title": "תשקיף להשלמה",
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1785183",
+   "link_trust_indenture": null,
+   "link_presentation": null,
+   "securities": [
+    {
+     "security_type": "אג\"ח",
+     "name": "",
+     "maalot_rating": null,
+     "midroog_rating": null
+    }
+   ],
+   "chp_number": ""
+  },
+  {
    "id": 10121,
    "maya_report_id": 1747128,
    "company_name": "יסודות איתנים",
@@ -539,7 +560,7 @@
      "security_type": "אג\"ח",
      "name": "",
      "maalot_rating": null,
-     "midroog_rating": "Aaa.il"
+     "midroog_rating": null
     }
    ],
    "chp_number": "517207239"
@@ -721,14 +742,14 @@
    "draft_no": 1,
    "draft_title": "טיוטת דו\"ח הצעת מדף",
    "link_prospectus": "https://maya.tase.co.il/he/reports/1785160",
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1784289",
+   "link_trust_indenture": null,
    "link_presentation": null,
    "securities": [
     {
      "security_type": "אג\"ח",
      "name": "",
      "maalot_rating": null,
-     "midroog_rating": "Aaa.il"
+     "midroog_rating": null
     }
    ],
    "chp_number": "517352274"
@@ -786,6 +807,27 @@
    "link_prospectus": "https://maya.tase.co.il/he/reports/1785054",
    "link_trust_indenture": null,
    "link_presentation": "https://maya.tase.co.il/he/reports/1780842",
+   "securities": [
+    {
+     "security_type": "אג\"ח",
+     "name": "",
+     "maalot_rating": null,
+     "midroog_rating": null
+    }
+   ],
+   "chp_number": ""
+  },
+  {
+   "id": 10457,
+   "maya_report_id": 1785132,
+   "company_name": "שדה קוזיה",
+   "is_new_company": true,
+   "new_company_type": "חברת אג\"ח חדשה",
+   "draft_no": null,
+   "draft_title": "תשקיף להשלמה",
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1785132",
+   "link_trust_indenture": null,
+   "link_presentation": null,
    "securities": [
     {
      "security_type": "אג\"ח",
@@ -1102,6 +1144,7 @@
   }
  ],
  "unmatched": [
+  "סנילביץ'",
   "איגל פרופרטיז",
   "סלדן",
   "ניצנים",
@@ -1110,6 +1153,7 @@
   "לייטסטון מוקסי",
   "ענבר ריביות",
   "שבלת",
+  "שדה קוזיה",
   "שבלת",
   "שבלת"
  ]
