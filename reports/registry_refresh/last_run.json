@@ -12,14 +12,14 @@
    "registrar_name": 29,
    "biz_type": 29
   },
-  "updated": "2026-11-29T11:01:01.248602Z",
+  "updated": "2026-11-30T12:18:07.160266Z",
   "source": "d1",
   "businesses": 1291,
   "numeric_chp": 1288,
   "found_in_registry": 1209,
   "found_ratio": 0.939,
   "failed_batches": 0,
-  "datawise_rows": 2252,
+  "datawise_rows": 2253,
   "datawise_date": "2026-11-27",
   "bond_companies": 363,
   "changes": {
