@@ -1,0 +1,11 @@
+UPDATE businesses SET registry_status = '', biz_type = '' WHERE id = 'mx4msjb1h49f';
+UPDATE businesses SET registry_status = '', biz_type = '' WHERE id = 'mx4rcrzwex85';
+UPDATE businesses SET registry_status = '', biz_type = '' WHERE id = 'mx4rfxive0so';
+UPDATE businesses SET registry_status = '', biz_type = '' WHERE id = 'mx4riozwov9j';
+UPDATE businesses SET registry_status = '', biz_type = '' WHERE id = 'mx4rpdkah1r5';
+UPDATE businesses SET registry_status = '', registrar_name = 'יענקל''ה מסעדות (ק.י.) בע"מ', biz_type = '' WHERE id = 'mx4rse0c20w2';
+UPDATE businesses SET registry_status = '', biz_type = '' WHERE id = 'mx4snlhgeg74';
+UPDATE businesses SET registry_status = '', biz_type = '' WHERE id = 'mx4sqhrha9t2';
+UPDATE businesses SET registry_status = '', biz_type = '' WHERE id = 'mx4ssvy7filp';
+UPDATE businesses SET registry_status = '', biz_type = '' WHERE id = 'mx4svorp9ec7';
+UPDATE businesses SET registry_status = '', biz_type = '' WHERE id = 'mx4t1aes1q9a';

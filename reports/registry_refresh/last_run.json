@@ -6,50 +6,212 @@
   "values_lost": 0,
   "empty_before": {
    "registrar_name": 29,
-   "biz_type": 29
+   "biz_type": 40
   },
   "empty_after": {
    "registrar_name": 29,
    "biz_type": 29
   },
-  "updated": "2026-11-30T12:18:07.160266Z",
+  "updated": "2026-12-01T19:56:15.317923Z",
   "source": "d1",
-  "businesses": 1291,
-  "numeric_chp": 1288,
-  "found_in_registry": 1209,
+  "businesses": 1302,
+  "numeric_chp": 1299,
+  "found_in_registry": 1220,
   "found_ratio": 0.939,
   "failed_batches": 0,
-  "datawise_rows": 2253,
-  "datawise_date": "2026-11-27",
+  "datawise_rows": 2254,
+  "datawise_date": "2026-12-01",
   "bond_companies": 363,
   "changes": {
-   "registrar_name": 0,
-   "biz_type": 0,
+   "registrar_name": 1,
+   "biz_type": 11,
    "tase_has_agch": 0,
-   "registry_status": 0,
+   "registry_status": 11,
    "has_agch_any": 0,
    "permits_category": 0
   },
   "fills_of_empty": {
    "registrar_name": 0,
-   "biz_type": 0,
+   "biz_type": 11,
    "tase_has_agch": 0,
-   "registry_status": 0,
+   "registry_status": 11,
    "has_agch_any": 0,
    "permits_category": 0
   },
   "registry_status_counts": {
    "לא ידוע": 150,
-   "פעילה": 1091,
+   "פעילה": 1102,
    "מחוסלת/חיסול": 35,
    "בפירוק": 15
   },
   "readback_mismatches": 0,
   "mode": "applied",
-  "statements_applied": 0,
+  "statements_applied": 11,
   "problems": []
  },
- "changes": [],
+ "changes": [
+  {
+   "id": "mx4msjb1h49f",
+   "chp": "517397485",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mx4msjb1h49f",
+   "chp": "517397485",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mx4rcrzwex85",
+   "chp": "515487668",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mx4rcrzwex85",
+   "chp": "515487668",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mx4rfxive0so",
+   "chp": "516604485",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mx4rfxive0so",
+   "chp": "516604485",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mx4riozwov9j",
+   "chp": "550272108",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mx4riozwov9j",
+   "chp": "550272108",
+   "field": "biz_type",
+   "old": "",
+   "new": "שותפות - לא בע\"מ"
+  },
+  {
+   "id": "mx4rpdkah1r5",
+   "chp": "513482422",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mx4rpdkah1r5",
+   "chp": "513482422",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mx4rse0c20w2",
+   "chp": "516170131",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mx4rse0c20w2",
+   "chp": "516170131",
+   "field": "registrar_name",
+   "old": "יענקל'ה מסעדות (ק.י.) בע\"מ",
+   "new": "יענקל'ה מסעדות (ק.י.)  בע\"מ"
+  },
+  {
+   "id": "mx4rse0c20w2",
+   "chp": "516170131",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mx4snlhgeg74",
+   "chp": "517216172",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mx4snlhgeg74",
+   "chp": "517216172",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mx4sqhrha9t2",
+   "chp": "516607165",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mx4sqhrha9t2",
+   "chp": "516607165",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mx4ssvy7filp",
+   "chp": "517217352",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mx4ssvy7filp",
+   "chp": "517217352",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mx4svorp9ec7",
+   "chp": "517239174",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mx4svorp9ec7",
+   "chp": "517239174",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mx4t1aes1q9a",
+   "chp": "560025793",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mx4t1aes1q9a",
+   "chp": "560025793",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  }
+ ],
  "not_found": [
   {
    "id": "mp64j1qp0r2p",
