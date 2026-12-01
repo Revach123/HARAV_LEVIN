@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "upcoming": [
   {
    "id": 10358,
@@ -230,6 +230,27 @@
    "chp_number": "1811308"
   },
   {
+   "id": 10465,
+   "maya_report_id": 1785864,
+   "company_name": "ריט אזורים ליוי",
+   "is_new_company": false,
+   "new_company_type": null,
+   "draft_no": 1,
+   "draft_title": "טיוטת דו\"ח הצעת מדף",
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1785864",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1639787",
+   "link_presentation": "https://maya.tase.co.il/he/reports/1632300",
+   "securities": [
+    {
+     "security_type": "אג\"ח",
+     "name": "",
+     "maalot_rating": "ilA-",
+     "midroog_rating": null
+    }
+   ],
+   "chp_number": "516117181"
+  },
+  {
    "id": 10443,
    "maya_report_id": 1783503,
    "company_name": "אלומה",
@@ -312,27 +333,6 @@
     }
    ],
    "chp_number": "511930125"
-  },
-  {
-   "id": 10448,
-   "maya_report_id": 1784323,
-   "company_name": "יוניברסל מוטורס",
-   "is_new_company": false,
-   "new_company_type": null,
-   "draft_no": null,
-   "draft_title": null,
-   "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1784323",
-   "link_presentation": null,
-   "securities": [
-    {
-     "security_type": "ני\"ע מסחרי",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "511809071"
   },
   {
    "id": 10462,
@@ -960,7 +960,33 @@
    "last_seen": "2026-11-29"
   }
  ],
- "open": [],
+ "open": [
+  {
+   "offer_number": 1235993,
+   "issuer_id": 2072,
+   "issuer_name": "יוניברסל מוטורס",
+   "is_new_company": false,
+   "begins_at": "2026-12-01T12:00:00",
+   "ends_at": "2026-12-01T19:00:00",
+   "offer_type": "ריבית",
+   "offering_type": "הצעה אחידה",
+   "interest": 0.24,
+   "is_variable_interest": true,
+   "price_per_unit": 1000,
+   "link_offer_report": "https://maya.tase.co.il/he/reports/1785847",
+   "securities": [
+    {
+     "security_id": null,
+     "security_name": "נע\"מ 3",
+     "security_type": "ני\"ע מסחריים",
+     "linkage_type": "ללא",
+     "maalot_rating": "ilA-1",
+     "midroog_rating": null
+    }
+   ],
+   "chp_number": "511809071"
+  }
+ ],
  "companies": [
   {
    "chp_number": "1811308",
@@ -1001,7 +1027,7 @@
    "chp_number": "511809071",
    "name": "יוניברסל מוטורס",
    "statuses": [
-    "הנפקה עתידית"
+    "בהנפקה"
    ]
   },
   {
@@ -1070,6 +1096,13 @@
   {
    "chp_number": "515763894",
    "name": "ג'י טי נדל\"ן",
+   "statuses": [
+    "הנפקה עתידית"
+   ]
+  },
+  {
+   "chp_number": "516117181",
+   "name": "ריט אזורים ליוי",
    "statuses": [
     "הנפקה עתידית"
    ]
