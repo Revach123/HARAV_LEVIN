@@ -29,6 +29,35 @@
    "kind": "open",
    "last_seen": "2026-12-01"
   },
+  "O1248343": {
+   "data": {
+    "begins_at": "2026-12-02T08:00:00",
+    "chp_number": "517207239",
+    "ends_at": "2026-12-02T15:30:00",
+    "interest": 0.18,
+    "is_new_company": false,
+    "is_variable_interest": true,
+    "issuer_id": 2551,
+    "issuer_name": "מיכל פקדונות",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1785980",
+    "offer_number": 1248343,
+    "offer_type": "ריבית",
+    "offering_type": "הצעה אחידה",
+    "price_per_unit": 1000,
+    "securities": [
+     {
+      "linkage_type": "ללא",
+      "maalot_rating": null,
+      "midroog_rating": "Aaa.il",
+      "security_id": null,
+      "security_name": "אגח ו",
+      "security_type": "אג\"ח מובנות"
+     }
+    ]
+   },
+   "kind": "open",
+   "last_seen": "2026-12-01"
+  },
   "U10118": {
    "data": {
     "chp_number": "",
@@ -456,7 +485,7 @@
   },
   "U10405": {
    "data": {
-    "chp_number": "",
+    "chp_number": "517397485",
     "company_name": "ענבר ריביות",
     "draft_no": null,
     "draft_title": "תשקיף להשלמה",
@@ -1028,31 +1057,6 @@
    "kind": "upcoming",
    "last_seen": "2026-12-01"
   },
-  "U10461": {
-   "data": {
-    "chp_number": "517207239",
-    "company_name": "מיכל פקדונות",
-    "draft_no": 1,
-    "draft_title": "טיוטת דו\"ח הצעת מדף",
-    "id": 10461,
-    "is_new_company": false,
-    "link_presentation": null,
-    "link_prospectus": "https://maya.tase.co.il/he/reports/1785163",
-    "link_trust_indenture": null,
-    "maya_report_id": 1785163,
-    "new_company_type": null,
-    "securities": [
-     {
-      "maalot_rating": null,
-      "midroog_rating": "Aaa.il",
-      "name": "",
-      "security_type": "אג\"ח"
-     }
-    ]
-   },
-   "kind": "upcoming",
-   "last_seen": "2026-12-01"
-  },
   "U10462": {
    "data": {
     "chp_number": "",
@@ -1120,6 +1124,31 @@
      {
       "maalot_rating": "ilA-",
       "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-01"
+  },
+  "U10466": {
+   "data": {
+    "chp_number": "517207239",
+    "company_name": "מיכל פקדונות",
+    "draft_no": 1,
+    "draft_title": "טיוטת דו\"ח הצעת מדף",
+    "id": 10466,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": "https://maya.tase.co.il/he/reports/1785163",
+    "link_trust_indenture": null,
+    "maya_report_id": 1785980,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": "Aaa.il",
       "name": "",
       "security_type": "אג\"ח"
      }

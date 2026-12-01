@@ -545,8 +545,8 @@
    "chp_number": "514481233"
   },
   {
-   "id": 10461,
-   "maya_report_id": 1785163,
+   "id": 10466,
+   "maya_report_id": 1785980,
    "company_name": "מיכל פקדונות",
    "is_new_company": false,
    "new_company_type": null,
@@ -734,27 +734,6 @@
    "chp_number": "514960178"
   },
   {
-   "id": 10460,
-   "maya_report_id": 1785160,
-   "company_name": "אביעד ריביות",
-   "is_new_company": false,
-   "new_company_type": null,
-   "draft_no": 1,
-   "draft_title": "טיוטת דו\"ח הצעת מדף",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1785160",
-   "link_trust_indenture": null,
-   "link_presentation": null,
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "517352274"
-  },
-  {
    "id": 10404,
    "maya_report_id": 1778964,
    "company_name": "לייטסטון מוקסי",
@@ -794,7 +773,7 @@
      "midroog_rating": "Aaa.il"
     }
    ],
-   "chp_number": ""
+   "chp_number": "517397485"
   },
   {
    "id": 10455,
@@ -958,6 +937,29 @@
    ],
    "carried": true,
    "last_seen": "2026-11-29"
+  },
+  {
+   "chp_number": "517352274",
+   "company_name": "אביעד ריביות",
+   "draft_no": 1,
+   "draft_title": "טיוטת דו\"ח הצעת מדף",
+   "id": 10460,
+   "is_new_company": false,
+   "link_presentation": null,
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1785160",
+   "link_trust_indenture": null,
+   "maya_report_id": 1785160,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-01"
   }
  ],
  "open": [
@@ -985,6 +987,31 @@
     }
    ],
    "chp_number": "511809071"
+  },
+  {
+   "offer_number": 1248343,
+   "issuer_id": 2551,
+   "issuer_name": "מיכל פקדונות",
+   "is_new_company": false,
+   "begins_at": "2026-12-02T08:00:00",
+   "ends_at": "2026-12-02T15:30:00",
+   "offer_type": "ריבית",
+   "offering_type": "הצעה אחידה",
+   "interest": 0.18,
+   "is_variable_interest": true,
+   "price_per_unit": 1000,
+   "link_offer_report": "https://maya.tase.co.il/he/reports/1785980",
+   "securities": [
+    {
+     "security_id": null,
+     "security_name": "אגח ו",
+     "security_type": "אג\"ח מובנות",
+     "linkage_type": "ללא",
+     "maalot_rating": null,
+     "midroog_rating": "Aaa.il"
+    }
+   ],
+   "chp_number": "517207239"
   }
  ],
  "companies": [
@@ -1118,7 +1145,8 @@
    "chp_number": "517207239",
    "name": "מיכל פקדונות",
    "statuses": [
-    "הנפקה עתידית"
+    "הנפקה עתידית",
+    "בהנפקה"
    ]
   },
   {
@@ -1131,6 +1159,13 @@
   {
    "chp_number": "517352274",
    "name": "אביעד ריביות",
+   "statuses": [
+    "הנפקה עתידית"
+   ]
+  },
+  {
+   "chp_number": "517397485",
+   "name": "ענבר ריביות",
    "statuses": [
     "הנפקה עתידית"
    ]
@@ -1207,7 +1242,6 @@
   "נגה נכסים",
   "פישר ברדרס פרופ",
   "לייטסטון מוקסי",
-  "ענבר ריביות",
   "שבלת",
   "שדה קוזיה",
   "שבלת",
