@@ -3,7 +3,8 @@
    חשיפה: window.PD (cell, slotCell, extraCell, openManage, homeCards, load, openUpload, openUnassigned, openCompany, openDoc ...) */
 (function () {
   "use strict";
-  const S = { ext: [], docs: [], byBiz: new Map(), byId: new Map(), loaded: false, loading: false, err: "" };
+  const S = { ext: [], docs: [], byBiz: new Map(), byId: new Map(), loaded: false, loading: false, err: "", stale: false, freshP: Promise.resolve(), cacheTried: false };
+  const DOCS_CACHE = "hl_pd_docs_v1";
   const TL = { general: "כללי", private: "רק פרטי", both: "פרטי", unknown: "לא ידוע", other: "לא קשור / לא היתר" };
   const TCOL = { general: "#1e4570", private: "#7a3b8f", both: "#1e7e4a", unknown: "#8a6d00", other: "#777" };
   const $ = id => document.getElementById(id);
@@ -14,11 +15,17 @@
 
   const authH = () => (adminToken ? { Authorization: "Bearer " + adminToken } : {});
   async function api(path, method, body) {
+    if (method && method !== "GET" && S.stale) {          // מוצג עותק שמור של המסמכים: לא שומרים על בסיסו. מחכים לנתונים העדכניים ומבקשים לבדוק שוב
+      await S.freshP;
+      refresh();
+      throw new Error(S.stale ? "אין חיבור לשרת: מוצג עותק שמור, ולכן אי אפשר לשמור כרגע" : "הנתונים התעדכנו מהשרת. בדקו שוב את המצב ונסו שנית");
+    }
     const res = await fetch("/api" + path, {
       method: method || "GET",
       headers: { ...authH(), ...(body ? { "Content-Type": "application/json" } : {}) },
       body: body ? JSON.stringify(body) : undefined,
     });
+    if (window.noteDataVer) window.noteDataVer(res.headers.get("X-Data-Ver"), path, method);          // גרסת הנתונים (בדיקת עדכונים, admin.html)
     const data = await res.json().catch(() => ({}));
     if (!res.ok) { const e = new Error(data.error || res.statusText); e.status = res.status; e.data = data; throw e; }
     return data;
@@ -28,6 +35,7 @@
     if (v === "form") { const el = document.getElementById("pd-form-strip"); if (el && typeof editBiz !== "undefined" && editBiz) el.innerHTML = cell(editBiz); }
     else if (typeof render === "function") render();
     if ($("pd-manage") && S._paintMg) S._paintMg();
+    if ($("pd-nd-body") && !S._ndLock) { try { ndShow(); } catch (e) { /* הדשבורד עדיין לא מוכן */ } }          // רשימות הדשבורד (חסרים / מחכים לשיוך) מתעדכנות אחרי שיוך ברקע, בלי לעבור לשונית
   }
   const say = () => {};          // הודעות הצלחה שגרתיות בוטלו (המצב החדש נראה על המסך); שגיאות וחלונות אישור נשארים
   const bizList = () => (typeof businesses !== "undefined" ? businesses : []);
@@ -50,7 +58,12 @@
     return isMain(b) ? null : fam.find(isMain) || null; };
   const otherCos = (d, bizId) => { const b = bizById(bizId), fam = new Set(sameChpRows(b).map(x => x.id)); return (d.business_ids || []).filter(x => x !== bizId && !fam.has(x)); };          // חברות אחרות במסמך (בלי תתי-שורות של אותה חברה)
   const slotDoc = (bizId, t) => liveDocs(bizId).find(d => slotsOf(d, bizId).includes(t)) || null;
-  const needOf = b => ({ private: b.visibility === "פרטי" || b.visibility === "רק פרטי", general: b.visibility !== "רק פרטי" });
+  // אילו שטרות נדרשים לחברה: לפי היתר החברה (visibility); חברה "רק לאג"ח" (אין היתר לחברה עצמה) - לפי אישור האג"ח שלה
+  const BONDS_ONLY = 'רק לאג"ח';
+  const needOf = b => b.visibility === BONDS_ONLY
+    ? { private: ["פרטי + כללי", "רק פרטי"].includes(b.agch_approved), general: ["פרטי + כללי", "רק כללי", "כן"].includes(b.agch_approved) }
+    : { private: b.visibility === "פרטי" || b.visibility === "רק פרטי", general: b.visibility !== "רק פרטי" };
+  const regOf = b => b.visibility === BONDS_ONLY ? BONDS_ONLY : b.visibility === "רק פרטי" ? "רק פרטי" : b.visibility === "פרטי" ? "פרטי" : "כללי";
   const extrasOf = bizId => liveDocs(bizId).filter(d => !slotsOf(d, bizId).length && !(d.subs || []).some(x => x.id !== bizId));          // מסמך שמתויג לתת-שורה מוצג בכרטיסיית תת-השורה, לא כמסמך נוסף של החברה
   function manageOrder(bizId) {          // סדר המסמכים בחלון הניהול ובחצים: פרטי, כללי, ואז הנוספים
     const out = [];
@@ -111,7 +124,7 @@
     clearTimeout(out._t);
     if (q.length < 2) { out.innerHTML = ""; out._seq = (out._seq || 0) + 1; return; }
     const dg = q.replace(/\D/g, "");
-    const local = bizList().filter(b => !o.exclude(b.id) && ((b.registrar_name || "").includes(q) || (b.permit_name || "").includes(q) || (dg.length >= 4 && (b.chp_number || "").includes(dg)))).slice(0, 10);
+    const local = bizList().filter(b => !o.exclude(b.id) && ((b.registrar_name || "").includes(q) || (b.permit_name || "").includes(q) || (b.heb_name || "").includes(q) || (dg.length >= 4 && (b.chp_number || "").includes(dg)))).slice(0, 10);
     out.innerHTML = (local.map(b => o.card ? o.card(b) : `<button class="pd-pick" data-pick="${b.id}">${displayName(b, true)} <span class="pd-sub">${E(b.chp_number || "")}</span>${stTag(b.registry_status)}</button>`).join("") ||
       `<div class="pd-sub">לא נמצאה חברה במאגר שלנו</div>`) +
       (o.extpick ? S.ext.filter(x => (x.name || "").includes(q) || (dg.length >= 4 && (x.chp || "").includes(dg))).slice(0, 6).map(x => `<button class="pd-pick" data-extpick="${x.id}" style="border-color:#c9b46a;background:#fffaf0">${E(x.name)} <span class="pd-sub">${E(x.chp || "")}</span> <span class="pd-st bad">${EXT_HE[x.status] || x.status} · ברשימת החברות שאינן במאגר</span></button>`).join("") : "") + `<div class="pd-regbox"></div>`;
@@ -134,7 +147,7 @@
     if (seq !== out._seq || !out.contains(box)) return;
     const byChp = new Map(bizList().filter(b => digitsOf(b.chp_number)).map(b => [digitsOf(b.chp_number), b]));
     const rs = d.results || [];
-    const dg = q.replace(/\D/g, ""), shown = new Set(bizList().filter(b => !o.exclude(b.id) && ((b.registrar_name || "").includes(q) || (b.permit_name || "").includes(q) || (dg.length >= 4 && (b.chp_number || "").includes(dg)))).slice(0, 10).map(b => b.id));      // כבר מוצגות ברשימה המקומית למעלה
+    const dg = q.replace(/\D/g, ""), shown = new Set(bizList().filter(b => !o.exclude(b.id) && ((b.registrar_name || "").includes(q) || (b.permit_name || "").includes(q) || (b.heb_name || "").includes(q) || (dg.length >= 4 && (b.chp_number || "").includes(dg)))).slice(0, 10).map(b => b.id));      // כבר מוצגות ברשימה המקומית למעלה
     const seenB = new Set(), seenM = new Set();
     const inDb = rs.map(r => ({ r, b: byChp.get(digitsOf(r.id)) })).filter(x => x.b && !o.exclude(x.b.id) && !shown.has(x.b.id) && !seenB.has(x.b.id) && seenB.add(x.b.id));      // בלי כפילויות (הרשם מחזיר לפעמים את אותה חברה כמה פעמים)
     const miss = rs.filter(r => !byChp.has(digitsOf(r.id)) && !seenM.has(digitsOf(r.id)) && seenM.add(digitsOf(r.id)));
@@ -182,7 +195,7 @@
 
   // ───────── טעינה ואינדקס ─────────
   function reindex() {
-    S.byBiz = new Map(); S.byId = new Map();
+    S.byBiz = new Map(); S.byId = new Map(); S._rv = (S._rv || 0) + 1;
     for (const d of S.docs) {
       S.byId.set(d.id, d);
       for (const b of new Set([...(d.business_ids || []), ...(d.subs || []).map(x => x.id)])) { if (!S.byBiz.has(b)) S.byBiz.set(b, []); S.byBiz.get(b).push(d); }
@@ -191,12 +204,23 @@
   async function load() {
     if (S.loading) return;
     S.loading = true;
+    // עותק שמור בדפדפן (מהכניסה הקודמת): מוצג מיד, רק לתצוגה ורק בטעינה הראשונה. שמירה ופתיחת חלונות מחכות לנתונים העדכניים מהשרת
+    S.freshP = new Promise(r => { S._freshDone = r; });
+    if (!S.cacheTried) {
+      S.cacheTried = true;
+      let c = null; try { c = JSON.parse(localStorage.getItem(DOCS_CACHE) || "null"); } catch { c = null; }
+      if (c && Array.isArray(c.docs) && c.docs.length) { S.docs = c.docs; S.appr = new Map(c.appr || []); reindex(); S.loaded = true; S.stale = true; refresh(); }
+    }
     // כל הבקשות יוצאות יחד (ברשת איטית: זמן אחד במקום חמישה ברצף); הטבלה מתעדכנת כבר כשמגיעים המסמכים
     const pDocs = api("/permit-docs"), pExt = api("/permit-ext"), pHp = api("/permit-text?hints=1"), pRev = api("/permit-review"), pAppr = apprReload();
     [pExt, pHp, pRev].forEach(p => p.catch(() => {}));
-    try { const r = await pDocs; S.docs = r.docs || []; S.err = ""; reindex(); S.loaded = true; }
-    catch (e) { S.err = e.message || "שגיאה"; S.loaded = true; }
+    let fresh = false;
+    try { const r = await pDocs; S.docs = r.docs || []; S.err = ""; reindex(); S.loaded = true; fresh = true; }
+    catch (e) { if (!S.stale) S.err = e.message || "שגיאה"; S.loaded = true; }
+    loadNames();          // שמות החברות שנמצאו במסמכים (להצעות שיוך): יוצא עכשיו במקביל לשאר, ולא רק אחרי סיום כל הטעינה
     try { await pAppr; } catch { /* לפני מיגרציה */ }
+    if (fresh) { S.stale = false; try { localStorage.setItem(DOCS_CACHE, JSON.stringify({ docs: S.docs, appr: [...(S.appr || new Map())] })); } catch { /* אין מקום */ } }
+    S._freshDone();
     refresh();
     try { S.ext = (await pExt).companies || []; S.extErr = ""; } catch (e) { S.ext = []; S.extErr = e.message || "שגיאה"; }      // לפני מיגרציה 0008 אין חברות שאינן במאגר
     try { S.hp = (await pHp).hp || []; S.hpDocs = null; S.hpBy = null; } catch { S.hp = null; }      // ח.פ. שנמצאו במסמכים (אחרי ייבוא 0015); בלי זה אין הצעות לפי ח.פ.
@@ -220,7 +244,7 @@
     const n = t => ds.filter(d => d.doc_type === t).length;
     const chips = ["general", "private", "both", "unknown"].filter(t => n(t)).map(t => `<span class="pd-chip" style="background:${TCOL[t]}">${TL[t]}${n(t) > 1 ? " ×" + n(t) : ""}</span>`).join("");
     const hasG = ds.some(d => d.doc_type === "general" || d.doc_type === "both"), hasP = ds.some(d => d.doc_type === "private" || d.doc_type === "both");
-    const wantP = b.visibility === "פרטי" || b.visibility === "רק פרטי", wantG = b.visibility !== "רק פרטי";
+    const { private: wantP, general: wantG } = needOf(b);
     const warn = (wantP && !hasP && (hasG || ds.some(d => d.doc_type === "unknown")) ? "חסר פרטי" : "") || (wantG && !hasG && hasP ? "חסר כללי" : "");
     return `<button type="button" class="pd-ok" onclick="PD.openCompany('${b.id}')">📄 ${ds.length} ${chips}</button>${warn ? `<div class="pd-warn2" title="לפי הרישום במאגר (פרטי/כללי) חסר סוג מסמך">⚠ ${warn}</div>` : ""}`;
   }
@@ -247,7 +271,7 @@
     const n = t => (S.loaded && !S.err ? ` (${ndCount(t)})` : "");
     if (compact) {          // כפתור אחד לניהול השטרות (הלשוניות בתוך הדשבורד), והמספרים בשורה מתחת
       const c = t => (S.loaded && !S.err ? ndCount(t) : "…");
-      return `<button class="home-card" onclick="PD.openDash('a')"><span class="ico">🗂</span><b>ניהול שטרות היתר עיסקא</b><span class="sub">חסרים שטרות: ${c("a")} · מחכים לשיוך: ${c("b")} · לא רשומות: ${c("c")}</span></button>`;
+      return `<button class="home-card" onclick="PD.openDash('a')"><span class="ico">🗂</span><b>ניהול שטרות היתר עיסקא</b><span class="chips"><span class="chip">חסרים שטרות <i>${c("a")}</i></span><span class="chip">מחכים לשיוך <i>${c("b")}</i></span><span class="chip">לא רשומות <i>${c("c")}</i></span></span></button>`;
     }
     return `<h3 class="pd-homeh">ניהול שטרות היתר עיסקא</h3><div class="home-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));max-width:960px">
       <button class="home-card" onclick="PD.openDash('a')"><span class="ico">📋</span><b>חברות שחסרים להן שטרות${n("a")}</b></button>
@@ -258,32 +282,43 @@
   const openCompany = bizId => openManage(bizId);
 
   // הורדת קובץ המסמך. ברשת עם סינון תוכן (נטפרי) הורדת PDF נחסמת ("Blocked by NetFree"): במקרה כזה עוברים אוטומטית להעברה כ-JSON (base64) ושומרים את הבחירה
+  // לצפייה (חלון המסמך, תמונות ממוזערות, קריאת טקסט) נטענת הגרסה הקלה של השטר (docs-lite: אותם עמודים ואותה שכבת טקסט, קטנה בהרבה) כשהיא קיימת;
+  // המקור המלא - רק לפי בקשה (full). השרת מאפשר לדפדפן לשמור את הקובץ במטמון שלו, כך שפתיחה חוזרת (גם בכניסה הבאה) אינה מורידה שוב
   const pdfCache = new Map();      // מטמון של הבטחות (גם טעינה מראש): פתיחה חוזרת של אותו מסמך מיידית
-  function fetchPdfBlob(id) {
-    if (pdfCache.has(id)) return pdfCache.get(id);
+  const pdfMeta = new Map();       // מפתח -> { lite: הוצגה הגרסה הקלה, sha: טביעת הקובץ שהתקבל לפי השרת (לבדיקת שלמות) }
+  const pdfKey = (id, full) => (full ? id + "|full" : id);
+  function fetchPdfBlob(id, full) {
+    const k = pdfKey(id, full);
+    if (pdfCache.has(k)) { const p = pdfCache.get(k); pdfCache.delete(k); pdfCache.set(k, p); return p; }          // שימוש אחרון: נשאר במטמון
     const t0 = performance.now();
-    const p = fetchPdfBlobNet(id).then(b => { S.lastMs = Math.round(performance.now() - t0); return b; }, e => { pdfCache.delete(id); throw e; });
-    pdfCache.set(id, p);
-    if (pdfCache.size > 16) pdfCache.delete(pdfCache.keys().next().value);
+    const p = fetchPdfBlobNet(id, full).then(r => { S.lastMs = Math.round(performance.now() - t0); pdfMeta.set(k, { lite: r.lite, sha: r.sha, ms: Math.round(performance.now() - t0) }); return r.blob; }, e => { pdfCache.delete(k); throw e; });
+    pdfCache.set(k, p);
+    if (pdfCache.size > 40) { const old = pdfCache.keys().next().value; pdfCache.delete(old); pdfMeta.delete(old); }
     return p;
   }
-  async function fetchPdfBlobNet(id) {
+  function seedPdf(doc, buf) {          // אחרי העלאה הקובץ כבר בדפדפן: פתיחתו מיד, בלי להוריד אותו שוב מהשרת
+    if (!doc || !doc.id || !buf || pdfCache.has(doc.id)) return;
+    pdfCache.set(doc.id, Promise.resolve(new Blob([buf], { type: "application/pdf" })));
+    pdfMeta.set(doc.id, { lite: false, sha: doc.sha256 || "" });
+  }
+  async function fetchPdfBlobNet(id, full) {
+    const qs = full ? "" : "lite=1";
     const viaJson = async () => {
-      const r = await fetch(`/api/permit-docs/${id}/file?enc=b64`, { headers: authH() });
+      const r = await fetch(`/api/permit-docs/${id}/file?enc=b64${qs ? "&" + qs : ""}`, { headers: authH() });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || r.statusText || "HTTP " + r.status);
       const bin = atob(j.data), u8 = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-      return new Blob([u8], { type: "application/pdf" });
+      return { blob: new Blob([u8], { type: "application/pdf" }), lite: !!j.lite, sha: j.sha || "" };
     };
     let pref = false; try { const t = +localStorage.getItem("pd_b64") || 0; pref = t > Date.now() - 3600e3; } catch {}      // המעבר ל-JSON נזכר שעה בלבד: אחרי שהחסימה תוקנה חוזרים להורדה הרגילה
     if (pref) return viaJson();
     try {
-      const r = await fetch(`/api/permit-docs/${id}/file`, { headers: authH() });
+      const r = await fetch(`/api/permit-docs/${id}/file${qs ? "?" + qs : ""}`, { headers: authH() });
       if (!r.ok) throw new Error(r.statusText || "HTTP " + r.status);
       const b = await r.blob();
       if (new TextDecoder().decode(await b.slice(0, 5).arrayBuffer()) !== "%PDF-") throw new Error("לא PDF");
-      return new Blob([b], { type: "application/pdf" });
+      return { blob: new Blob([b], { type: "application/pdf" }), lite: r.headers.get("X-Pdf-Lite") === "1", sha: r.headers.get("X-Sha256") || "" };
     } catch (e) {
       try { localStorage.setItem("pd_b64", String(Date.now())); } catch {}
       return viaJson();
@@ -336,7 +371,12 @@
       : `<div class="pd-sub">${S.hp ? "אין הצעות נוספות (לא נמצא מסמך לא משויך עם ח.פ. או שם החברה)." : "אין נתוני טקסט (צריך לייבא את מיפוי המסמכים)."}</div>`);
   }
   const REJ_KEY = "pd_sug_rej";          // הצעות שיוך שבוטלו (מסמך|חברה): לא יוצעו שוב; נשמר בדפדפן הזה
-  const rejSet = () => { try { return new Set(JSON.parse(localStorage.getItem(REJ_KEY) || "[]")); } catch { return new Set(); } };
+  let rejMemo = { raw: null, set: new Set() };
+  const rejSet = () => {          // נקרא לכל חברה בחישוב הדשבורד: מפענחים מחדש רק כשהערך השמור השתנה
+    let raw = "[]"; try { raw = localStorage.getItem(REJ_KEY) || "[]"; } catch { /* בלי אחסון */ }
+    if (raw !== rejMemo.raw) { let set; try { set = new Set(JSON.parse(raw)); } catch { set = new Set(); } rejMemo = { raw, set }; }
+    return new Set(rejMemo.set);
+  };
   function sugRej(docId, bid) {
     const r = rejSet(); r.add(docId + "|" + bid);
     try { localStorage.setItem(REJ_KEY, JSON.stringify([...r])); } catch { /* בלי אחסון */ }
@@ -356,15 +396,26 @@
     const d = S.byId.get(docId); if (!d) return;
     close("pd-manage");
     S.docFromList = !!fromList;          // נפתח מהרשימה הראשית: בסגירה חוזרים אליה ולא לחלון הניהול
-    let blobUrl = "", fileErr = "";
+    let blobUrl = "", fileErr = "", full = false, loading = true;
     overlay("pd-doc", `<div class="pd-body">טוען…</div>`, true);
-    closers["pd-doc"] = () => { if (blobUrl) URL.revokeObjectURL(blobUrl); const ret = fromBiz || sugBiz; if (ret && !S._nav && !fromList && bizById(ret)) openManage(ret); };
-    try {
-      const blob = await fetchPdfBlob(docId);
-      blobUrl = URL.createObjectURL(blob);
-      if (!d.pages) blob.arrayBuffer().then(buf => pdfDoc(buf)).then(pdf => ensureMeta(docId, pdf)).catch(() => {});
-      try { S.integrity = S.integrity || {}; S.integrity[docId] = (await sha256(await blob.arrayBuffer())) === d.sha256; } catch { /* בלי בדיקה */ }
-    } catch (e) { blobUrl = ""; fileErr = e.message; }
+    const box0 = $("pd-doc").querySelector(".pd-box");
+    closers["pd-doc"] = () => { if (blobUrl) URL.revokeObjectURL(blobUrl); blobUrl = ""; const ret = fromBiz || sugBiz; if (ret && !S._nav && !fromList && bizById(ret)) openManage(ret); };
+    const alive = () => $("pd-doc") && $("pd-doc").querySelector(".pd-box") === box0 && box0.dataset.docId === docId;          // החלון עדיין מציג את המסמך הזה
+    const viewHtml = () => blobUrl ? `<iframe src="${blobUrl}#toolbar=0&navpanes=0&view=FitH" title="המסמך"></iframe>` : loading ? `<div class="pd-empty" style="color:#fff">טוען מסמך…</div>` : `<div class="pd-empty">${E(fileErr || "הקובץ לא זמין")}</div>`;
+    const showFile = async wantFull => {          // טעינת הקובץ לתצוגה (הגרסה הקלה, או המקור לפי בקשה) בלי לצייר מחדש את שאר החלון
+      loading = true; fileErr = ""; full = !!wantFull;
+      try {
+        const blob = await fetchPdfBlob(docId, full); if (!alive()) return;
+        if (blobUrl) URL.revokeObjectURL(blobUrl);
+        blobUrl = URL.createObjectURL(blob); loading = false;
+        const v = box0.querySelector(".pd-view"); if (v) v.innerHTML = viewHtml();
+        if (!d.pages) blob.arrayBuffer().then(buf => pdfDoc(buf)).then(pdf => ensureMeta(docId, pdf)).catch(() => {});
+        const m = pdfMeta.get(pdfKey(docId, full)) || {}, want = m.lite ? m.sha : d.sha256;          // בדיקה שהקובץ לא שונה בדרך (סינון תוכן): מול טביעת הקובץ שנשלח
+        S.integrity = S.integrity || {};
+        if (want) { try { S.integrity[docId] = (await sha256(await blob.arrayBuffer())) === want; } catch { /* בלי בדיקה */ } } else delete S.integrity[docId];
+      } catch (e) { if (!alive()) return; loading = false; fileErr = e.message; const v = box0.querySelector(".pd-view"); if (v) v.innerHTML = viewHtml(); }
+      if (alive()) paint();
+    };
     const paint = () => {
       const doc = S.byId.get(docId); if (!doc) { close("pd-doc"); return; }
       const side = $("pd-doc-side"), keep = side ? side.scrollTop : 0;
@@ -376,7 +427,8 @@
       const ord = fromBiz ? manageOrder(fromBiz) : [], pos = ord.indexOf(docId);
       const nav = fromBiz && ord.length > 1 ? `<button class="pd-btn" onclick="PD._nav('${docId}','${fromBiz}',-1)" title="המסמך הקודם של החברה">→</button><span class="pd-sub">${pos + 1} / ${ord.length}</span><button class="pd-btn" onclick="PD._nav('${docId}','${fromBiz}',1)" title="המסמך הבא של החברה">←</button>` : "";
       const slotBtns = fromBiz ? `<h4>קישור לרשימה של ${E(bizName(fromBiz))}</h4><div class="pd-btns">${["private", "general"].map(t => `<button class="pd-btn ${slotsOf(doc, fromBiz).includes(t) ? "sel" : ""}" onclick="PD._slot('${docId}','${fromBiz}','${t}')">${slotsOf(doc, fromBiz).includes(t) ? "✓ " : ""}הת"ע ${SLOT_HE[t]}</button>`).join("")}</div>` : "";
-      const headHtml = `<div class="pd-head">${nav}<b>${E(doc.original_name || doc.id)}</b><span class="pd-sub">${sizeHtml(doc.size)}${metaText(doc) ? " · " + metaText(doc).split(" · ").map(bdi).join(" · ") : ""}${S.lastMs ? " · נטען ב-" + (S.lastMs / 1000).toFixed(1) + " שנ'" : ""}</span>${S.integrity && S.integrity[docId] === false ? ' <span style="color:#c0392b;font-weight:600">⚠ הקובץ שהתקבל שונה מהקובץ שנשמר (ייתכן סינון תוכן ברשת)</span>' : ""}<button class="pd-btn" onclick="PD._home()" title="סגירת החלונות וחזרה לדף הראשי של הניהול">🏠 ראשי</button><button class="pd-x" onclick="PD._close('pd-doc')">✕</button></div>`;
+      const lite = !full && (pdfMeta.get(docId) || {}).lite;
+      const headHtml = `<div class="pd-head">${nav}<b>${E(doc.original_name || doc.id)}</b><span class="pd-sub">${sizeHtml(doc.size)}${metaText(doc) ? " · " + metaText(doc).split(" · ").map(bdi).join(" · ") : ""}${!loading && (pdfMeta.get(pdfKey(docId, full)) || {}).ms ? " · נטען ב-" + (pdfMeta.get(pdfKey(docId, full)).ms / 1000).toFixed(1) + " שנ'" : ""}</span>${lite ? `<button class="pd-mini" onclick="PD._docFull()" title="מוצגת גרסה קלה לצפייה (אותם עמודים ואותו טקסט, בדחיסה). לחיצה: הצגת הקובץ המקורי במלואו">גרסה קלה · הצגת המקור</button>` : full ? '<span class="pd-sub">מוצג המקור</span>' : ""}${S.integrity && S.integrity[docId] === false ? ' <span style="color:#c0392b;font-weight:600">⚠ הקובץ שהתקבל שונה מהקובץ שנשמר (ייתכן סינון תוכן ברשת)</span>' : ""}<button class="pd-btn" onclick="PD._home()" title="סגירת החלונות וחזרה לדף הראשי של הניהול">🏠 ראשי</button><button class="pd-x" onclick="PD._close('pd-doc')">✕</button></div>`;
       const sideHtml = `
             ${sugBar}${slotBtns}${ctx ? otherDocsHtml(ctx, docId) + suggestHtml(ctx, true) : ""}
             <h4>חברות משויכות (${ids.length})</h4>${chips}
@@ -389,11 +441,12 @@
         $("pd-doc-side").innerHTML = sideHtml;
       } else {
         box.dataset.docId = docId;
-        box.innerHTML = headHtml + `<div class="pd-split"><div class="pd-view">${blobUrl ? `<iframe src="${blobUrl}#toolbar=0&navpanes=0&view=FitH" title="המסמך"></iframe>` : `<div class="pd-empty">${E(fileErr || "הקובץ לא זמין")}</div>`}</div><div class="pd-side" id="pd-doc-side">` + sideHtml + `</div></div>`;
+        box.innerHTML = headHtml + `<div class="pd-split"><div class="pd-view">${viewHtml()}</div><div class="pd-side" id="pd-doc-side">` + sideHtml + `</div></div>`;
       }
       const s2 = $("pd-doc-side"); if (s2) { s2.scrollTop = keep; s2.querySelectorAll("img[data-thumb]").forEach(img => thumb(img.dataset.thumb).then(u => { if (img.isConnected && u) { img.src = u; if (img.nextElementSibling) img.nextElementSibling.style.display = "none"; } })); }
     };
     S._paintDoc = paint; paint();
+    S._docFull = () => showFile(true); showFile(false);          // הקובץ נטען אחרי שהחלון כבר מוצג
     loadNames().then(() => { if (S._paintDoc === paint && $("pd-doc")) paint(); });          // הצעות לפי שם החברה
   }
   async function updateDoc(id, patch) {
@@ -434,7 +487,7 @@
   async function doDelete(id) {
     try {
       await api("/permit-docs/" + id, "DELETE");
-      S.docs = S.docs.filter(d => d.id !== id); reindex(); pdfCache.delete(id);
+      S.docs = S.docs.filter(d => d.id !== id); reindex(); pdfCache.delete(id); pdfCache.delete(pdfKey(id, true));
       close("pd-confirm"); close("pd-doc");
       if ($("pd-un")) { Q.curId = ""; uqShow(); }
       say("המסמך נמחק");
@@ -616,7 +669,7 @@
     o.bufP = file.arrayBuffer().then(b => (o.buf = b));
     o.promise = UP_CHAIN = UP_CHAIN.then(async () => {
       try { const buf = await o.bufP; o.sha = await sha256(buf); const ex = await api("/permit-docs?sha=" + o.sha); if (ex.exists) o.dup = ex.doc; } catch (e) { o.err = e.message; }
-      if (!o.dup) { try { const r = await extractText(o.buf, 15); o.text = r.text; o.pages = r.pages; } catch (e) { o.textErr = e.message; } }
+      { try { const r = await extractText(o.buf, 15); o.text = r.text; o.pages = r.pages; } catch (e) { o.textErr = e.message; } }          // גם לקובץ שכבר קיים (כדי שיוצעו חברות לשיוך)
       o.done = true;
     }).catch(() => { o.done = true; });
     return o;
@@ -635,7 +688,7 @@
     o.promise.then(() => {
       if (U.cur !== c) return;
       c.analyzing = false; c.sha = o.sha;
-      if (o.dup) { upDuplicate(o.dup); return; }
+      c.dupDoc = o.dup || null;          // קובץ שכבר קיים: ממשיכים לבחירת חברות; השמירה מוסיפה את השיוך לקובץ הקיים (לא נשאר בלי אפשרות לשייך)
       c.text = o.text || ""; c.pages = o.pages; c.textErr = o.textErr;
       upReview(true);
       findBonds(c.text).then(b => { if (U.cur === c && b.length) { c.bonds = b; c.bondSel = new Set(b.map(x => x.row.id)); upReview(false); } }).catch(() => {});
@@ -650,7 +703,7 @@
   }
   function upDuplicate(doc) {
     $("pd-up-body").innerHTML = `<div class="pd-dup"><b>⚠ קובץ זהה בדיוק כבר קיים במאגר</b> (${E(doc.original_name || doc.id)}).${(doc.business_ids || []).length ? dupRoleHtml(doc, true) : "<br>המסמך עדיין לא משויך לאף חברה."}<div class="pd-sub" style="margin-top:6px">קובץ זהה לא נכנס פעמיים. אפשר לפתוח את המסמך הקיים ולהוסיף לו שיוך.</div></div>
-      <div class="pd-btns" style="margin-top:12px"><button class="pd-btn primary" onclick="PD._close('pd-upload');PD.openDoc('${doc.id}')">פתיחת המסמך הקיים</button><button class="pd-btn" onclick="PD._next()">${U.queue.length ? "דילוג לקובץ הבא" : "סיום"}</button></div>`;
+      <div class="pd-btns" style="margin-top:12px">${(doc.business_ids || []).length ? "" : `<button class="pd-btn primary" onclick="PD._close('pd-upload');PD._ndOpenDoc('${doc.id}')">שיוך המסמך לחברה</button>`}<button class="pd-btn ${(doc.business_ids || []).length ? "primary" : ""}" onclick="PD._close('pd-upload');PD.openDoc('${doc.id}')">פתיחת המסמך הקיים</button><button class="pd-btn" onclick="PD._next()">${U.queue.length ? "דילוג לקובץ הבא" : "סיום"}</button></div>`;
   }
   function upReview(fresh) {
     if (U.addCompany) return upReviewAC(fresh);
@@ -673,6 +726,7 @@
         <div class="pd-view"><iframe src="${c.url}#toolbar=0&navpanes=0&view=FitH" title="תצוגה מקדימה"></iframe></div>
         <div class="pd-side">
           <div class="pd-sub">${E(c.file.name)} · ${fmtSize(c.file.size)}${c.pages ? " · " + c.pages + " עמ'" : ""}${U.queue.length ? " · נותרו בתור: " + U.queue.length : ""}</div>
+          ${c.dupDoc ? `<div class="pd-warnbox">⚠ קובץ זהה כבר קיים במאגר (${E(c.dupDoc.original_name || c.dupDoc.id)}).${dupRoleHtml(c.dupDoc)}<div class="pd-sub">אפשר לבחור חברות ולשמור: השיוך יתווסף לקובץ הקיים.</div></div>` : ""}
           ${ocrBox(c, noText)}
           ${c.analyzing ? `<div class="pd-warnbox" style="background:#eef3fb;border-color:#b9c9e6;color:#1a3a5c">⏳ מנתח את המסמך ברקע (טקסט, ח.פ., הצעות שיוך). אפשר כבר לבחור חברה, סיווג ולשמור.</div>` : ""}
           <h4>שיוך לחברה ${sug.shared ? '<span class="pd-tag">מסמך משותף: כמה חברות</span>' : ""}${sug.doubt ? '<span class="pd-tag warn">יש ספק: כמה התאמות לפי שם</span>' : ""}</h4>
@@ -703,9 +757,9 @@
     try { const blob = await fetchPdfBlob(id), v = $("pd-ac-doc-v"); if (v) v.innerHTML = `<iframe src="${URL.createObjectURL(blob)}#toolbar=0&navpanes=0&view=FitH" title="המסמך" style="width:100%;height:100%;border:0;background:#fff"></iframe>`; }
     catch (e) { const v = $("pd-ac-doc-v"); if (v) v.innerHTML = `<div class="pd-empty" style="color:#fff">הקובץ לא נטען: ${E(e.message)}</div>`; }
   }
-  const AC_VIS = { "": "רק כללי", "פרטי": "יש פרטי", "רק פרטי": "רק פרטי" };
+  const AC_VIS = { "": "רק כללי", "פרטי": "יש פרטי", "רק פרטי": "רק פרטי", [BONDS_ONLY]: 'רק לאג"ח (אין היתר לחברה)' };
   function acState(b, t) {          // מצב הת"ע של סוג אחד: ok (קיים) / miss (חסר) / na (לא נדרש)
-    const d = slotDoc(b.id, t), need = t === "private" ? b.visibility === "פרטי" || b.visibility === "רק פרטי" : b.visibility !== "רק פרטי";
+    const d = slotDoc(b.id, t), need = needOf(b)[t === "private" ? "private" : "general"];
     const cls = d ? "ok" : need ? "miss" : "na";
     return { d, cls, st: d ? "✓" : need ? "חסר" : "לא נדרש" };
   }
@@ -797,7 +851,7 @@
   // ───────── ריבוי קבצים: רשימת קבצים (U.list) עם תמונות ממוזערות בצד, המסמך הנוכחי באמצע והכרטיסיות בצד שמאל; מעבר בין קבצים בלחיצה על התמונה הממוזערת ─────────
   function similarBiz(name, excludeId) {          // עסקים ברשימה בשם דומה לשם שמוקלד (הכלה או דמיון מקורב); לאזהרה "קיים עסק ברשימה על שם..." לפני הוספת עסק חדש
     const q = String(name || "").trim(); if (NORMN(q).length < 3) return [];
-    return bizList().filter(b => b.id !== excludeId).map(b => ({ b, sc: Math.max(fuzzy(q, b.registrar_name || ""), fuzzy(q, b.permit_name || "")) })).filter(x => x.sc >= 0.62).sort((x, y) => y.sc - x.sc).slice(0, 6).map(x => x.b);
+    return bizList().filter(b => b.id !== excludeId).map(b => ({ b, sc: Math.max(fuzzy(q, b.registrar_name || ""), fuzzy(q, b.permit_name || ""), fuzzy(q, b.heb_name || "")) })).filter(x => x.sc >= 0.62).sort((x, y) => y.sc - x.sc).slice(0, 6).map(x => x.b);
   }
   const simHtml = (name, excludeId) => { const l = similarBiz(name, excludeId); return l.length ? `<div class="pd-ac-sim">⚠ קיים עסק${l.length > 1 ? "ים" : ""} ברשימה על שם דומה:<ul>${l.map(b => `<li>${displayName(b, true)} <span class="pd-sub">${E((b.chp_number || "").trim() || "בלי ח.פ.")}</span></li>`).join("")}</ul></div>` : ""; };
   function acStart(files) {
@@ -988,9 +1042,20 @@
     const res = await fetch("/api/permit-docs", { method: "POST", headers: { ...authH(), "Content-Type": "application/json" },
       body: JSON.stringify({ file_b64: btoa(bin), name: c.file.name, doc_type: c.type, business_ids: ids, note: c.note || "" }) });
     const data = await res.json().catch(() => ({}));
-    if (res.status === 409 && data.doc) return data.doc;
+    if (res.status === 409 && data.doc) { seedPdf(data.doc, c.buf); return data.doc; }
     if (!res.ok) throw new Error(data.error || res.statusText);
+    seedPdf(data.doc, c.buf);
     return data.doc;
+  }
+  // העלאת היתר עיסקא לעסק שנוסף עכשיו מטופס "הוספת עסק" (admin.html): העלאה ושיוך לפי הבחירה פרטי / כללי / משותף
+  async function uploadForBiz(file, bid, slots) {
+    const type = slots.length === 2 ? "both" : slots[0];
+    const doc = await upPost({ buf: await file.arrayBuffer(), file, type, note: "" }, [bid]);
+    replaceDoc(doc);
+    const d = S.byId.get(doc.id) || doc;
+    const r = await api("/permit-docs/" + doc.id, "PUT", { business_ids: [...new Set([...((d && d.business_ids) || []), bid])], doc_type: type, slots: { [bid]: slots } });
+    replaceDoc(r.doc); refresh();
+    return r.doc;
   }
   async function upNewCo(hp, o) {          // שמירת המסמך, ואז הוספת החברה למאגר (טופס הוספת עסק עם ח.פ. ממולא) ושיוך המסמך אליה אחרי השמירה (o: { slots, type } מהבחירה פרטי / כללי / משותף)
     const c = U.cur; if (!c) return;
@@ -1016,9 +1081,23 @@
     } catch (e) { const el = $("pd-up-err"); if (el) el.textContent = "השמירה נכשלה: " + e.message; }
   }
   // שמירה ברקע: לחיצה על "שמירה" עוברת מיד לקובץ הבא; ההעלאה לאתר ממשיכה בתור, והמצב מוצג בראש החלון
+  // קישור מיד גם לרשימה (פרטי / כללי), לא רק שיוך לחברה: לפי סוג המסמך, לכל חברה שנבחרה שצריכה את הסוג הזה והמקום אצלה פנוי.
+  // שטר קיים באותו מקום לא מוחלף בשקט (נשאר כמועמד לבדיקה, כמו קודם)
+  function autoSlots(c) {
+    const want = c.type === "both" ? ["private", "general"] : c.type === "private" || c.type === "general" ? [c.type] : [];
+    if (!want.length) return null;
+    const out = {};
+    for (const id of c.sel) {
+      const b = bizById(id); if (!b) continue;
+      const need = needOf(b);
+      const free = want.filter(t => need[t] && (!slotDoc(id, t) || (c.dupDoc && slotDoc(id, t).id === c.dupDoc.id)));
+      if (free.length) out[id] = free;
+    }
+    return Object.keys(out).length ? out : null;
+  }
   function upSave() {
     const c = U.cur; if (!c) return;
-    const job = { c, ids: [...c.sel], type: c.type, note: c.note || "", name: c.file.name, status: "run", msg: "" };
+    const job = { c, ids: [...c.sel], type: c.type, note: c.note || "", name: c.file.name, status: "run", msg: "", slots: autoSlots(c) };
     U.jobs.push(job); upBg();
     if (U.queue.length) upNext(); else { U.cur = { ...c, url: "" }; upPick("✓ כל הקבצים נשלחו לשמירה. השמירה ממשיכה ברקע."); }
     U.jchain = U.jchain.then(() => upSend(job));
@@ -1032,14 +1111,19 @@
         body: JSON.stringify({ file_b64: btoa(bin), name: c.file.name, doc_type: job.type, business_ids: job.ids, note: job.note }) });
       const data = await res.json().catch(() => ({}));
       if (res.status === 409 && data.doc) {
-        replaceDoc(data.doc); job.doc = data.doc.id;
+        seedPdf(data.doc, c.buf); replaceDoc(data.doc); job.doc = data.doc.id;
         if (job.ext) { const co = await extEnsure(job.ext); await extAssign(data.doc.id, co.id); job.status = "ok"; job.msg = "קובץ זהה כבר היה במאגר: שויך מחדש"; S._fm = null; refresh(); upBg(); return; }
         if (job.vis && typeof inlineUpdateMany === "function") await inlineUpdateMany(job.vis.id, { visibility: job.vis.value });
         if (job.slots) { await upLink(job, data.doc); job.status = "ok"; job.msg = "קובץ זהה כבר היה במאגר: שויך מחדש"; S._fm = null; refresh(); upBg(); return; }
+        if (job.ids && job.ids.length) {          // קובץ קיים, שיוך בלי קישור לרשימה (למשל סוג לא ידוע): מוסיפים את החברות לקובץ הקיים
+          const d0 = S.byId.get(data.doc.id) || data.doc, have = d0.business_ids || [], ids = [...new Set([...have, ...job.ids])];
+          if (ids.length !== have.length) replaceDoc((await api("/permit-docs/" + d0.id, "PUT", { business_ids: ids })).doc);
+          job.status = "ok"; job.msg = "קובץ זהה כבר היה במאגר: נוסף לו השיוך"; S._fm = null; refresh(); upBg(); return;
+        }
         job.status = "dup"; job.msg = "קובץ זהה כבר קיים (" + (data.doc.original_name || data.doc.id) + ")"; upBg(); return;
       }
       if (!res.ok) throw new Error(data.error || res.statusText);
-      replaceDoc(data.doc); job.doc = data.doc.id;
+      seedPdf(data.doc, c.buf); replaceDoc(data.doc); job.doc = data.doc.id;
       if (job.vis && typeof inlineUpdateMany === "function") await inlineUpdateMany(job.vis.id, { visibility: job.vis.value });
       if (job.slots) await upLink(job, data.doc);
       if (job.ext) { const co = await extEnsure(job.ext); await extAssign(data.doc.id, co.id); }
@@ -1048,10 +1132,10 @@
     } catch (e) { job.status = "fail"; job.msg = e.message; upBg(); if (!$("pd-up-bg")) alert("השמירה של " + job.name + " נכשלה: " + e.message); }
   }
   async function upLink(job, doc) {          // שיוך לסלוט (פרטי / כללי / שניהם); השטר הקיים באותו סלוט עובר למסמכים נוספים (השרת מחליף), וטוענים אותו מחדש
-    const bid = Object.keys(job.slots)[0], slots = job.slots[bid];
-    const displaced = slots.map(t => slotDoc(bid, t)).filter(d => d && d.id !== doc.id).map(d => d.id);
-    const ids = [...new Set([...(doc.business_ids || []), bid])];
-    const r = await api("/permit-docs/" + doc.id, "PUT", { business_ids: ids, doc_type: job.type, slots: { [bid]: slots } });
+    const bids = Object.keys(job.slots);          // כמה חברות (העלאה רגילה עם בחירת כמה חברות) או אחת (חלון ההוספה)
+    const displaced = [...new Set(bids.flatMap(bid => job.slots[bid].map(t => slotDoc(bid, t)).filter(d => d && d.id !== doc.id).map(d => d.id)))];
+    const ids = [...new Set([...(doc.business_ids || []), ...(job.ids || []), ...bids])];
+    const r = await api("/permit-docs/" + doc.id, "PUT", { business_ids: ids, doc_type: job.type, slots: job.slots });
     replaceDoc(r.doc); if (displaced.length) await refetchDocs(displaced);
   }
   function upBg() {
@@ -1088,7 +1172,7 @@
         const data = await res.json().catch(() => ({}));
         if (res.status === 409 && data.doc) { BK.dup.push({ name: file.name, doc: data.doc }); continue; }
         if (!res.ok) throw new Error(data.error || res.statusText);
-        replaceDoc(data.doc); BK.ok.push({ name: file.name, doc: data.doc });
+        seedPdf(data.doc, buf); replaceDoc(data.doc); BK.ok.push({ name: file.name, doc: data.doc });
       } catch (e) { BK.fail.push({ name: file.name, err: e.message || "שגיאה" }); }
     }
     refresh();
@@ -1144,7 +1228,7 @@
   }
   function unassignedList() {
     const f = Q.filter.trim().toLowerCase();
-    const l = S.docs.filter(d => (inView(d, Q.view) || (d.id === Q.curId && !isOther(d))) && (!Q.batch || d.source_ref === Q.batch) && srcOk(d) && !Q.skipped.has(d.id) && !Q.busy.has(d.id) && !isApproved("doc:" + d.id) &&
+    const l = S.docs.filter(d => (inView(d, Q.view) || (d.id === Q.curId && !isOther(d))) && (!Q.batch || d.source_ref === Q.batch) && srcOk(d) && !Q.skipped.has(d.id) && !Q.busy.has(d.id) && (!isApproved("doc:" + d.id) || (Q.view === "un" && isUnassigned(d))) &&
         (!f || docHay(d).includes(f)));
     if (Q.view === "review") return l.sort((a, b) => String(bizName((a.business_ids || [])[0])).localeCompare(String(bizName((b.business_ids || [])[0])), "he") || String(a.original_name || "").localeCompare(String(b.original_name || ""), "he") || String(a.id).localeCompare(String(b.id)));      // מסמכים של אותה חברה צמודים; סדר יציב
     return l.sort((a, b) => sugOf(b).length - sugOf(a).length || String(a.source_title || a.original_name).localeCompare(String(b.source_title || b.original_name), "he"));
@@ -1281,7 +1365,7 @@
   }
   function ucard(b, d, o) {          // כרטיסית חברה קטנה: שם, ח.פ., כללי/פרטי, ראשיים 1/2, נוספים; מתחת: כפתורי שיוך
     o = o || {};
-    const f = cfeat(b, d), need = needOf(b), reg = b.visibility === "רק פרטי" ? "רק פרטי" : b.visibility === "פרטי" ? "פרטי" : "כללי";
+    const f = cfeat(b, d), need = needOf(b), reg = regOf(b);
     const act = o.assigned ? `<div class="pd-uc-act"><span class="pd-sub">שיוך:</span><button class="pd-link2" onclick="PD._unPicker('change','biz','${b.id}')">שינוי</button><button class="pd-link2" style="color:#c0392b" onclick="PD._unDetach('${b.id}')">ביטול</button></div>`
       : `<div class="pd-uc-act"><button class="pd-mini" onclick="PD._unAct('${b.id}','only')">שיוך בלבד</button>${need.private ? `<button class="pd-mini link" onclick="PD._unAct('${b.id}','private')">הת"ע פרטי</button>` : ""}${need.general ? `<button class="pd-mini link" onclick="PD._unAct('${b.id}','general')">הת"ע כללי</button>` : ""}</div>`;
     return `<div class="pd-uc ${f.me ? "is-main" : ""}"><div class="pd-uc-top" onclick="PD.openManage('${b.id}')" title="ניהול מסמכי החברה">
@@ -1490,6 +1574,7 @@
       for (const g of grp.slice().reverse()) for (const o of g.others || []) { try { const r2 = await api("/permit-docs/" + o.id, "PUT", { slots: { [o.bid]: o.slot } }); replaceDoc(r2.doc); } catch { /* המסמך כבר לא קיים */ } }
     } catch (err) { alert("הביטול נכשל: " + err.message); return; }
     histSet(h.slice(0, from)); say("השיוך בוטל"); refresh();
+    if (isApproved("doc:" + e.id)) { try { await setReview("doc:" + e.id, ""); } catch { /* ללא */ } }          // אחרת המסמך נשאר "מאושר" ונעלם מרשימת הלא משויכים (למרות שנספר בלשונית)
     if ($("pd-un")) { Q.curId = ""; uqShow(); }
     undoRefresh();
   }
@@ -1611,7 +1696,7 @@
     if (b.post) return cdShowPost(b);
     if (!CD.filter.trim()) { try { localStorage.setItem(cdPosKey(), JSON.stringify({ id: b.id, i: CD.i })); } catch { /* בלי אחסון */ } }
     if (CD.curBiz !== b.id) { CD.curBiz = b.id; CD.selDoc = ""; }
-    const f = cfeat(b, null), need = needOf(b), reg = b.visibility === "רק פרטי" ? "רק פרטי" : b.visibility === "פרטי" ? "פרטי" : "כללי";
+    const f = cfeat(b, null), need = needOf(b), reg = regOf(b);
     const docs = liveDocs(b.id), slotsFirst = ["private", "general"].map(t => slotDoc(b.id, t)).filter((x, i, a) => x && a.indexOf(x) === i), ex = docs.filter(d => !slotsOf(d, b.id).length);
     const flags = flagsOfCompany(b.id), sug = sugFor(b.id);
     if (!CD.selDoc || !S.byId.get(CD.selDoc)) CD.selDoc = (CD.mode === "suggest" && sug[0] ? sug[0].d.id : (flags[0] || {}).d ? flags[0].d.id : (slotsFirst[0] || docs[0] || (sug[0] || {}).d || {}).id) || "";
@@ -1964,7 +2049,7 @@
     const d = unassignedList()[Q.i]; if (!d) return;
     if ((d.business_ids || []).length === 1 && !(d.ext_ids || []).length && !confirm("זו החברה האחרונה של המסמך. הוא יחזור למסמכים הלא משויכים. להמשיך?")) return;
     const before = snapDoc(d);
-    api("/permit-docs/" + d.id, "PUT", { business_ids: (d.business_ids || []).filter(x => x !== bizId) }).then(r => { replaceDoc(r.doc); pushHist(before, "הוסר שיוך ל" + bizName(bizId)); uqAfter(); refresh(); }).catch(e => alert("הפעולה נכשלה: " + e.message));
+    api("/permit-docs/" + d.id, "PUT", { business_ids: (d.business_ids || []).filter(x => x !== bizId) }).then(r => { replaceDoc(r.doc); if (isUnassigned(r.doc) && isApproved("doc:" + d.id)) setReview("doc:" + d.id, "").catch(() => {}); pushHist(before, "הוסר שיוך ל" + bizName(bizId)); uqAfter(); refresh(); }).catch(e => alert("הפעולה נכשלה: " + e.message));
   }
   async function uqRestore() {
     const d = unassignedList()[Q.i]; if (!d) return;
@@ -2094,8 +2179,26 @@
 
   // ───────── תמונה קטנה של העמוד הראשון (pdf.js, עד 3 במקביל) ─────────
   const thumbs = new Map(), thumbUrls = new Map(), thumbWait = []; let thumbActive = 0;
+  // התמונות נשמרות גם בדפדפן (IndexedDB; הקובץ של מסמך לעולם אינו משתנה): בפתיחה הבאה של חלון החברה הן מוצגות מיד, בלי להוריד ולצייר שוב את השטרות
+  let thumbDbP = null;
+  function thumbDb() {
+    if (!thumbDbP) thumbDbP = new Promise(res => {
+      try { const rq = indexedDB.open("hl_pd_thumbs", 1); rq.onupgradeneeded = () => rq.result.createObjectStore("t"); rq.onsuccess = () => res(rq.result); rq.onerror = () => res(null); rq.onblocked = () => res(null); }
+      catch { res(null); }
+    });
+    return thumbDbP;
+  }
+  async function thumbGet(id) {
+    const db = await thumbDb(); if (!db) return "";
+    return new Promise(res => { try { const rq = db.transaction("t").objectStore("t").get(id); rq.onsuccess = () => res(typeof rq.result === "string" ? rq.result : ""); rq.onerror = () => res(""); } catch { res(""); } });
+  }
+  async function thumbPut(id, url) {
+    const db = await thumbDb(); if (!db || !url) return;
+    try { db.transaction("t", "readwrite").objectStore("t").put(url, id); } catch { /* בלי מקום: בלי שמירה */ }
+  }
   function thumb(id) {
     if (thumbs.has(id)) return thumbs.get(id);
+    const saved = thumbGet(id);
     const run = async () => {
       try {
         const pdf = await pdfDoc(await (await fetchPdfBlob(id)).arrayBuffer());
@@ -2106,10 +2209,10 @@
         return cv.toDataURL("image/jpeg", 0.72);
       } catch { return ""; }
     };
-    const p = new Promise(res => {
-      const go = () => { thumbActive++; run().then(res).finally(() => { thumbActive--; const n = thumbWait.shift(); if (n) n(); }); };
+    const p = saved.then(u => u || new Promise(res => {
+      const go = () => { thumbActive++; run().then(u2 => { thumbPut(id, u2); res(u2); }).finally(() => { thumbActive--; const n = thumbWait.shift(); if (n) n(); }); };
       thumbActive < 3 ? go() : thumbWait.push(go);
-    }).then(u => { if (u) thumbUrls.set(id, u); else thumbs.delete(id); return u; });
+    })).then(u => { if (u) thumbUrls.set(id, u); else thumbs.delete(id); return u; });
     thumbs.set(id, p);
     return p;
   }
@@ -2117,7 +2220,7 @@
   // ───────── חלון "ניהול מסמכים" לחברה ─────────
   const M = { biz: "", share: new Set(), move: "", menu: "", bond: "", bondQ: "", subNew: false };
   // רישום החברה ברשימות (כללי / פרטי / רק פרטי): תווית, שינוי ומחיקה מהרשימה
-  const regLabel = b => b.visibility === "רק פרטי" ? "רק פרטי" : b.visibility === "פרטי" ? "פרטי" : "כללי";
+  const regLabel = regOf;
   function regChange() {
     const b = bizById(M.biz); if (!b) return;
     const cur = regLabel(b), btn = (l) => `<button class="pd-btn ${cur === l ? "sel" : ""}" onclick="PD._regSet('${l}')">${l}</button>`;
@@ -2217,8 +2320,26 @@
     const ck = b.id + "|" + keys.join("|"), cache = S._ndc && S._ndc.df === S.nameDf ? S._ndc : (S._ndc = { df: S.nameDf, m: new Map() });
     if (cache.m.has(ck)) return cache.m.get(ck);
     cache.m.set(ck, out);
-    for (const [n, ids] of S.nameDf) if (ids.size <= NGENERIC_DF && keys.some(k => nameHit(n, k))) for (const id of ids) out.add(id);
+    const idx = nameWordIdx();
+    for (const k of keys) for (const n of idx.get(k.split(" ")[0]) || []) if (nameHit(n, k)) for (const id of S.nameDf.get(n)) out.add(id);
     return out;
+  }
+  // מילה -> שמות (שאינם כלליים) שמופיעה בהם כמילה שלמה. התאמה (nameHit) מחייבת שהמילה הראשונה של שם החברה תופיע כמילה שלמה בשם שבמסמך,
+  // כך שמספיק לבדוק רק את השמות שמכילים אותה (במקום כל השמות × כל החברות)
+  function nameWordIdx() {
+    if (S._nwi && S._nwi.df === S.nameDf) return S._nwi.m;
+    const m = new Map();
+    for (const [n, ids] of S.nameDf) { if (ids.size > NGENERIC_DF) continue; for (const w of new Set(n.split(" "))) { if (!m.has(w)) m.set(w, []); m.get(w).push(n); } }
+    S._nwi = { df: S.nameDf, m };
+    return m;
+  }
+  function coWordIdx() {          // מילה ראשונה של שם חברה -> [{ b, k }] (לחיפוש הפוך: חברות ששמן מופיע בשם שבמסמך)
+    const ci = coIndex();
+    if (S._cwi && S._cwi.ci === ci) return S._cwi.m;
+    const m = new Map();
+    for (const x of ci) for (const k of x.keys) { const w = k.split(" ")[0]; if (!m.has(w)) m.set(w, []); m.get(w).push({ b: x.b, k }); }
+    S._cwi = { ci, m };
+    return m;
   }
   function coIndex() {
     if (S._coIdx && S._coIdxN === bizList().length) return S._coIdx;
@@ -2228,7 +2349,8 @@
   function companiesByName(d) {          // חברות ששמן מופיע במסמך
     const ns = S.docNames && S.docNames.get(d.id); if (!ns) return [];
     const out = new Map();
-    for (const n of ns) { if (nameGeneric(n)) continue; for (const x of coIndex()) if (x.keys.some(k => nameHit(n, k))) out.set(x.b.id, x.b); }
+    const idx = coWordIdx();
+    for (const n of ns) { if (nameGeneric(n)) continue; for (const w of new Set(n.split(" "))) for (const x of idx.get(w) || []) if (!out.has(x.b.id) && nameHit(n, x.k)) out.set(x.b.id, x.b); }
     return [...out.values()];
   }
   function hintDocs(b, miss) {          // מסמכים שנמצא בהם ח.פ. או שם של החברה ואינם משויכים אליה כלל (מסמך שכבר משויך לחברה, גם כנוסף או לאג"ח, אינו הצעה), וסוגם מתאים לשטר החסר: [{ d, why }]
@@ -2241,7 +2363,16 @@
     return out;
   }
   const SUG_TYPES = ["private", "general"];          // הצעות: כל מסמך לא משויך שנמצא בו ח.פ. או שם החברה, בלי קשר לסוג השטר שחסר
-  function ndMissing() {
+  let ndmMemo = null;
+  const HE_COLL = new Intl.Collator("he");
+  function ndMissing() {          // נקרא כמה פעמים באותו ציור (מספר בלשונית / בכרטיס, והטבלה): מחושב פעם אחת, והתוצאה נמחקת מיד אחרי הציור
+    const k = [ND.miss, ND.sug, ND.q, S._rv, bizList().length, !!S.nameDf, !!S.hp].join("|");
+    if (ndmMemo && ndmMemo.k === k && ndmMemo.list === bizList()) return ndmMemo.rows;
+    const rows = ndMissing0();
+    ndmMemo = { k, list: bizList(), rows }; Promise.resolve().then(() => { ndmMemo = null; });
+    return rows;
+  }
+  function ndMissing0() {
     const out = [];
     for (const b of bizList()) {
       if (INACTIVE_ST.test(b.registry_status || "")) continue;
@@ -2256,7 +2387,7 @@
     }
     const f = ND.q.trim().toLowerCase();
     return out.filter(e => !f || `${displayName(e.b)} ${e.b.chp_number || ""}`.toLowerCase().includes(f) || fuzzy(f, displayName(e.b)) >= 0.5)
-      .sort((x, y) => String(displayName(x.b)).localeCompare(String(displayName(y.b)), "he"));
+      .map(e => ({ e, n: String(displayName(e.b)) })).sort((x, y) => HE_COLL.compare(x.n, y.n)).map(x => x.e);
   }
   const ndDocsB = () => S.docs.filter(d => isUnassigned(d) && d.doc_type !== "other");
   const ndExt = () => S.ext.filter(x => ND.gone || extGroup(x) === "nodb");
@@ -2278,7 +2409,7 @@
     if (!($("pd-nd-body") && $("pd-nd-tabs") && app.contains($("pd-nd-body")))) {
       app.innerHTML = `<div class="admin-tabs" id="pd-nd-tabs"></div><div id="pd-nd-body"></div>`;
     }
-    (S.loaded ? Promise.resolve() : load()).then(() => loadNames()).then(ndShow);
+    Promise.all([S.loaded ? null : load(), loadNames()]).then(ndShow);          // המסמכים והשמות במקביל (לא בזה אחר זה)
     if (S.loaded) ndShow();
   }
   function ndShow() {
@@ -2292,6 +2423,7 @@
       return;
     }
     body.innerHTML = ND.tab === "a" ? ndTabA() : ND.tab === "b" ? ndTabB() : ND.tab === "e" ? ndTabE() : ndTabC();
+    if (ND.tab === "e") jWatch();
     if (keepEl) { const n = $(keepEl.id); if (n) { n.replaceWith(keepEl); keepEl.focus(); try { keepEl.setSelectionRange(ks[0], ks[1]); } catch { /* בלי בחירה */ } } }          // שדה החיפוש נשאר אותו אלמנט: ההקלדה לא נקטעת ולא נאבדים תווים
   }
   const ndSearchBox = ph => `<input class="pd-in" id="pd-nd-q" style="flex:1;min-width:220px" placeholder="${ph}" value="${E(ND.tab === "c" ? ND.sq : ND.q)}" oninput="PD._ndQ(this.value)" autocomplete="off">`;
@@ -2331,11 +2463,50 @@
       return `<tr class="go" onclick="PD.openDoc('${x.id}')"><td>${E(x.name || x.id)}</td><td>${x.page}</td><td class="pd-nd-hl">${E(x.snippet || "").replace(/\[/g, "<mark>").replace(/\]/g, "</mark>")}</td><td class="pd-sub">${cos ? E(cos) : "לא משויך"}</td></tr>`; }).join("") + "</tbody></table>" : '<div class="pd-sub">לא נמצא בטקסט המסמכים</div>';
   }
   // ───────── לשונית חיפוש: בצד אחד חברות (מאגר + רשם, התאמה מקורבת), בצד השני חיפוש בתוך טקסט השטרות ─────────
-  function ndTabF() {
-    return `<div class="pd-f-cols"><div class="pd-f-col"><h4>חיפוש חברות (מהמאגר ומהרשם)</h4>
-        <input class="pd-in" id="pd-f-q" value="${E(ND.fq)}" placeholder="שם חברה / שותפות / עמותה, או ח.פ." oninput="PD._fQ(this.value)" autocomplete="off"><div id="pd-f-res" style="margin-top:8px"></div></div>
-      <div class="pd-f-col"><h4>חיפוש בתוך השטרות</h4>
-        <input class="pd-in" id="pd-nd-tq" value="${E(ND.tq)}" placeholder="חיפוש בטקסט של כל המסמכים (למשל: מסלול הלכה)" oninput="PD._ndTq(this.value)" autocomplete="off"><div id="pd-nd-tres" style="margin-top:8px"></div></div></div>`;
+  function ndTabF() {          // שדה אחד שמחפש בכל מקום, והתוצאות מחולקות לפי סוג: חברות, אג"ח, שטרות לפי שם, שטרות לפי תוכן
+    const sec = (id, ico, title, cnt) => `<div class="pd-f-sec"><h4 class="pd-f-h">${ico} ${title}${cnt ? ` <span class="pd-tabn" id="${cnt}"></span>` : ""}</h4><div id="${id}" style="margin-top:6px"></div></div>`;
+    return `<div class="pd-f-one">
+      <input class="pd-in" id="pd-f-q" value="${E(ND.fq)}" placeholder='חיפוש בכל האתר: שם חברה / ח.פ., אג"ח, שם קובץ של שטר, או טקסט בתוך השטרות (למשל: מסלול הלכה)' oninput="PD._fQ(this.value)" autocomplete="off" style="font-size:16px;padding:10px 12px">
+      <div class="pd-sub" id="pd-f-hint" style="margin:4px 0 10px">הקלד 2 תווים לפחות. התוצאות מחולקות לפי סוג.</div>
+      ${sec("pd-f-res", "🏢", "חברות (מהמאגר ומהרשם)")}
+      ${sec("pd-f-bonds", "📈", 'אג"ח', "pd-f-bn")}
+      ${sec("pd-f-docs", "📄", "שטרות לפי שם הקובץ / כותרת / הערה / שם החברה", "pd-f-dn")}
+      ${sec("pd-nd-tres", "🔎", "שטרות לפי תוכן (טקסט בתוך המסמך)")}
+    </div>`;
+  }
+  const normQ = x => String(x || "").replace(/["'׳״`]/g, "").toLowerCase();
+  const qWords = q => normQ(q).split(/\s+/).filter(Boolean);
+  function docsByNameSearch(q) {          // שטרות לפי שם הקובץ (וגם כותרת, הערה ושמות החברות המשויכות); כל המילים חייבות להופיע
+    const box = $("pd-f-docs"); if (!box) return;
+    const ws = qWords(q), n = $("pd-f-dn");
+    const rows = S.docs.filter(d => { const h = normQ(docHay(d)); return ws.every(w => h.includes(w)); }).slice(0, 40);
+    if (n) n.textContent = rows.length ? (rows.length >= 40 ? "40+" : rows.length) : "";
+    box.innerHTML = rows.length ? `<table class="pd-nd-tbl"><thead><tr><th>שם הקובץ</th><th>סיווג</th><th>שיוך</th></tr></thead><tbody>` + rows.map(d => {
+      const cos = (d.business_ids || []).map(b => displayName(bizById(b) || { permit_name: "?" })).join(", ");
+      return `<tr class="go" onclick="PD.openDoc('${d.id}')"><td>${E(d.original_name || d.id)}${d.source_title ? `<div class="pd-sub">${E(d.source_title)}</div>` : ""}</td><td><span class="pd-chip" style="background:${TCOL[d.doc_type] || TCOL.unknown}">${TL[d.doc_type] || ""}</span></td><td class="pd-sub">${cos ? E(cos) : "לא משויך"}</td></tr>`; }).join("") + "</tbody></table>"
+      : `<div class="pd-sub">לא נמצא שטר בשם הזה</div>`;
+  }
+  async function bondsSearch(q) {          // אג"ח: שם הנייר, סימול, מספר נייר, שם החברה המנפיקה או ח.פ.
+    const box = $("pd-f-bonds"); if (!box) return;
+    const seq = ND._bseq = (ND._bseq || 0) + 1, ws = qWords(q);
+    const all = await bondList(); if (seq !== ND._bseq || !$("pd-f-bonds")) return;
+    const rows = all.filter(r => { const h = normQ(`${r.name} ${r.symbol} ${r.id} ${r.company} ${r.chp}`); return ws.every(w => h.includes(w)); }).slice(0, 30);
+    const n = $("pd-f-bn"); if (n) n.textContent = rows.length ? (rows.length >= 30 ? "30+" : rows.length) : "";
+    const byChp = new Map(bizList().filter(b => digitsOf(b.chp_number)).map(b => [digitsOf(b.chp_number), b]));
+    box.innerHTML = rows.length ? rows.map(r => { const b = byChp.get(digitsOf(r.chp));
+      return `<div class="pd-reg"${b ? ` style="cursor:pointer" onclick="PD.openManage('${b.id}')" title="פתיחת החברה"` : ""}><div><b>${E(r.name)}</b> <span class="pd-sub">${E(r.symbol)} · נייר ${E(r.id)}</span></div><div class="pd-sub">${E(r.company)}${r.chp ? " · ח.פ. " + E(r.chp) : ""}</div></div>`; }).join("")
+      : `<div class="pd-sub">לא נמצאה אג"ח</div>`;
+  }
+  function unifiedSearch() {          // כל סוגי החיפוש מאותו שדה
+    const q = String(ND.fq || "").trim(); ND.tq = ND.fq;
+    const hint = $("pd-f-hint");
+    if (q.length < 2) {
+      for (const id of ["pd-f-res", "pd-f-bonds", "pd-f-docs", "pd-nd-tres"]) { const el = $(id); if (el) el.innerHTML = ""; }
+      for (const id of ["pd-f-bn", "pd-f-dn"]) { const el = $(id); if (el) el.textContent = ""; }
+      if (hint) hint.style.display = ""; return;
+    }
+    if (hint) hint.style.display = "none";
+    fSearch(); bondsSearch(q); docsByNameSearch(q); ndTextSearch(q);
   }
   const levelColor = { "פרטי": "#7a3b8f", "כללי": "#1e4570", "רק פרטי": "#b8860b" };
   function fCard(b, sc) {
@@ -2349,7 +2520,7 @@
     const box = $("pd-f-res"), q = ND.fq.trim(); if (!box) return;
     if (q.length < 2) { box.innerHTML = ""; return; }
     const seq = ND._fseq = (ND._fseq || 0) + 1, dg = q.replace(/\D/g, "");
-    const local = bizList().map(b => ({ b, sc: (dg.length >= 4 && (b.chp_number || "").includes(dg)) ? 2 : Math.max(fuzzy(q, b.registrar_name), fuzzy(q, b.permit_name), fuzzy(q, displayName(b))) })).filter(x => x.sc >= 0.5).sort((a, b) => b.sc - a.sc).slice(0, 15);
+    const local = bizList().map(b => ({ b, sc: (dg.length >= 4 && (b.chp_number || "").includes(dg)) ? 2 : Math.max(fuzzy(q, b.registrar_name), fuzzy(q, b.permit_name), fuzzy(q, b.heb_name || ""), fuzzy(q, displayName(b))) })).filter(x => x.sc >= 0.5).sort((a, b) => b.sc - a.sc).slice(0, 15);
     const exts = S.ext.map(x => ({ x, sc: (dg.length >= 4 && (x.chp || "").includes(dg)) ? 2 : fuzzy(q, x.name) })).filter(r => r.sc >= 0.5).sort((a, b) => b.sc - a.sc).slice(0, 6);
     box.innerHTML = `<div class="pd-grp">במאגר שלנו${local.length ? "" : ": לא נמצא"}</div>` + local.map(r => fCard(r.b, r.sc)).join("") +
       (exts.length ? `<div class="pd-grp weak">חברות לא רשומות (יש להן שטר)</div>` + exts.map(r => `<div class="pd-reg"><b>${E(r.x.name)}</b> <span class="pd-st bad">${EXT_HE[r.x.status] || r.x.status}</span><div class="pd-sub">${E(r.x.chp || "")} · ${(r.x.doc_ids || []).length} שטרות</div></div>`).join("") : "") +
@@ -2368,8 +2539,8 @@
   function searchPage(el) {          // דף "חיפוש" בראשי הניהול (במקום לשונית בדשבורד)
     if (!el) return;
     el.innerHTML = ndTabF();
-    const go = () => { if ($("pd-f-q")) { if (ND.fq.trim().length >= 2) fSearch(); if (ND.tq.trim().length >= 2) ndTextSearch(ND.tq); } };
-    go(); (S.loaded ? Promise.resolve() : load()).then(() => loadNames()).then(go);
+    const go = () => { if ($("pd-f-q") && ND.fq.trim().length >= 2) unifiedSearch(); };
+    go(); Promise.all([S.loaded ? null : load(), loadNames()]).then(go);
   }
   function ndTabC() {
     const q = ND.sq.trim();
@@ -2452,7 +2623,7 @@
   async function ndSearchC() {          // חיפוש בחברות שלנו (עם התאמה מקורבת) + ברשם החברות
     const box = $("pd-nd-res"), q = ND.sq.trim(); if (!box) return;
     const seq = ND._seq = (ND._seq || 0) + 1, dg = q.replace(/\D/g, "");
-    const local = bizList().map(b => ({ b, sc: (dg.length >= 4 && (b.chp_number || "").includes(dg)) ? 2 : Math.max(fuzzy(q, b.registrar_name), fuzzy(q, b.permit_name), fuzzy(q, displayName(b))) })).filter(x => x.sc >= 0.5).sort((a, b) => b.sc - a.sc).slice(0, 12);
+    const local = bizList().map(b => ({ b, sc: (dg.length >= 4 && (b.chp_number || "").includes(dg)) ? 2 : Math.max(fuzzy(q, b.registrar_name), fuzzy(q, b.permit_name), fuzzy(q, b.heb_name || ""), fuzzy(q, displayName(b))) })).filter(x => x.sc >= 0.5).sort((a, b) => b.sc - a.sc).slice(0, 12);
     const exts = S.ext.map(x => ({ x, sc: (dg.length >= 4 && (x.chp || "").includes(dg)) ? 2 : fuzzy(q, x.name) })).filter(r => r.sc >= 0.5).sort((a, b) => b.sc - a.sc).slice(0, 8);
     const loc = `<div class="pd-grp">במאגר שלנו${local.length ? "" : ": לא נמצא"}</div>` + local.map(r => `<button class="pd-pick" onclick="PD.openManage('${r.b.id}')">${displayName(r.b, true)} <span class="pd-sub">${E(r.b.chp_number || "")}</span>${stTag(r.b.registry_status)}${r.sc < 1 ? ' <span class="pd-sub">(שם דומה)</span>' : ""}</button>`).join("") +
       (exts.length ? `<div class="pd-grp weak">ברשימת החברות שאינן במאגר</div>` + exts.map(r => `<div class="pd-pick" style="cursor:default;border-color:#c9b46a;background:#fffaf0">${E(r.x.name)} <span class="pd-sub">${E(r.x.chp || "")}</span> <span class="pd-st bad">${EXT_HE[r.x.status] || r.x.status}</span> ${(r.x.doc_ids || []).length} שטרות</div>`).join("") : "");
@@ -2467,12 +2638,15 @@
   }
 
   // ───────── מצטרפים להיתר עיסקא (נתונים אישיים: מנהל בלבד; מפוענחים בשרת ונשארים רק בזיכרון הדף) ─────────
-  const J = { rows: null, total: 0, cancels: 0, loading: false, err: "", q: "", f: "all", fa: "all", cf: {}, shown: 200, open: "", view: "list", cl: null, clErr: "" };
+  const J_HIDDEN_TOOLS = false;          // כפתורי "שגיאות כתיב באימייל" ו"כפילויות האתר הישן" מוסתרים בינתיים (הקוד נשאר; true להצגה)
+  const J = { mailSent: {}, faxSent: {}, rows: null, total: 0, cancels: 0, loading: false, err: "", q: "", f: "all", fa: "all", cf: {}, shown: 200, open: "", view: "list", cl: null, clErr: "" };
   const jUserBusy = () => { const a = document.activeElement, b = $("pd-nd-body"); return !!(J.q || J.f !== "all" || J.fa !== "all" || Object.values(J.cf).some(v => String(v || "").trim()) || (a && b && b.contains(a) && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))); };
   const jProg = () => { const el = $("pd-j-prog"); if (el) el.textContent = J.loading ? `נטען ${J.rows.length} מתוך ${J.total}… ` : ""; };
   async function jLoad() {
     if (J.loading || J.rows) return;
     J.loading = true; J.err = ""; J.rows = [];
+    if (!J.nedStarted) { J.nedStarted = true; jNedBg(); }          // פעם אחת בכל טעינה של הניהול
+    J.mailLoaded = false; api("/joiners-confirm").then(r => { J.mailSent = r.sent || {}; J.faxSent = r.fax || {}; J.mailLoaded = true; if (ND.tab === "e" && !jUserBusy()) ndShow(); }).catch(() => {});          // מי קיבל אישור: נטען במקביל לרשימה (עד שנטען - העמודה ריקה, ולא "לא נשלח")
     try {
       for (let off = 0, cur = null; ; off += 400) {          // דפדוף לפי סמן (next) - כל עמוד קורא רק את שורותיו במסד; הספירות מגיעות בעמוד הראשון
         const r = await api(`/joiners?limit=400` + (cur ? `&after=${encodeURIComponent(cur)}` : ""));
@@ -2484,6 +2658,20 @@
     } catch (e) { J.err = e.message || "שגיאה"; J.rows = null; }
     J.loading = false;
     if (ND.tab === "e") ndShow();
+    if (J.needReload) { J.needReload = false; J.rows = null; jLoad(); }          // המשיכה מנדרים הסתיימה בזמן הטעינה: טוענים מחדש
+  }
+  // פתיחת רשימת המצטרפים: משיכה מנדרים פלוס ברקע (כולל שליחת אישורים למצטרפים חדשים), בלי לעכב את טעינת הנתונים; ספינר ליד הכפתור, ובסיום - רענון הרשימה
+  function jNedSpin() { const el = $("pd-j-nedspin"); if (el) el.innerHTML = J.nedBusy ? '<span class="pd-spin" title="מושך מנדרים פלוס ושולח אישורים…"></span>' : (J.nedErr ? `<span title="${E(J.nedErr)}" style="color:#c0392b">⚠</span>` : ""); }
+  async function jNedBg() {
+    if (J.nedBusy) return;
+    J.nedBusy = true; J.nedErr = ""; jNedSpin();
+    let added = 0, mailed = 0;
+    try { for (let i = 0; i < 2000; i++) { const r = await api("/joiners-nedarim-sync", "POST", { mail: true }); added += r.added || 0; mailed += (r.mailed || 0) + (r.faxed || 0); if (!r.more) break; } }
+    catch (e) { J.nedErr = "משיכה מנדרים פלוס נכשלה: " + (e.message || "שגיאה"); }
+    J.nedBusy = false; jNedSpin();
+    if (added) { if (J.loading) J.needReload = true; else { J.rows = null; jLoad(); } }
+    // אישורים שנשלחו במשיכה: מרעננים את עמודת "אישור במייל" גם אם הרשימה כבר נטענה (אחרת נשאר "לא נשלח" עד רענון הדף)
+    else if (mailed && J.rows) api("/joiners-confirm").then(r => { J.mailSent = r.sent || {}; J.faxSent = r.fax || {}; if (ND.tab === "e" && !jUserBusy()) ndShow(); }).catch(() => {});
   }
   const jName = r => `${r.first} ${r.last}`.trim() || "(בלי שם)";
   const jDate = v => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v || ""); return m ? `${m[3]}/${m[2]}/${m[1]}` : ""; };          // יום/חודש/שנה
@@ -2524,18 +2712,26 @@
     if (/טלפון/.test(o["ערוץ"] || "")) return "טלפון";
     if (/^nedarim/.test(s)) return "נדרים פלוס";
     if (s === "site:embed") return "אתר";
-    if (s === "site:kehilot") return "קהילות";
-    if (/^cfdb7/.test(s)) return "אתר ישן";
+    if (s === "site:kehilot") return "קהילות - טופס חדש";          // הטופס הישיר (לא המוטמע בוורדפרס): דף הקהילות / קישור ישיר
+    if (/^excel:/.test(s)) return o["מקור"] || s.slice(6);          // רשימה שיובאה (למשל "קהילות"): התווית כפי שהוזנה בייבוא
+    if (/^(cfdb7|advcf7)/.test(s)) return "אתר ישן (טופס " + (s.split(":")[1] || "") + ")";
     if (s === "admin") return "ידני";
     return "";
   }
   function jX(r) {
     if (r._x) return r._x;
     let o = {}; try { const j = JSON.parse(r.extra || ""); if (j && typeof j === "object" && !Array.isArray(j)) o = j; } catch { /* טקסט חופשי */ }
-    const shown = new Set(["כתובת", "טלפון נוסף", "פקס", "ערוץ", ...Object.keys(J_REC)]);
-    return (r._x = { addr: String(o["כתובת"] || ""), phone2: String(o["טלפון נוסף"] || ""), fax: String(o["פקס"] || ""), src: jSrc(r, o),
+    const shown = new Set(["כתובת", "עיר", "טלפון נוסף", "פקס", "ערוץ", "Field1", "Field11", "Field12", ...Object.keys(J_REC)]);
+    let addr = String(o["כתובת"] || "").trim(); const city = String(o["עיר"] || "").trim();
+    if (city && addr.endsWith(", " + city)) addr = addr.slice(0, -(city.length + 2)).trim();          // רישומים ישנים (מייל / טלפון): העיר הייתה בסוף הכתובת - מוצגת בשורה נפרדת
+    return (r._x = { addr, city: city && !addr.includes(city) ? city : "", phone2: String(o["טלפון נוסף"] || ""), fax: String(o["פקס"] || ""), src: jSrc(r, o),
       rest: Object.keys(o).filter(k => !shown.has(k) && o[k]).map(k => `${k}: ${o[k]}`).join(" · "), raw: Object.keys(o).length ? "" : String(r.extra || "") });
   }
+  // קבוצת מקור לסינון (לכל טופס באתר הישן יש מספר משלו - בסינון הם אחת): טלפון / אתר / נדרים פלוס / קהילות / אתר ישן / ידני
+  const J_GRPS = ["אתר", "נדרים פלוס", "קהילות", "ידני", "טלפון", "אתר ישן"];
+  function jGrp(r) { const s = jX(r).src || ""; return /^קהילות/.test(s) ? "קהילות" : /^אתר ישן/.test(s) ? "אתר ישן" : s; }
+  // רישום מנדרים שנשמר לפני שהבחירה נשמרה בשדות: הבחירה (Field11 מהטופס בנדרים) נמצאת ב-extra
+  function jNdChoice(r) { if (r.all || r.companies || !/^nedarim/.test(String(r.src || "")) || !r.extra) return ""; try { const f = String(JSON.parse(r.extra).Field11 || ""); return /כל החברות/.test(f) ? "all" : /נבחרות/.test(f) ? "some" : ""; } catch { return ""; } }
   // עמודות הטבלה: nar = צרה (בלי שבירת שורה), ltr = מספרים/אימייל
   const J_COLS = [
     { k: "date", h: "תאריך", nar: 1, ltr: 1, v: r => jDate(r.submitted_at) },
@@ -2545,17 +2741,24 @@
     { k: "phone", h: "טלפון", nar: 1, ltr: 1, v: r => `${r.phone} ${jX(r).phone2}`.trim() },          // הטלפון הנוסף מוצג מתחת לעיקרי (ומסונן יחד איתו)
     { k: "fax", h: "פקס", nar: 1, ltr: 1, v: r => jX(r).fax },
     { k: "email", h: 'דוא"ל', ltr: 1, v: r => r.email },
-    { k: "addr", h: "כתובת", v: r => jX(r).addr },
-    { k: "co", h: "חברות", wide: 1, v: r => (r.all ? "לבחירת כל החברות שנרשמו וירשמו בהמשך" + (r.companies ? ": " : "") : "") + (r.companies || "") },
+    { k: "addr", h: "כתובת", v: r => [jX(r).addr, jX(r).city].filter(Boolean).join("\n") },          // העיר בשורה נפרדת (אם אינה כבר בכתובת)
+    { k: "co", h: "חברות", wide: 1, v: r => { const nd = jNdChoice(r); return (r.all || nd === "all" ? "לבחירת כל החברות שנרשמו וירשמו בהמשך" + (r.companies ? ": " : "") : "") + (r.companies || (nd === "some" ? "חברות נבחרות מהרשימה" : "")); } },
     { k: "src", h: "מקור", nar: 1, v: r => jX(r).src },
+    { k: "mail", h: "אישור", nar: 1, v: r => {          // שורה למייל ושורה לפקס; "אין פרטים לשליחה" כשאין מייל תקין ואין פקס
+      const em = /^[\x21-\x7e]+@[\x21-\x7e]+\.[\x21-\x7e]{2,}$/.test(String(r.email || "").trim()), fx = String(jX(r).fax || "").trim(), L = [];
+      if (em && J.mailLoaded) L.push(J.mailSent[r.id] ? "נשלח במייל" : "לא נשלח במייל");
+      const fs = J.faxSent[r.id];
+      if (fs === "pending") L.push("מחכה לשליחה בפקס"); else if (fs === "failed") L.push("שליחה בפקס נכשלה"); else if (fs) L.push("נשלח בפקס"); else if (fx && !em && J.mailLoaded) L.push("לא נשלח בפקס");
+      return L.join("\n") || (em || fx ? "" : "אין פרטים לשליחה");
+    } },
   ];
   function jFiltered() {
     const f = J.q.trim().toLowerCase(), d = f.replace(/\D/g, "");
     const dup = new Map(); for (const r of J.rows) if (r.ident_hash) dup.set(r.ident_hash, (dup.get(r.ident_hash) || 0) + 1);
     const cfs = J_COLS.map(c => [c, (J.cf[c.k] || "").trim().toLowerCase()]).filter(x => x[1]);
     const rows = J.rows.filter(r => (J.f === "all" || (J.f === "cancelled" ? r.cancelled_at : !r.cancelled_at)) && (J.fa === "all" || (J.fa === "file" ? r.file_sha256 : !r.file_sha256))
-      && cfs.every(([c, q]) => { const v = String(c.v(r) || "").toLowerCase(), dq = q.replace(/\D/g, ""); if (c.k === "src") return v === q; return v.includes(q) || (c.ltr && dq.length >= 3 && v.replace(/\D/g, "").includes(dq)); })
-      && (!f || (() => { const h = `${jName(r)} ${r.phone} ${r.email} ${r.companies} ${r.id_number} ${jX(r).addr} ${jX(r).phone2}`.toLowerCase(); return h.includes(f) || (d.length >= 4 && h.replace(/\D/g, "").includes(d)); })()));
+      && cfs.every(([c, q]) => { const v = String(c.v(r) || "").toLowerCase(), dq = q.replace(/\D/g, ""); if (c.k === "src") return jGrp(r).toLowerCase() === q; if (c.k === "mail") return v.split("\n").some(l => l.startsWith(q)); /* לפי תחילת שורה: "נשלח בפקס" לא תופס את "לא נשלח בפקס" */ return v.includes(q) || (c.ltr && dq.length >= 3 && v.replace(/\D/g, "").includes(dq)); })
+      && (!f || (() => { const h = `${jName(r)} ${r.phone} ${r.email} ${r.companies} ${r.id_number} ${jX(r).addr} ${jX(r).city} ${jX(r).phone2}`.toLowerCase(); return h.includes(f) || (d.length >= 4 && h.replace(/\D/g, "").includes(d)); })()));
     return { rows, dup };
   }
   async function jLoadCancels() {
@@ -2572,26 +2775,34 @@
         <td>${c.matched ? '<span class="pd-nd-sug">הותאם וסומן כמבוטל</span>' : '<span class="pd-nd-miss">לא הותאם</span>'}${c.undecryptable ? '<span class="pd-nd-miss">לא פוענח</span>' : ""}</td>
         <td style="white-space:nowrap"><button class="pd-mini" onclick="PD._jFind('${c.id}')">🔍 חיפוש מצטרף</button> <button class="pd-mini" style="color:#c0392b" onclick="PD._jCDel('${c.id}')">🗑 מחיקה</button></td></tr>`).join("") || `<tr><td colspan="7" class="pd-sub">אין בקשות ביטול.</td></tr>`}</tbody></table></div>`;
   }
+  // טעינה אוטומטית: כשהשורה ה-80 לפני סוף הרשימה המוצגת נכנסת לתצוגה, מוסיפים עוד שורות (הכפתור "הצג עוד" נשאר כגיבוי)
+  let jObs = null;
+  function jWatch() {
+    if (jObs) { jObs.disconnect(); jObs = null; }
+    const el = $("pd-j-end"); if (!el || !("IntersectionObserver" in window)) return;
+    jObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { jObs.disconnect(); jObs = null; J.shown += 300; ndShow(); } }, { rootMargin: "600px" });
+    jObs.observe(el);
+  }
   function ndTabE() {
     if (J.view === "cancels") return ndCancels();
     if (J.err) return `<div class="pd-sub" style="color:#c0392b;margin:12px 0">${E(J.err)} <button class="pd-link" onclick="PD._jRetry()">נסה שוב</button></div>`;
     if (!J.rows) { jLoad(); return `<div class="pd-sub" style="margin:12px 0">טוען את הרשימה…</div>`; }
     const { rows, dup } = jFiltered(), N = J_COLS.length + 4;
-    const cell = (c, r) => `<td${c.ltr ? ' dir="ltr"' : ""} style="${c.ltr ? "text-align:right;" : ""}${c.nar ? "white-space:nowrap;" : ""}${c.wide ? "min-width:150px;max-width:240px;" : ""}${c.k === "email" ? "overflow-wrap:anywhere;min-width:90px;max-width:130px;" : ""}${c.k === "first" || c.k === "last" ? "font-weight:700;" : ""}">${c.k === "phone" ? `${E(r.phone)}${jX(r).phone2 ? `<br><span class="pd-sub" title="טלפון נוסף">${E(jX(r).phone2)}</span>` : ""}` : E(c.v(r) || "")}${jRecs(r).map((k, i) => J_RECCOL[k] === c.k ? `<button class="pd-mini" style="padding:0 3px;margin-inline-start:4px;font-size:11px;line-height:1.3" title="השמעת ${E(k)}" aria-label="השמעת ${E(k)}" onclick="event.stopPropagation();PD._jPlay('${r.id}',${i},this)">🔊</button>` : "").join("")}</td>`;
+    const cell = (c, r) => `<td${c.ltr ? ' dir="ltr"' : ""} style="${c.ltr ? "text-align:right;" : ""}${c.nar ? "white-space:nowrap;" : ""}${c.wide ? "min-width:150px;max-width:240px;" : ""}${c.k === "email" ? "overflow-wrap:anywhere;min-width:90px;max-width:130px;" : ""}${c.k === "first" || c.k === "last" ? "font-weight:700;" : ""}">${c.k === "phone" ? `${E(r.phone)}${jX(r).phone2 ? `<br><span class="pd-sub" title="טלפון נוסף">${E(jX(r).phone2)}</span>` : ""}` : c.k === "mail" ? E(c.v(r) || "").replace(/\n/g, "<br>") + jFaxBtn(r) : c.k === "addr" ? E(c.v(r) || "").replace(/\n/g, "<br>") : E(c.v(r) || "")}${jRecs(r).map((k, i) => J_RECCOL[k] === c.k ? `<button class="pd-mini" style="padding:0 3px;margin-inline-start:4px;font-size:11px;line-height:1.3" title="השמעת ${E(k)}" aria-label="השמעת ${E(k)}" onclick="event.stopPropagation();PD._jPlay('${r.id}',${i},this)">🔊</button>` : "").join("")}</td>`;
     const sel = (fn, cur, opts) => `<select class="pd-in pd-jsel" onchange="${fn}(this.value)">${opts.map(([k, l]) => `<option value="${k}"${cur === k ? " selected" : ""}>${l}</option>`).join("")}</select>`;
     return `<div class="pd-nd-bar"><input class="pd-in" id="pd-nd-jq" style="flex:1;min-width:220px" placeholder="חיפוש בכל העמודות" value="${E(J.q)}" oninput="PD._jQ(this.value)" autocomplete="off">
         <button class="pd-btn" onclick="PD._jEdit('')">➕ הוספת מצטרף</button>
         <button class="pd-mini" onclick="PD._jView('cancels')">📋 בקשות ביטול (${J.cancels})</button>
-        <button class="pd-btn" onclick="PD._jSync()">🔄 סנכרון מהאתר הישן</button> <button class="pd-btn" onclick="PD._jMail()">📧 שליחת אישורים</button> <button class="pd-btn" onclick="PD._jNed()">🔄 משיכה מנדרים פלוס</button></div>
+        <button class="pd-btn" onclick="PD._jSync()">🔄 סנכרון מהאתר הישן</button> <button class="pd-btn" onclick="PD._jMail()">📧 שליחת אישורים</button> <button class="pd-btn" onclick="PD._jNed()">🔄 משיכה מנדרים פלוס</button><span id="pd-j-nedspin" style="margin-inline:6px">${J.nedBusy ? '<span class="pd-spin"></span>' : ""}</span> <button class="pd-btn" onclick="PD._jXl()">📥 ייבוא רשימה (אקסל / CSV)</button> ${J_HIDDEN_TOOLS ? `<button class="pd-btn" onclick="PD._jTypos()">✉️ שגיאות כתיב באימייל</button> <button class="pd-btn" onclick="PD._jOldPairs()">👯 כפילויות האתר הישן</button>` : ""}</div>
       <div class="pd-sub" style="margin-bottom:6px"><span id="pd-j-prog">${J.loading ? `נטען ${J.rows.length} מתוך ${J.total}… ` : ""}</span>${rows.length} מצטרפים בסינון מתוך ${J.total} (בקשות ביטול: ${J.cancels}). לכל עמודה יש שדה חיפוש משלה (שורה מתחת לכותרות). הפרטים האישיים מפוענחים בשרת, רק למנהל, ולא נשמרים בדפדפן. לחיצה על שורה פותחת פרטים.</div>
       <div style="overflow-x:auto;max-width:100%"><table class="pd-nd-tbl pd-jtbl" style="font-size:12px"><thead><tr>${J_COLS.map(c => `<th${c.nar ? ' style="white-space:nowrap"' : ""}>${c.h}</th>`).join("")}<th class="pd-jnar" style="white-space:nowrap">סטטוס</th><th class="pd-jnar" style="white-space:nowrap">אישור</th><th class="pd-j-act">פעולות</th></tr>
-        <tr class="pd-cfrow">${J_COLS.map(c => c.k === "src" ? `<th style="padding:2px 4px;top:30px"><select class="pd-in pd-jsel" aria-label="סינון ${c.h}" onchange="PD._jCF('src',this.value)">${[["", "הכל"], ...[...new Set(J.rows.map(r => String(jX(r).src || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "he")).map(v => [v, v])].map(([k, l]) => `<option value="${E(k)}"${(J.cf.src || "") === k ? " selected" : ""}>${E(l)}</option>`).join("")}</select></th>` : `<th style="padding:2px 4px;top:30px"><input class="pd-in" id="pd-cf-${c.k}" value="${E(J.cf[c.k] || "")}" oninput="PD._jCF('${c.k}',this.value)" autocomplete="off" aria-label="סינון ${c.h}" placeholder="🔎" style="width:100%;min-width:${c.nar ? 56 : 80}px;padding:2px 4px;font-size:12px"></th>`).join("")}
+        <tr class="pd-cfrow">${J_COLS.map(c => c.k === "mail" ? `<th style="padding:2px 4px;top:30px"><select class="pd-in pd-jsel" aria-label="סינון ${c.h}" onchange="PD._jCF('mail',this.value)">${[["", "הכל"], ["נשלח במייל", "נשלח במייל"], ["נשלח בפקס", "נשלח בפקס"], ["מחכה לשליחה", "מחכה לשליחה בפקס"], ["לא נשלח", "לא נשלח"], ["אין פרטים לשליחה", "אין פרטים לשליחה"]].map(([k, l]) => `<option value="${E(k)}"${(J.cf.mail || "") === k ? " selected" : ""}>${E(l)}</option>`).join("")}</select></th>` : c.k === "src" ? `<th style="padding:2px 4px;top:30px"><select class="pd-in pd-jsel" aria-label="סינון ${c.h}" onchange="PD._jCF('src',this.value)">${[["", "הכל"], ...[...new Set(J.rows.map(r => jGrp(r)).filter(Boolean))].sort((a, b) => (J_GRPS.indexOf(a) + 1 || 99) - (J_GRPS.indexOf(b) + 1 || 99) || a.localeCompare(b, "he")).map(v => [v, v])].map(([k, l]) => `<option value="${E(k)}"${(J.cf.src || "") === k ? " selected" : ""}>${E(l)}</option>`).join("")}</select></th>` : `<th style="padding:2px 4px;top:30px"><input class="pd-in" id="pd-cf-${c.k}" value="${E(J.cf[c.k] || "")}" oninput="PD._jCF('${c.k}',this.value)" autocomplete="off" aria-label="סינון ${c.h}" placeholder="🔎" style="width:100%;min-width:${c.nar ? 56 : 80}px;padding:2px 4px;font-size:12px"></th>`).join("")}
           <th class="pd-jnar" style="padding:2px 4px;top:30px">${sel("PD._jF", J.f, [["all", "הכל"], ["cancelled", "ביטלו"], ["active", "פעילים"]])}</th><th class="pd-jnar" style="padding:2px 4px;top:30px">${sel("PD._jFA", J.fa, [["all", "הכל"], ["file", "יש"], ["nofile", "אין"]])}</th><th class="pd-j-act"></th></tr></thead>
-      <tbody>${rows.slice(0, J.shown).map(r => {
+      <tbody>${rows.slice(0, J.shown).map((r, ri) => {
         const n = dup.get(r.ident_hash) || 1, open = J.open === r.id, x = jX(r);
-        return `<tr class="go" onclick="PD._jOpen('${r.id}')">${J_COLS.map(c => cell(c, r)).join("")}
+        return `<tr class="go"${ri === J.shown - 80 && rows.length > J.shown ? ' id="pd-j-end"' : ""} onclick="PD._jOpen('${r.id}')">${J_COLS.map(c => cell(c, r)).join("")}
           <td style="white-space:nowrap">${r.cancelled_at ? `<span class="pd-nd-miss" title="תאריך ביטול: ${E(r.cancelled_at)}">ביטל</span>` : ""}${n > 1 ? `<span class="pd-nd-sug">${n} הגשות</span>` : ""}${r.undecryptable ? '<span class="pd-nd-miss">לא פוענח</span>' : ""}</td>
-          <td style="white-space:nowrap">${r.file_sha256 ? `<button class="pd-mini" onclick="event.stopPropagation();PD._jFile('${r.file_sha256}')">📄</button>` : '<span class="pd-sub">-</span>'}</td><td class="pd-j-act"><div class="pd-jbtns"><button class="pd-mini pd-ib" onclick="event.stopPropagation();PD._jEdit('${r.id}')"><span>✏️</span>עריכה</button>${r.cancelled_at ? `<button class="pd-mini pd-ib" onclick="event.stopPropagation();PD._jCancel('${r.id}',0)"><span>↩</span>שחזור</button>` : `<button class="pd-mini pd-ib" onclick="event.stopPropagation();PD._jCancel('${r.id}',1)"><span>⛔</span>ביטול</button>`}<button class="pd-mini pd-ib" style="color:#c0392b" onclick="event.stopPropagation();PD._jDel('${r.id}')"><span>🗑</span>מחיקה</button></div></td></tr>`
+          <td style="white-space:nowrap">${r.file_sha256 ? `<button class="pd-mini" onclick="event.stopPropagation();PD._jFile('${r.file_sha256}')">📄</button>` : '<span class="pd-sub">-</span>'}</td><td class="pd-j-act"><div class="pd-jbtns"><button class="pd-mini pd-ib" onclick="event.stopPropagation();PD._jEdit('${r.id}')"><span>✏️</span>עריכה</button>${r.cancelled_at ? `<button class="pd-mini pd-ib" onclick="event.stopPropagation();PD._jCancel('${r.id}',0)"><span>↩</span>שחזור</button>` : `<button class="pd-mini pd-ib" onclick="event.stopPropagation();PD._jCancel('${r.id}',1)"><span>⛔</span>ביטול</button>`}<button class="pd-mini pd-ib" onclick="event.stopPropagation();PD._jMine('${E(r.email || "")}','${E(r.id_number || "")}')"><span>👥</span>רישומים</button><button class="pd-mini pd-ib" style="color:#c0392b" onclick="event.stopPropagation();PD._jDel('${r.id}')"><span>🗑</span>מחיקה</button></div></td></tr>`
           + (open ? `<tr><td colspan="${N}" style="background:#f7fafa"><div class="pd-sub" style="line-height:1.9">כתובת IP: <span dir="ltr">${E(r.ip || "-")}</span>${r.all ? " · סימן: לבחירת כל החברות שנרשמו וירשמו בהמשך" : ""}${x.rest ? `<br>שדות נוספים: ${E(x.rest)}` : ""}${x.raw ? `<br>שדות נוספים: ${E(x.raw)}` : ""}</div></td></tr>` : ""); }).join("") || `<tr><td colspan="${N}" class="pd-sub">אין תוצאות.</td></tr>`}</tbody></table></div>
       ${rows.length > J.shown ? `<div style="text-align:center;margin:10px"><button class="pd-btn" onclick="PD._jMore()">הצג עוד (${rows.length - J.shown})</button></div>` : ""}`;
   }
@@ -2606,6 +2817,24 @@
   }
   // עריכה / הוספה / מחיקה ידנית של מצטרף (מנהל בלבד; השרת מצפין מחדש את הפרטים)
   const JF = [["first", "שם פרטי"], ["last", "שם משפחה"], ["id_number", "ת.ז."], ["phone", "טלפון"], ["email", "דוא\"ל (אנגלית)"]];
+  // שליחה ידנית של האישור בפקס (רק למי שנרשם עם מספר פקס): אדום - לא נשלח / נכשל; אפור - כבר נשלח (או שקיבל במייל); בזמן ההמתנה לשליחה - בלי כפתור
+  function jFaxBtn(r) {
+    if (!String(jX(r).fax || "").trim() || r.cancelled_at) return "";
+    const fs = J.faxSent[r.id]; if (fs === "pending") return "";
+    const red = fs === "failed" || (!fs && /לא נשלח בפקס/.test(String(J_COLS.find(c => c.k === "mail").v(r) || "")));
+    return `<div><button class="pd-mini" style="margin-top:3px;font-size:11px;padding:1px 6px;${red ? "color:#fff;background:#c0392b;border-color:#c0392b" : "color:#666;background:#f1f1f1;border-color:#ccc"}" onclick="event.stopPropagation();PD._jFax('${r.id}')" title="שליחת אישור ההצטרפות לפקס">📠 ${fs && fs !== "failed" ? "שליחה שוב בפקס" : "שליחה בפקס"}</button></div>`;
+  }
+  async function jFax(id) {
+    const r = (J.rows || []).find(x => x.id === id); if (!r) return;
+    const num = prompt(`שליחת אישור ההצטרפות בפקס אל ${jName(r)}.\nמספר הפקס (אפשר לתקן):`, jX(r).fax || "");
+    if (num == null) return;
+    if (String(num).replace(/\D/g, "").length < 9) { alert("מספר הפקס אינו תקין"); return; }
+    try {
+      await api("/joiners-fax", "POST", { id, fax: num.trim() !== String(jX(r).fax || "").trim() ? num.trim() : "" });
+      J.faxSent[id] = "pending"; if (num.trim() !== String(jX(r).fax || "").trim()) { r._x = null; try { const o = JSON.parse(r.extra || "{}"); o["פקס"] = num.trim(); r.extra = JSON.stringify(o); } catch { /* בלי עדכון בתצוגה */ } }
+      ndShow();
+    } catch (e) { alert("השליחה בפקס נכשלה: " + e.message); }
+  }
   function jEdit(id) {
     const r = id ? J.rows.find(x => x.id === id) : { first: "", last: "", id_number: "", phone: "", email: "", companies: "", all: "", extra: "", cancelled_at: "", submitted_at: "" };
     if (!r) return;
@@ -2681,6 +2910,141 @@
     if (rows.length < 2) return [];
     const head = rows[0].map(h => h.trim().toLowerCase().replace(/[_\-\s]+/g, " "));
     return rows.slice(1).map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || "").trim()])));
+  }
+  async function jtDel(id) {
+    const rows = [...document.querySelectorAll(".jt-" + id)];
+    const name = rows[0] ? rows[0].children[1].textContent.replace("↳", "").trim() : "";
+    if (!confirm(`למחוק את הרישום של ${name}? הפעולה בלתי הפיכה.`)) return;
+    try {
+      await api("/joiners?id=" + encodeURIComponent(id), "DELETE");
+      rows.forEach(tr => { tr.style.opacity = ".35"; tr.style.textDecoration = "line-through"; const b = tr.querySelector("button"); if (b) { b.disabled = true; b.textContent = "נמחק"; } });
+      if (J.rows) { J.rows = J.rows.filter(x => x.id !== id); J.total--; }
+    } catch (e) { alert(e.message || "המחיקה נכשלה"); }
+  }
+  // "הרישומים של מצטרף": כל הרישומים לפי אותה כתובת אימייל (ואותה ת.ז.), מקובצים לפי ת.ז. - מחיקה, תיקון ומיזוג רישומים זהים
+  // (אותו מנגנון ישמש את המצטרף עצמו באתר, בהזדהות גוגל; כאן המנהל בודק אותו)
+  const JM_Q = { email: "", idn: "", recs: [], busy: false, err: "", loaded: false };
+  async function jmineCall(body) {
+    JM_Q.busy = true; JM_Q.err = ""; jmineDraw();
+    try { const r = await api("/joiner-self", "POST", { admin: true, email: JM_Q.email, idn: JM_Q.idn, ...body }); JM_Q.recs = r.records || []; JM_Q.loaded = true; }
+    catch (e) { JM_Q.err = e.message || "שגיאה"; }
+    JM_Q.busy = false; jmineDraw();
+  }
+  function jMine(email, idn) { JM_Q.email = String(email || "").trim().toLowerCase(); JM_Q.idn = String(idn || "").replace(/\D/g, ""); JM_Q.recs = []; JM_Q.loaded = false; overlay("pd-jmine", `<div id="pd-jmine-b" style="padding:14px"></div>`, "wide"); jmineCall({ action: "list" }); }
+  const jmKey = r => [r.first, r.last].join(" ").replace(/\s+/g, " ").trim() + "|" + (r.phone || "") + "|" + (r.all ? "A" : (r.companies || ""));
+  function jmineDraw() {
+    const box = $("pd-jmine-b"); if (!box) return;
+    const act = JM_Q.recs.filter(r => !r.cancelled), groups = new Map();
+    for (const r of JM_Q.recs) (groups.get(r.id_number || "-") || groups.set(r.id_number || "-", []).get(r.id_number || "-")).push(r);
+    let dupGroups = 0;
+    const html = [...groups.entries()].map(([idn, list]) => {
+      list.sort((a, b) => a.when.localeCompare(b.when));
+      const live = list.filter(r => !r.cancelled), isDup = live.length > 1; if (isDup) dupGroups++;
+      const same = new Map(); for (const r of live) (same.get(jmKey(r)) || same.set(jmKey(r), []).get(jmKey(r))).push(r);
+      return `<div style="border:1px solid ${isDup ? "#e0b4b0" : "#cfe5d6"};border-radius:10px;margin:10px 0;overflow:hidden">
+        <div style="padding:8px 12px;background:${isDup ? "#fdeceb" : "#eaf6ee"};font-weight:700">ת.ז. <span dir="ltr">${E(idn)}</span> · ${live.length} רישומים פעילים${isDup ? ' <span style="color:#c0392b">- יש כפילות: יש למחוק או למזג</span>' : ' <span style="color:#1b8a4b">✓</span>'}</div>
+        <div style="overflow-x:auto"><table class="pd-nd-tbl" style="width:100%"><thead><tr><th>איפה נרשם</th><th>תאריך</th><th>שם</th><th>טלפון</th><th>כתובת</th><th>חברות</th><th></th></tr></thead><tbody>${list.map(r => {
+          const twins = same.get(jmKey(r)) || [], first = twins[0] === r, canMerge = !r.cancelled && twins.length > 1 && !first;
+          return `<tr${r.cancelled ? ' style="opacity:.55"' : ""}><td><b>${E(r.src || "לא ידוע")}</b>${r.cancelled ? " · בוטל" : ""}</td><td>${E(r.when)}</td><td>${E(r.first + " " + r.last)}</td><td dir="ltr">${E(r.phone)}</td><td>${E(r.address)}</td><td style="max-width:240px">${r.all ? "כל החברות" : E(r.companies)}</td>
+            <td style="min-width:150px;max-width:240px"><div style="display:flex;flex-wrap:wrap;gap:4px"><button class="pd-mini" onclick="PD._jmEdit('${r.rid}')">✏️ תיקון</button> <button class="pd-mini" style="color:#c0392b" onclick="PD._jmDel('${r.rid}')">🗑 מחיקה</button>${canMerge ? ` <button class="pd-mini" style="background:#fff3cd" onclick="PD._jmMerge('${twins[0].rid}','${r.rid}')" title="זהה לרישום מ-${E(twins[0].when)}">🔀 מיזוג</button>` : ""}</div></td></tr>`;
+        }).join("")}</tbody></table></div></div>`;
+    }).join("");
+    box.innerHTML = `<div class="pd-head" style="margin:-14px -14px 10px"><b>הרישומים של ${E(JM_Q.email || JM_Q.idn)}</b><button class="pd-x" onclick="PD._close('pd-jmine')">✕</button></div>
+      ${JM_Q.err ? `<div style="color:#c0392b">${E(JM_Q.err)}</div>` : ""}${JM_Q.busy ? '<div class="pd-sub">טוען…</div>' : ""}
+      ${JM_Q.loaded ? `<div class="pd-sub">${groups.size} ת.ז. · ${act.length} רישומים פעילים (לפי אותה כתובת אימייל או אותה ת.ז.)</div>` : ""}${html || (JM_Q.loaded && !JM_Q.busy ? '<div class="pd-sub">לא נמצאו רישומים.</div>' : "")}
+      ${JM_Q.loaded && !JM_Q.busy && !JM_Q.err ? `<div style="margin-top:10px;padding:10px;border-radius:8px;background:${dupGroups ? "#fdeceb" : "#eaf6ee"};font-weight:700">${dupGroups ? `נשארו כפילויות ב-${dupGroups} ת.ז. - עד שיימחקו / ימוזגו לא ניתן לאשר.` : "אין כפילויות - אפשר לאשר."}</div>` : ""}`;
+  }
+  async function jmDel(rid) { const r = JM_Q.recs.find(x => x.rid === rid); if (!r || !confirm(`למחוק את הרישום של ${r.first} ${r.last} (${r.src}, ${r.when})? הפעולה בלתי הפיכה.`)) return; await jmineCall({ action: "delete", rid }); J.rows = null; }
+  async function jmMerge(keep, drop) { if (!confirm("למזג: הרישום הראשון יישאר (עם השלמת פרטים חסרים), והשני יימחק?")) return; await jmineCall({ action: "merge", keep, drop }); J.rows = null; }
+  function jmEdit(rid) {
+    const r = JM_Q.recs.find(x => x.rid === rid); if (!r) return;
+    overlay("pd-jmedit", `<div class="pd-head"><b>תיקון רישום</b><button class="pd-x" onclick="PD._close('pd-jmedit')">✕</button></div><div style="padding:14px;display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center">
+      <span>שם פרטי</span><input class="pd-in" id="jme-first" value="${E(r.first)}"><span>שם משפחה</span><input class="pd-in" id="jme-last" value="${E(r.last)}">
+      <span>טלפון</span><input class="pd-in" id="jme-phone" dir="ltr" value="${E(r.phone)}"><span>כתובת</span><input class="pd-in" id="jme-address" value="${E(r.address)}">
+      <div></div><div><button class="pd-btn primary" id="jme-go">שמירה</button> <span id="jme-err" style="color:#c0392b"></span></div></div>`);
+    $("jme-go").onclick = async () => {
+      try { await api("/joiner-self", "POST", { admin: true, email: JM_Q.email, idn: JM_Q.idn, action: "update", rid, first: $("jme-first").value, last: $("jme-last").value, phone: $("jme-phone").value, address: $("jme-address").value }); close("pd-jmedit"); J.rows = null; await jmineCall({ action: "list" }); }
+      catch (e) { $("jme-err").textContent = e.message || "שגיאה"; }
+    };
+  }
+  // כפילויות האתר הישן (cfdb7 מול advcf7): רשימה והבדל בין שני הרישומים. "זהה" = הבדל רק בשניות / בשם הטופס
+  async function jOldPairs() {
+    overlay("pd-jold", `<div class="pd-head"><b>כפילויות האתר הישן</b><button class="pd-x" onclick="PD._close('pd-jold')">✕</button></div><div style="padding:14px" id="pd-jold-b">טוען… (עשוי לקחת כמה שניות)</div>`, "wide");
+    try {
+      const r = await api("/joiners?oldpairs=1&details=1"), pairs = r.pairs || [];
+      const same = pairs.filter(x => x.cls === "same"), diff = pairs.filter(x => x.cls !== "same");
+      const sumRows = Object.entries(r.summary || {}).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<tr><td>${E(k.startsWith("same") ? "זהה" : "שונה")}</td><td dir="ltr">${E(k.replace(/^(same|different): /, ""))}</td><td>${n}</td></tr>`).join("");
+      const row = x => `<tr><td>${E(x.name)}</td><td dir="ltr">${E(x.id_number)}</td><td dir="ltr">${E(x.when_cf)}<br>${E(x.when_adv)}</td><td dir="ltr">${E(x.src_cf)}<br>${E(x.src_adv)}</td><td>${x.diffs.length ? x.diffs.map(E).join("<br>") : "<span style='color:#1b8a4b'>אין הבדל</span>"}</td></tr>`;
+      const tbl = list => `<div style="overflow:auto;max-width:100%;max-height:45vh;border:1px solid #ddd"><table class="pd-nd-tbl" style="min-width:900px"><thead style="position:sticky;top:0;background:#f3f1ec"><tr><th>שם</th><th>ת.ז.</th><th>תאריך (cfdb7 / advcf7)</th><th>מקור</th><th>ההבדל בין שני הרישומים</th></tr></thead><tbody>${list.map(row).join("")}</tbody></table></div>`;
+      $("pd-jold-b").innerHTML = `<div class="pd-sub">רישומי אתר ישן: ${r.old_site_rows} · רישומי advcf7: ${r.advcf7_rows} · בלי רישום מקביל: ${r.advcf7_without_partner}</div>
+        <div style="margin:8px 0;padding:10px;border-radius:8px;background:#eaf6ee;font-weight:700">זהים לגמרי (הבדל רק בשעה של 1/2/3 שעות בדיוק - אזור זמן, שניות, שם הטופס, או IP שחסר בצד אחד): ${same.length} זוגות · שונים בדבר נוסף: ${diff.length} זוגות</div>
+        <details><summary>פירוט לפי סוג הבדל</summary><table class="pd-nd-tbl"><thead><tr><th>סיווג</th><th>סוג ההבדל</th><th>זוגות</th></tr></thead><tbody>${sumRows}</tbody></table>
+        <div class="pd-sub">tz = הפרש של 1/2/3 שעות בדיוק (עד 5 שניות) · secs = הפרש עד 120 שניות · form = שם/מזהה טופס · ipm = IP חסר בצד אחד · time = שעה אחרת · ip = IP שונה בשני הצדדים · file = קובץ אישור · extra = פרט נוסף · core = שם/טלפון/אימייל/חברות · cancel = ביטול</div></details>
+        <h4 style="margin:12px 0 4px">שונים בדבר נוסף (${diff.length})</h4>${tbl(diff)}<h4 style="margin:12px 0 4px">זהים (${same.length})</h4>${tbl(same)}`;
+    } catch (e) { $("pd-jold-b").innerHTML = `<span style="color:#c0392b">${E(e.message || "שגיאה")}</span>`; }
+  }
+  // רשימת כתובות אימייל עם שגיאת כתיב מוכרת בסיומת (gmil.com ...) והתיקון המוצע (קריאה בלבד)
+  async function jTypos() {
+    overlay("pd-jtypo", `<div class="pd-head"><b>שגיאות כתיב בסיומת האימייל</b><button class="pd-x" onclick="PD._close('pd-jtypo')">✕</button></div><div style="padding:14px" id="pd-jtypo-b">טוען…</div>`, "wide");
+    try {
+      const r = await api("/joiners?typos=1&json=1"), list = r.list || [], dup = list.filter(x => x.has_good_other).length;
+      const btn = id => `<button class="pd-btn" style="color:#c0392b;padding:2px 8px" onclick="PD._jtDel('${E(id)}')">🗑 מחיקה</button>`;
+      const tr = (cls, bg, cells) => `<tr class="${cls}"${bg ? ` style="background:${bg}"` : ""}>${cells.map(c => `<td>${c}</td>`).join("")}</tr>`;
+      const body = list.map((x, i) => tr(`jt-r jt-${x.id}`, x.has_good_other ? "#e9f7ee" : "#fff8e6", [`<b>${i + 1}</b>`, `<b>${E(x.name)}</b>`, `<span dir="ltr">${E(x.id_number)}</span>`, E(x.when), `<span dir="ltr">${E(x.email)}</span>`, `<span dir="ltr">${E(x.fixed)}</span>`, "שגיאת כתיב", btn(x.id)])
+        + (x.related || []).map(o => tr(`jt-r jt-${o.id}`, "", ["", `<span style="padding-inline-start:18px">↳ ${E(o.name)}</span>`, `<span dir="ltr">${E(o.id_number)}</span>`, E(o.when), `<span dir="ltr" style="color:${o.good_email ? "#1b8a4b" : "#c0392b"}">${E(o.email || "בלי אימייל")}</span>`, o.same_fixed ? "זהה לתיקון המוצע" : "", `${E(o.by)}${o.cancelled ? " · בוטל" : ""}${o.good_email ? " · כתובת תקינה" : ""}`, btn(o.id)])).join("")).join("");
+      $("pd-jtypo-b").innerHTML = `<div class="pd-sub">${list.length} כתובות עם שגיאה. <b>${dup}</b> מהן יש רישום נוסף עם אותה ת.ז. וכתובת תקינה (שורה ירוקה). כל רישום דומה מוצג בשורה נפרדת, ולכל שורה אפשר למחוק את הרישום (בלתי הפיך). התיקון האוטומטי יוחלף רק בסיומת.</div>
+        <div style="overflow:auto;max-width:100%;max-height:calc(100vh - 190px);border:1px solid #ddd"><table class="pd-nd-tbl" style="min-width:1100px"><thead style="position:sticky;top:0;background:#f3f1ec"><tr><th>#</th><th>שם</th><th>ת.ז.</th><th>תאריך</th><th>אימייל</th><th>תיקון מוצע</th><th>סוג</th><th></th></tr></thead><tbody>${body}</tbody></table></div>`;
+    } catch (e) { $("pd-jtypo-b").innerHTML = `<span style="color:#c0392b">${E(e.message || "שגיאה")}</span>`; }
+  }
+  // ייבוא רשימת מצטרפים חיצונית (למשל מקהילה): אקסל / CSV בכל מבנה. בוחרים לכל שדה את העמודה (ברירת המחדל לפי שמות העמודות), ובודקים לפני הייבוא כמה חדשים וכמה כבר קיימים
+  const XLSX_URL = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+  const loadXlsx = () => window.XLSX ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = XLSX_URL; sc.onload = () => ok(); sc.onerror = () => no(new Error("טעינת קורא האקסל נכשלה")); document.head.appendChild(sc); });
+  const XL_FIELDS = [["first", "שם פרטי", /פרטי|first/i], ["last", "שם משפחה", /משפחה|last|family/i], ["full", "שם מלא (יפוצל לפרטי ומשפחה)", /^(שם|שם מלא|שם ומשפחה|name|full)/i],
+    ["phone", "טלפון", /נייד|טלפון|פלאפון|סלולר|phone|tel|mobile/i], ["phone2", "טלפון נוסף", /נוסף|בית|phone2|tel2/i], ["email", 'דוא"ל', /מייל|דוא|אימייל|mail/i], ["id", "ת.ז.", /ת\.?ז|זהות|\bid\b/i],
+    ["companies", "חברות", /חברות|חברה|companies/i], ["address", "כתובת", /כתובת|רחוב|address|street/i], ["city", "עיר", /עיר|city|יישוב|ישוב/i], ["date", "תאריך", /תאריך|date/i], ["note", "הערה", /הערה|הערות|note/i]];
+  function jXl() {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".xlsx,.xls,.csv,.tsv,.txt";
+    inp.onchange = async () => {
+      const file = inp.files[0]; if (!file) return;
+      let m;
+      try {
+        if (/\.(xlsx|xls)$/i.test(file.name)) { await loadXlsx(); const wb = XLSX.read(await file.arrayBuffer(), { type: "array", cellDates: true }); m = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: "", raw: false }); }
+        else { const rows = parseCsv(await file.text()); const hs = rows.length ? Object.keys(rows[0]) : []; m = hs.length ? [hs, ...rows.map(r => hs.map(h => r[h]))] : []; }
+      } catch (e) { alert("קריאת הקובץ נכשלה: " + e.message); return; }
+      m = m.filter(r => r.some(c => String(c ?? "").trim())); if (m.length < 2) { alert("לא נמצאו שורות בקובץ."); return; }
+      const heads = m[0].map(h => String(h ?? "").trim()), data = m.slice(1), used = new Set(), guess = {};
+      for (const [k, , re] of XL_FIELDS) { const i = heads.findIndex((h, j) => !used.has(j) && re.test(h)); if (i >= 0) { guess[k] = i; used.add(i); } }
+      const sel = k => `<select id="pd-xl-${k}" style="min-width:150px"><option value="">— בלי —</option>${heads.map((h, i) => `<option value="${i}" ${guess[k] === i ? "selected" : ""}>${E(h || "עמודה " + (i + 1))}</option>`).join("")}</select>`;
+      overlay("pd-jxl", `<div class="pd-head"><b>ייבוא רשימה מאקסל / CSV</b><button class="pd-x" onclick="PD._close('pd-jxl')">✕</button></div>
+        <div style="padding:14px;line-height:1.9;max-height:78vh;overflow:auto">
+          <div class="pd-sub">${E(file.name)}: ${data.length} שורות. לכל שדה בחרו את העמודה המתאימה (מאותרת אוטומטית לפי שם העמודה). צריך לפחות שם, טלפון, דוא"ל או ת.ז.</div>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:8px">${XL_FIELDS.map(([k, l]) => `<span>${E(l)}</span>${sel(k)}`).join("")}
+            <span>מקור / קהילה</span><input class="pd-in" id="pd-xl-label" value="${E(file.name.replace(/\.[^.]+$/, ""))}" style="max-width:260px"></div>
+          <div class="pd-sub" id="pd-xl-prev" style="margin-top:8px"></div>
+          <div id="pd-xl-res" style="margin-top:8px"></div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button class="pd-btn" id="pd-xl-chk">בדיקה (בלי לייבא)</button><button class="pd-btn primary" id="pd-xl-go">ייבוא (כולל בדיקת כפילויות)</button></div>
+        </div>`);
+      const val = (r, k) => { const i = $("pd-xl-" + k).value; return i === "" ? "" : String(r[+i] ?? "").trim(); };
+      const build = () => data.map(r => {
+        let first = val(r, "first"), last = val(r, "last"); const full = val(r, "full");
+        if (full && !first && !last) { const w = full.split(/\s+/); first = w.shift() || ""; last = w.join(" "); }
+        return { first, last, phone: val(r, "phone"), phone2: val(r, "phone2"), email: val(r, "email"), id: val(r, "id"), companies: val(r, "companies"), address: [val(r, "address"), val(r, "city")].filter(Boolean).join(", "), date: val(r, "date"), note: val(r, "note") };
+      }).filter(x => x.first || x.last || x.phone || x.email || x.id);
+      const prev = () => { const b = build().slice(0, 3); $("pd-xl-prev").innerHTML = b.length ? "תצוגה מקדימה: " + b.map(x => E([x.first, x.last].filter(Boolean).join(" ") + " · " + (x.phone || x.email || x.id || ""))).join(" | ") : '<span style="color:#c0392b">לא זוהו שורות עם פרטים לפי המיפוי</span>'; };
+      document.querySelectorAll("#pd-jxl select").forEach(el => el.onchange = prev); prev();
+      const run = async dry => { const rows = build(), label = $("pd-xl-label").value.trim(), t = { added: 0, existing: 0, skipped: 0 }; for (let i = 0; i < rows.length; i += 400) { const r = await api("/joiners-import", "POST", { kind: "mapped", dry, label, rows: rows.slice(i, i + 400) }); $("pd-xl-res") && ($("pd-xl-res").textContent = (dry ? "בודק… " : "מייבא… ") + Math.min(i + 400, rows.length) + " / " + rows.length); for (const k in t) t[k] += r[k]; } return { t, n: rows.length }; };
+      $("pd-xl-chk").onclick = async () => {
+        $("pd-xl-res").textContent = "בודק…";
+        try { const { t, n } = await run(true); $("pd-xl-res").innerHTML = `מתוך <b>${n}</b> שורות עם פרטים: חדשים (יתווספו) <b>${t.added}</b> · כבר קיימים ברשימה (לא ישונו) ${t.existing} · דולגו ${t.skipped}`; $("pd-xl-go").textContent = `ייבוא ${t.added} חדשים`; }
+        catch (e) { $("pd-xl-res").innerHTML = `<span style="color:#c0392b">${E(e.message || "שגיאה")}</span>`; }
+      };
+      $("pd-xl-go").onclick = async () => {
+        $("pd-xl-go").disabled = true; $("pd-xl-go").textContent = "מייבא…";
+        try { const { t } = await run(false); close("pd-jxl"); J.rows = null; J.cl = null; ndShow(); alert(`יובאו ${t.added} מצטרפים חדשים (כבר היו ${t.existing}).`); }
+        catch (e) { $("pd-xl-go").disabled = false; $("pd-xl-go").textContent = "נסה שוב"; $("pd-xl-res").innerHTML = `<span style="color:#c0392b">${E(e.message || "שגיאה")}</span>`; }
+      };
+    };
+    inp.click();
   }
   function jImp() {
     const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".csv,.tsv,.txt,text/csv";
@@ -2966,7 +3330,7 @@
         : row("private", "פרטי", hp, d => rl(d).length === 2 ? "" : sb(d, x, "general,private", "גם כללי (משותף)")) + row("general", "כללי", hg, d => rl(d).length === 2 ? "" : sb(d, x, "general,private", "גם פרטי (משותף)"));
       const uncRow = unc.length ? `<div class="pd-mg-brow need"><span class="pd-mg-brl">⚠ טרם סווג (פרטי / כללי)</span>${unc.map(d => bmini(d, x, sb(d, x, "private", "פרטי") + sb(d, x, "general", "כללי") + sb(d, x, "general,private", "משותף"))).join("")}</div>` : "";
       const gone = bondRows && bondRows.length && !bondRows.some(r => r.id === x.id), noAppr = !gone && bondScope && !sc.private && !sc.general;          // לפי רשימת האג"ח העדכנית
-      return `<div class="pd-mg-bslot ${hp.length > 1 || hg.length > 1 ? "dup" : ""} ${gone || noAppr ? "gone" : ""}"><h5>${E(bondLabel(x))} <span class="pd-sub">${E(x.symbol || x.id)}</span>${gone ? '<div class="pd-sub" style="color:#8a5a00;font-weight:600">לא קיימת עוד ברשימת האג&quot;ח (נפדתה / נמחקה)</div>' : noAppr ? '<div class="pd-sub" style="color:#8a5a00;font-weight:600">לא מאושרת ברשימות</div>' : ""}</h5>${rows}${uncRow}</div>`; };
+      return `<div class="pd-mg-bslot ${hp.length > 1 || hg.length > 1 ? "dup" : ""} ${gone || noAppr ? "gone" : ""}"><h5>${E(bondLabel(x))} <span class="pd-sub">${E(/^F\d/.test(x.id) ? "" : x.symbol || x.id)}</span>${/^F\d/.test(x.id) ? '<div class="pd-sub" style="color:#2b5687;font-weight:600">אג&quot;ח עתידית - טרם הונפקה (חלון שטרות הת&quot;ע אג&quot;ח)</div>' : gone ? '<div class="pd-sub" style="color:#8a5a00;font-weight:600">לא קיימת עוד ברשימת האג&quot;ח (נפדתה / נמחקה)</div>' : noAppr ? '<div class="pd-sub" style="color:#8a5a00;font-weight:600">לא מאושרת ברשימות</div>' : ""}</h5>${rows}${uncRow}</div>`; };
     const bcol = bonds.length ? `<h4 style="margin:16px 0 8px">שטרות אג"ח (${bonds.filter(x => bondOwners(x.id).length).length}/${bonds.length})</h4><div class="pd-mg-bgrid">${bonds.map(bslot).join("")}</div>` : "";
     const fam = sameChpRows(b), pool = liveDocs(b.id).filter(d => !(d.subs || []).length && !slotsOf(d, b.id).length);          // לבחירה בתת-שורה: מסמכים נוספים של החברה
     const subBox = x => { const need2 = needOf(x);
@@ -3195,7 +3559,7 @@
   .pd-mg-bempty{border:1.5px dashed #cfcac0;border-radius:6px;padding:7px;text-align:center;font-size:12px;color:#777}
   .pd-mg-bdoc{display:flex;gap:6px;align-items:center;margin-bottom:3px}.pd-mg-bth{width:42px;height:54px;flex:none;background:#eee;border-radius:4px;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative}.pd-mg-bth img{max-width:100%;max-height:100%;display:block}.pd-mg-bth img:not([src]){display:none}.pd-mg-bth .pd-mg-ld{font-size:9px;line-height:1.1;text-align:center}
   @media(max-width:900px){.pd-mg-top{flex-direction:column}.pd-mg-grid{grid-template-columns:1fr}}
-  .pd-f-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.pd-f-col{min-width:0}@media(max-width:900px){.pd-f-cols{grid-template-columns:1fr}}
+  .pd-f-one{max-width:1000px}.pd-f-h{margin:16px 0 4px;color:#1a3a5c;border-bottom:2px solid #d5e0f0;padding-bottom:3px}.pd-f-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.pd-f-col{min-width:0}@media(max-width:900px){.pd-f-cols{grid-template-columns:1fr}}
   .pd-homeh{margin:26px 0 10px;font-size:16px;color:#1a3a5c}
   .pd-missing{background:#fdecea;color:#c0392b;border:1px solid #e6a39b;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
   .pd-ok{background:#fff;border:1px solid #d6d2ca;border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer;display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}
@@ -3240,8 +3604,9 @@
   `;
   document.head.appendChild(css);
 
-  window.PD = { apprReload, apprOf: chp => ((S.appr && S.appr.get(digitsOf(chp))) || []).slice().sort((a, b) => bondLabel(a).localeCompare(bondLabel(b), "he")), bondLabel: x => bondLabel(x), onView: v => PD._formHooks.onView(v), hideTabs: () => PD._formHooks.hideTabs(), similar: (n, id) => similarBiz(n, id), simHtml: (n, id) => simHtml(n, id), searchPage, _fQ: v => { ND.fq = v; later(ND, "_ft", fSearch); }, _evOpen: evOpen, _evAdd: () => { const g = evGroup(); if (g) extAdd(g, g.name); }, _evSearch: evSearch, _evNew: evAddNew, _rowUp: rowUpload, _ruPick: ruPick, _sugRej: sugRej, _regEdit: regEdit, _sugOk: sugOk, _regChange: regChange, _regSet: regSet, _regDel: regDel, _jQ: jAct.q, _jF: jAct.f, _jFA: jAct.fa, _jCF: jAct.cf, _jOpen: jAct.open, _jMore: jAct.more, _jRetry: jAct.retry, _jFile: jFile, _jPlay: jPlay, _jEdit: jEdit, _jView: v => jAct.view(v), _jFind: jFind, _jCDel: jCDel, _jSave: jSave, _jDel: jDel, _jDelGo: jDelGo, _jCancel: jCancel, _jImp: jImp, _jSync: jSync, _jNed: jNed, _jMail: jMail, _jmGo: jmGo, _jmStop: () => { JM.stop = true; }, _jmSet: (k, v) => { JM[k] = v; jmPaint(); }, _jmSrc: (x, on) => { if (on) JM.src.add(x); else JM.src.delete(x); jmPaint(); }, _bulk: bulkRun, _bulkStop: () => { BK.stop = true; }, _bulkOpen: bulkOpen, _upPick: () => upPick(), _unBatchOff: () => { Q.batch = ""; Q.curId = ""; Q.i = 0; uqShow(); }, openDash, dashPage, _ndTab: ndAct.tab, _ndAddCo: ndAddCo, _ndQ: ndAct.q, _ndMiss: ndAct.miss, _ndSug: ndAct.sug, _ndTq: ndAct.tq, _ndGone: ndAct.gone, _ndOpenDoc: ndAct.openDoc, bondDocs: bondDocsOf, docStatus, docCounts, bizAdded, cell, slotCell, slotCells, extraCell, openManage, _slot: toggleSlot, _nav: nav, _mgShare: mgShare, _mgRemove: mgRemove, _mgMove: mgMove, _toExtras: (id, biz) => toExtras(id, biz), _menu: (id, on) => { M.menu = on ? id : (M.menu === id ? "" : M.menu); }, _mgSearch: mgSearch, refresh, homeCards, openUnassigned, unassignedCount, state: S, load, openUpload, openCompany, openDoc, suggest, phraseKind,
-    _close: close, _setType: setType, _setNote: setNote, _unassign: unassign, _addSearch: addSearch, _assign: assign, _askDelete: askDelete, _doDelete: doDelete,
+  window.PD = { reload: () => load(), _bd: { api, replaceDoc, fetchPdf: (id, full) => fetchPdfBlob(id, full), bondSeries, bondLabel, digitsOf, bRoles, bondList },          // חלון "שטרות הת"ע אג"ח" (bond-deeds-test.js)
+    apprReload, apprOf: chp => ((S.appr && S.appr.get(digitsOf(chp))) || []).slice().sort((a, b) => bondLabel(a).localeCompare(bondLabel(b), "he")), bondLabel: x => bondLabel(x), onView: v => PD._formHooks.onView(v), hideTabs: () => PD._formHooks.hideTabs(), similar: (n, id) => similarBiz(n, id), simHtml: (n, id) => simHtml(n, id), searchPage, _fQ: v => { ND.fq = v; later(ND, "_ft", unifiedSearch); }, _evOpen: evOpen, _evAdd: () => { const g = evGroup(); if (g) extAdd(g, g.name); }, _evSearch: evSearch, _evNew: evAddNew, _rowUp: rowUpload, _ruPick: ruPick, _sugRej: sugRej, _regEdit: regEdit, _sugOk: sugOk, _regChange: regChange, _regSet: regSet, _regDel: regDel, _jQ: jAct.q, _jF: jAct.f, _jFA: jAct.fa, _jCF: jAct.cf, _jOpen: jAct.open, _jMore: jAct.more, _jRetry: jAct.retry, _jFile: jFile, _jPlay: jPlay, _jEdit: jEdit, _jFax: jFax, _jView: v => jAct.view(v), _jFind: jFind, _jCDel: jCDel, _jSave: jSave, _jDel: jDel, _jDelGo: jDelGo, _jCancel: jCancel, _jImp: jImp, _jXl: jXl, _jTypos: jTypos,  _jOldPairs: jOldPairs, _jMine: jMine, _jmDel: jmDel, _jmMerge: jmMerge, _jmEdit: jmEdit, _jtDel: jtDel, _jSync: jSync, _jNed: jNed, _jMail: jMail, _jmGo: jmGo, _jmStop: () => { JM.stop = true; }, _jmSet: (k, v) => { JM[k] = v; jmPaint(); }, _jmSrc: (x, on) => { if (on) JM.src.add(x); else JM.src.delete(x); jmPaint(); }, _bulk: bulkRun, _bulkStop: () => { BK.stop = true; }, _bulkOpen: bulkOpen, _upPick: () => upPick(), _unBatchOff: () => { Q.batch = ""; Q.curId = ""; Q.i = 0; uqShow(); }, openDash, dashPage, _ndTab: ndAct.tab, _ndAddCo: ndAddCo, _ndQ: ndAct.q, _ndMiss: ndAct.miss, _ndSug: ndAct.sug, _ndTq: ndAct.tq, _ndGone: ndAct.gone, _ndOpenDoc: ndAct.openDoc, bondDocs: bondDocsOf, docStatus, docCounts, bizAdded, cell, slotCell, slotCells, extraCell, openManage, _slot: toggleSlot, _nav: nav, _mgShare: mgShare, _mgRemove: mgRemove, _mgMove: mgMove, _toExtras: (id, biz) => toExtras(id, biz), _menu: (id, on) => { M.menu = on ? id : (M.menu === id ? "" : M.menu); }, _mgSearch: mgSearch, refresh, homeCards, openUnassigned, unassignedCount, state: S, load, openUpload, openCompany, openDoc, suggest, phraseKind,
+    _close: close, _docFull: () => { if (S._docFull) S._docFull(); }, _setType: setType, _setNote: setNote, _unassign: unassign, _addSearch: addSearch, _assign: assign, _askDelete: askDelete, _doDelete: doDelete,
     _files: upFiles, _upNew: upNewFor, _upRetry: upRetry, _acPick: acPick, _acPcat: acPcat, _acShow: acShow, _formHooks: { onView: v => { if (U.formFlow && v !== "form") { U.formFlow = false; setTimeout(() => { if (U.list && U.list.some(e => e.st === "pending")) openUpload({ addCompany: true, bizId: U.preset, resume: true }); else acCleanup(); }, 60); } }, hideTabs: () => !!U.formFlow }, _similar: similarBiz, _simHtml: simHtml, _acNc: acNc, _acNcGo: acNcGo, _acNcVal: v => { if (U.cur) U.cur.ncVal = v; const el = $("pd-ac-ncsim"); if (el) el.innerHTML = simHtml(v); }, _acExt: hp => { const c = U.cur; if (c && c.pick && c.pick.kind === "new") acExt(hp, c.pick.name); }, _acDoc: acDoc, _acUnpick: acUnpick, _acGo: acGo, _acBig: acBig, _next: upNext, _tog: upTog, _type: t => { U.cur.type = t; U.cur.typeTouched = true; upReview(); }, _upNote: v => { U.cur.note = v; }, _upSearch: upSearch,
     _upAdd: id => { U.cur.sel.add(id); upReview(); }, _save: upSave, _ocr: upOcr,
     _unSrc: k => { srcMode = k; try { localStorage.setItem("pd_src", k); } catch { /* בלי אחסון */ } Q.curId = ""; Q.i = 0; const el = $("pd-un-src"); if (el) el.innerHTML = SRC.map(([x, l]) => `<button class="pd-mini ${srcMode === x ? "sel" : ""}" onclick="PD._unSrc('${x}')">${l}</button>`).join(""); uqShow(); },
@@ -3249,7 +3614,7 @@
       Q.filter = v; clearTimeout(Q._ft);
       Q._ft = setTimeout(() => { const k = unassignedList().findIndex(x => x.id === Q.curId); Q.i = k >= 0 ? k : 0; if (k < 0) Q.curId = ""; uqShow(); }, 300);
     }, _unOk: uqOk, _unUnstage: i => { (Q.pend[Q.curId] || []).splice(i, 1); uqShow(true); }, _unView: v => { Q.view = v; Q.resume = readPos(v); Q.i = 0; Q.curId = ""; uqShow(); },
-    _unExtAdd: uqExtAdd, _unExtDetach: uqExtDetach, _unDetach: uqDetach, _unRestore: uqRestore, _unManage: id => { const d = unassignedList()[Q.i]; if (d) openAssign(d.id, [id], d.doc_type, true); }, _unPicker: uqPicker, _upBond: (id, on) => { const c = U.cur; if (!c || !c.bondSel) return; on ? c.bondSel.add(id) : c.bondSel.delete(id); }, _upNewCo: upNewCo, _upExtCo: upExtCo, openCompanyDash, _postExt: (docId, hp, extId) => { if ($("pd-cd") && CD.curBiz) stage({ t: "ext", docId, hp, extId }); else if ($("pd-un") && Q.curId === docId) uqStage({ t: "ext", docId, hp, extId }); else postExtApply(docId, hp, extId).then(() => refresh()).catch(() => {}); }, _cdType: (docId, dtype) => stage({ t: "type", docId, dtype }), _cdVis: (bid, value) => stage({ t: "vis", bid, value }), _spEdit: (d, b) => spEdit(d, b, false), _spSave: spSave, _spDel: spDel, _cdSpecial: (docId, bid) => spEdit(docId, bid, true), _cdOk: cdOk, _cdUnrev: m => cdUnrev(m === true), _cdUnstage: i => { (CD.pend[cdKey()] || []).splice(i, 1); cdShow(); }, _cdExtras: (docId, bid) => stage({ t: "extras", docId, bid }), _postAdd: postAdd, _top: topGo, _cdMode: m => { CD.mode = m; CD.curBiz = ""; CD.i = 0; CD.resume = (() => { try { return JSON.parse(localStorage.getItem(cdPosKey()) || "null"); } catch { return null; } })(); cdShow(); }, _cdGo: cdGo, _cdSkip: () => { if (CD.curBiz) CD.skipped.add(CD.curBiz); CD.curBiz = ""; cdShow(); }, _cdFilter: v => { CD.filter = v; clearTimeout(CD._ft); CD._ft = setTimeout(() => { CD.curBiz = ""; CD.i = 0; cdShow(); }, 300); }, _cdSel: id => { CD.selDoc = id; cdShow(); }, _cdAct: (docId, bid, act) => stage({ t: "act", docId, bid, act }), _cdDetach: (docId, bid) => { const d = S.byId.get(docId); stage({ t: d && (d.business_ids || []).includes(bid) ? "detach" : "reject", docId, bid }); }, _legacy: legacyConvert, _subNew: on => { M.subNew = on; paintMg(); if (on) setTimeout(() => { const i = $("pd-sub-new"); if (i) i.focus(); }, 0); }, _subCreate: subCreate, _subLink: subLink, _subToMain: subToMain, _subDel: subDel, _subVis: subVis, _mgBond: mgBond, _mgBondSearch: mgBondSearch, _mgBondSet: async (docId, sid, slot) => { const d = S.byId.get(docId), x = d && bLink(d, sid); if (x) await mgBondSet(docId, x, slot); }, _mgBondAdd: mgBondAdd, _mgBondDel: mgBondDel, _unBondDel: bondDel, _unAct: uqAct, _unSetType: uqSetType, _cf: cfChoose,
+    _unExtAdd: uqExtAdd, _unExtDetach: uqExtDetach, _unDetach: uqDetach, _unRestore: uqRestore, _unManage: id => { const d = unassignedList()[Q.i]; if (d) openAssign(d.id, [id], d.doc_type, true); }, _unPicker: uqPicker, _upBond: (id, on) => { const c = U.cur; if (!c || !c.bondSel) return; on ? c.bondSel.add(id) : c.bondSel.delete(id); }, _upNewCo: upNewCo, uploadForBiz, _upExtCo: upExtCo, openCompanyDash, _postExt: (docId, hp, extId) => { if ($("pd-cd") && CD.curBiz) stage({ t: "ext", docId, hp, extId }); else if ($("pd-un") && Q.curId === docId) uqStage({ t: "ext", docId, hp, extId }); else postExtApply(docId, hp, extId).then(() => refresh()).catch(() => {}); }, _cdType: (docId, dtype) => stage({ t: "type", docId, dtype }), _cdVis: (bid, value) => stage({ t: "vis", bid, value }), _spEdit: (d, b) => spEdit(d, b, false), _spSave: spSave, _spDel: spDel, _cdSpecial: (docId, bid) => spEdit(docId, bid, true), _cdOk: cdOk, _cdUnrev: m => cdUnrev(m === true), _cdUnstage: i => { (CD.pend[cdKey()] || []).splice(i, 1); cdShow(); }, _cdExtras: (docId, bid) => stage({ t: "extras", docId, bid }), _postAdd: postAdd, _top: topGo, _cdMode: m => { CD.mode = m; CD.curBiz = ""; CD.i = 0; CD.resume = (() => { try { return JSON.parse(localStorage.getItem(cdPosKey()) || "null"); } catch { return null; } })(); cdShow(); }, _cdGo: cdGo, _cdSkip: () => { if (CD.curBiz) CD.skipped.add(CD.curBiz); CD.curBiz = ""; cdShow(); }, _cdFilter: v => { CD.filter = v; clearTimeout(CD._ft); CD._ft = setTimeout(() => { CD.curBiz = ""; CD.i = 0; cdShow(); }, 300); }, _cdSel: id => { CD.selDoc = id; cdShow(); }, _cdAct: (docId, bid, act) => stage({ t: "act", docId, bid, act }), _cdDetach: (docId, bid) => { const d = S.byId.get(docId); stage({ t: d && (d.business_ids || []).includes(bid) ? "detach" : "reject", docId, bid }); }, _legacy: legacyConvert, _subNew: on => { M.subNew = on; paintMg(); if (on) setTimeout(() => { const i = $("pd-sub-new"); if (i) i.focus(); }, 0); }, _subCreate: subCreate, _subLink: subLink, _subToMain: subToMain, _subDel: subDel, _subVis: subVis, _mgBond: mgBond, _mgBondSearch: mgBondSearch, _mgBondSet: async (docId, sid, slot) => { const d = S.byId.get(docId), x = d && bLink(d, sid); if (x) await mgBondSet(docId, x, slot); }, _mgBondAdd: mgBondAdd, _mgBondDel: mgBondDel, _unBondDel: bondDel, _unAct: uqAct, _unSetType: uqSetType, _cf: cfChoose,
     _home: goHome, goHome, _openExt: openExt, openExt, _extStatus: extStatus, _extDel: extDel, _dragStart: dragStart, _dragEnd: dragEnd, _dragOver: dragOver, _dragLeave: dragLeave, _drop: dropOn,
     _undo: undoLast, _recent: openRecent, _unassignAll: unassignAll, _asAdd: asAdd, _asDrop: asDrop,
     _unPick: uqPick, _unShared: uqShared, _unAssign: uqAssign, _asType: asType, _asSlot: asSlot, _asDo: asDo, _asNext: asNext,
@@ -3257,4 +3622,16 @@
     _unType: t => { Q.type = t; Q.typeTouched = true; uqShow(); }, _unNote: v => { Q.note = v; }, _unSave: uqSave, _unOtherDoc: uqOther,
     _unSkip: () => { const d = unassignedList()[Q.i]; if (d) Q.skipped.add(d.id); Q.curId = ""; uqShow(); }, _unUnskip: () => { Q.skipped = new Set(); Q.curId = ""; uqShow(); },
     _unGo: n => { const len = unassignedList().length; Q.i = Math.min(Math.max(0, Q.i + n), Math.max(0, len - 1)); Q.curId = ""; uqShow(); } };
+  // חלונות שבהם משנים נתונים נפתחים רק אחרי שהגיעו הנתונים העדכניים מהשרת (בזמן שמוצג העותק השמור)
+  function whenFresh(fn) {
+    if (window.checkUpdates) window.checkUpdates();          // שינוי ממחשב אחר: נטען ברקע, והחלון מתעדכן כשהוא מגיע
+    if (!S.stale) return fn();
+    let t = document.getElementById("pd-wait");
+    if (!t) { t = document.createElement("div"); t.id = "pd-wait"; t.style.cssText = "position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#274d5b;color:#fff;padding:8px 16px;border-radius:20px;z-index:99999;font-size:14px"; document.body.appendChild(t); }
+    t.textContent = "טוען נתונים עדכניים מהשרת…";
+    S.freshP.then(() => { t.remove(); if (S.stale) alert("אין חיבור לשרת: מוצג עותק שמור, ואי אפשר לפתוח חלון עריכה כרגע"); else fn(); });
+  }
+  for (const k of ["openManage", "openDoc", "openUpload", "openCompany", "openCompanyDash", "openDash", "openExt", "openRecent", "openUnassigned", "_upNew", "_rowUp"]) {
+    const f = window.PD[k]; if (typeof f === "function") window.PD[k] = (...a) => whenFresh(() => f(...a));
+  }
 })();
