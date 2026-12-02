@@ -156,7 +156,7 @@
     const tag = c.tag === "offer" ? `<span class="bd-tag">בהנפקה</span>` : c.tag === "gone" ? `<span class="bd-tag warn">לא קיימת כרגע ברשימת הבורסה</span>` : "";
     const scBtns = pick ? `<div class="bd-cs">${STATUS.map(([v, l]) => `<button type="button" class="bd-sb sm ${sc === v ? "on" : ""}" onclick="BD._card('${c.id}','${v}')">${l}</button>`).join("")}</div>` : "";
     const secs = shown.length ? shown.map(t => secHtml(c, t, need.length === 1 && shown.length === 1, !need.includes(t))).join("")
-      : `<div class="bd-sec"><div class="bd-st">${sc === "none" ? 'האג"ח לא מאושרת - אין צורך בשטר' : pick ? 'בחרו סטטוס לאג"ח כדי להעלות שטר' : 'בחרו סטטוס אישור למעלה כדי להעלות שטר'}</div></div>`;
+      : `<div class="bd-sec"><div class="bd-st">${sc === "none" ? 'האג"ח לא מאושרת' : pick ? 'בחרו סטטוס לאג"ח כדי להעלות שטר' : 'בחרו סטטוס אישור למעלה כדי להעלות שטר'}</div></div>`;
     const rm = fut && !shown.some(has) ? `<button type="button" class="bd-link" onclick="BD._futDel('${c.id}')" title="הסרת הכרטיסייה הזמנית">✕ הסרה</button>` : "";
     return `<div class="bd-card ${green ? "ok" : ""} ${fut ? "fut" : ""}" data-bond="${E(c.id)}"><div class="bd-ch"><b>${E(labelOf(c))}</b>${tag}${rm}<div class="bd-sub">${sub}</div></div>${scBtns}${secs}</div>`;
   }
@@ -260,33 +260,53 @@
     if (!rl.length) return (d.bonds || []).filter(x => String(x.id) !== String(sid));
     return cur ? d.bonds.map(x => (String(x.id) === String(sid) ? { ...x, slot: rl.join(",") } : x)) : [...(d.bonds || []), { ...base, slot: rl.join(",") }];
   }
+  function askScope(c, role, file) {          // אחרי בחירת הקובץ: שטר לסיווג הזה בלבד, או שטר משותף לפרטי ולכללי
+    return new Promise(res => {
+      const el = document.createElement("div"); el.id = "bd-ask";
+      const done = v => { el.remove(); document.removeEventListener("keydown", esc, true); res(v); };
+      const esc = e => { if (e.key === "Escape") { e.stopPropagation(); done(""); } };
+      el.innerHTML = `<div class="bd-ov" style="z-index:1090" onclick="if(event.target===this)this.parentNode.dispatchEvent(new CustomEvent('bdx'))"><div class="bd-box" style="max-width:480px"><div class="bd-head"><b>סיווג השטר</b></div>
+        <div class="bd-q"><div class="bd-sub" style="margin-bottom:6px">${E(labelOf(c))} · ${E(file.name)}</div>האם השטר הזה הוא רק לשטר ה${ROLE_HE[role]}, או שטר משותף לפרטי ולכללי?</div>
+        <div class="bd-acts" style="justify-content:center;margin:14px 0 6px"><button type="button" class="bd-mini pri" data-a="one">רק ${ROLE_HE[role]}</button><button type="button" class="bd-mini pri" data-a="both">שטר משותף לפרטי ולכללי</button><button type="button" class="bd-link" data-a="">ביטול</button></div></div></div>`;
+      el.onclick = e => { const a = e.target.closest("[data-a]"); if (a) done(a.dataset.a); };
+      el.addEventListener("bdx", () => done(""));
+      document.addEventListener("keydown", esc, true);
+      document.body.appendChild(el);
+    });
+  }
   async function upload(sid, role) {
     const st = BD, b = bizById(st.bid), c = cards().find(x => x.id === sid); if (!b || !c) return;
-    const old = deedsOf(sid, role)[0] || null;
     const file = await pickFile(); if (!file || BD !== st) return;
-    if (old && !confirm(`להחליף את השטר הקיים "${old.original_name || old.id}"?\nהשטר הקודם יוסר מ${labelOf(c)} (${ROLE_HE[role]})${rolesOf(old, sid).length > 1 ? ` ויישאר רק כשטר ה${ROLE_HE[role === "private" ? "general" : "private"]}` : `. הקובץ עצמו נשאר במאגר, בניהול המסמכים של החברה`}.`)) return;
+    const ans = await askScope(c, role, file); if (!ans || BD !== st) return;
+    const roles = ans === "both" ? ["general", "private"] : [role];
+    const olds = [...new Map(roles.map(t => deedsOf(sid, t)[0]).filter(Boolean).map(d => [d.id, d])).values()];          // השטרות שיוחלפו (לכל סיווג שנבחר)
+    if (olds.length && !confirm(olds.map(d => { const lose = rolesOf(d, sid).filter(t => roles.includes(t)), keep = rolesOf(d, sid).filter(t => !roles.includes(t));
+        return `להחליף את השטר הקיים "${d.original_name || d.id}" (${lose.map(t => ROLE_HE[t]).join(" + ")})?\nהשטר הקודם יוסר מ${labelOf(c)}${keep.length ? ` ויישאר רק כשטר ה${ROLE_HE[keep[0]]}` : `. הקובץ עצמו נשאר במאגר, בניהול המסמכים של החברה`}.`; }).join("\n\n"))) return;
     const k = sid + "|" + role; st.busy.add(k); say("מעלה את " + file.name + "…"); paint();
-    let freed = null;
+    const freed = [];
     try {
       const buf = await file.arrayBuffer();
       if (new TextDecoder().decode(buf.slice(0, 5)) !== "%PDF-") throw new Error("רק קובצי PDF");
       const u8 = new Uint8Array(buf); let bin = "";
       for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
       let doc;
-      try { doc = (await P().api("/permit-docs", "POST", { file_b64: btoa(bin), name: file.name, doc_type: role, business_ids: [st.bid], note: `שטר הת"ע ל${labelOf(c)}` })).doc; }
+      try { doc = (await P().api("/permit-docs", "POST", { file_b64: btoa(bin), name: file.name, doc_type: roles.length > 1 ? "both" : role, business_ids: [st.bid], note: `שטר הת"ע ל${labelOf(c)}` })).doc; }
       catch (e) { if (e.status === 409 && e.data && e.data.doc) doc = e.data.doc; else throw e; }          // קובץ זהה כבר במאגר: משתמשים בו
       P().replaceDoc(doc);
-      if (old && old.id === doc.id) { say("זה אותו קובץ שכבר קיים"); return; }
       if (!(doc.business_ids || []).includes(st.bid)) { const r = await P().api("/permit-docs/" + doc.id, "PUT", { business_ids: [...(doc.business_ids || []), st.bid] }); P().replaceDoc(r.doc); doc = r.doc; }
-      if (old) { freed = { d: old, bonds: (old.bonds || []).map(x => ({ ...x })) }; await putBonds(old, withRoles(old, sid, rolesOf(old, sid).filter(t => t !== role), null)); }
+      for (const old of olds) {
+        if (old.id === doc.id) continue;          // אותו קובץ: רק מוסיפים לו את הסיווג
+        freed.push({ d: old, bonds: (old.bonds || []).map(x => ({ ...x })) });
+        await putBonds(old, withRoles(old, sid, rolesOf(old, sid).filter(t => !roles.includes(t)), null));
+      }
       const fresh = docs().find(x => x.id === doc.id) || doc, cur = linkOf(fresh, sid);
-      const rl = [...new Set([...(cur ? P().bRoles(cur.slot) : []), role])].sort();
+      const rl = [...new Set([...(cur ? P().bRoles(cur.slot) : []), ...roles])].sort();
       const base = { id: sid, name: isFut(sid) ? c.name : c.name || labelOf(c), symbol: isFut(sid) ? FUT_SYM : c.symbol || "", company: bizName(b), chp: String(b.chp_number || "").trim() };
       await putBonds(fresh, withRoles(fresh, sid, rl, base));
       if (isFut(sid)) { BD.fut = BD.fut.filter(f => f.id !== sid); if (!BD.rows.some(r => r.id === sid)) BD.rows.push({ id: sid, name: c.name, symbol: "", tag: "fut" }); }
-      say(`✓ השטר נשמר: ${file.name}`);
+      say(`✓ השטר נשמר${roles.length > 1 ? " (משותף לפרטי ולכללי)" : ""}: ${file.name}`);
     } catch (e) {
-      if (freed) { try { await putBonds(docs().find(x => x.id === freed.d.id) || freed.d, freed.bonds); } catch { /* שחזור לא הצליח */ } }
+      for (const f of freed.reverse()) { try { await putBonds(docs().find(x => x.id === f.d.id) || f.d, f.bonds); } catch { /* שחזור לא הצליח */ } }
       say("ההעלאה נכשלה: " + e.message); alert("ההעלאה נכשלה: " + e.message);
     } finally {
       st.busy.delete(k);
