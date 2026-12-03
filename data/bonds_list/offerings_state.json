@@ -29,6 +29,35 @@
    "kind": "open",
    "last_seen": "2026-12-01"
   },
+  "O1242817": {
+   "data": {
+    "begins_at": "2026-12-03T08:30:00",
+    "chp_number": "512711789",
+    "ends_at": "2026-12-03T15:30:00",
+    "interest": 4.24,
+    "is_new_company": false,
+    "is_variable_interest": false,
+    "issuer_id": 1510,
+    "issuer_name": "הפניקס גמא",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1786383",
+    "offer_number": 1242817,
+    "offer_type": "מחיר",
+    "offering_type": "הצעה אחידה",
+    "price_per_unit": 1020.8,
+    "securities": [
+     {
+      "linkage_type": "ללא",
+      "maalot_rating": "ilAA",
+      "midroog_rating": "Aa2.il",
+      "security_id": 1242825,
+      "security_name": "גמא       אגח ה",
+      "security_type": "אג\"ח קונצרני"
+     }
+    ]
+   },
+   "kind": "open",
+   "last_seen": "2026-12-03"
+  },
   "O1246511": {
    "data": {
     "begins_at": "2026-12-02T08:30:00",
