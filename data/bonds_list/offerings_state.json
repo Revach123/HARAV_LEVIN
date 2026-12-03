@@ -1,34 +1,5 @@
 {
  "items": {
-  "O1230234": {
-   "data": {
-    "begins_at": "2026-12-02T10:30:00",
-    "chp_number": "520024126",
-    "ends_at": "2026-12-02T17:30:00",
-    "interest": 0.35,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 226,
-    "issuer_name": "מבנה",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1786179",
-    "offer_number": 1230234,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1061,
-    "securities": [
-     {
-      "linkage_type": "מדד",
-      "maalot_rating": "ilAA",
-      "midroog_rating": "Aa2.il",
-      "security_id": 2260636,
-      "security_name": "מבנה אגח כה",
-      "security_type": "אג\"ח קונצרני"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-02"
-  },
   "O1235993": {
    "data": {
     "begins_at": "2026-12-01T12:00:00",
@@ -139,7 +110,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10121": {
    "data": {
@@ -164,7 +135,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10128": {
    "data": {
@@ -189,7 +160,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10131": {
    "data": {
@@ -214,7 +185,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10225": {
    "data": {
@@ -239,7 +210,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10227": {
    "data": {
@@ -264,7 +235,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10237": {
    "data": {
@@ -289,7 +260,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10243": {
    "data": {
@@ -314,7 +285,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10259": {
    "data": {
@@ -339,7 +310,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10287": {
    "data": {
@@ -364,7 +335,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10289": {
    "data": {
@@ -389,7 +360,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10296": {
    "data": {
@@ -414,7 +385,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10316": {
    "data": {
@@ -439,7 +410,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10329": {
    "data": {
@@ -464,7 +435,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10358": {
    "data": {
@@ -489,7 +460,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10371": {
    "data": {
@@ -514,7 +485,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10404": {
    "data": {
@@ -539,7 +510,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10405": {
    "data": {
@@ -589,7 +560,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10420": {
    "data": {
@@ -614,7 +585,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10422": {
    "data": {
@@ -639,32 +610,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
-  },
-  "U10423": {
-   "data": {
-    "chp_number": "",
-    "company_name": "שבלת",
-    "draft_no": 1,
-    "draft_title": "טיוטת תשקיף להשלמה",
-    "id": 10423,
-    "is_new_company": true,
-    "link_presentation": "https://maya.tase.co.il/he/reports/1780842",
-    "link_prospectus": "https://maya.tase.co.il/he/reports/1780822",
-    "link_trust_indenture": null,
-    "maya_report_id": 1780822,
-    "new_company_type": "חברת אג\"ח חדשה",
-    "securities": [
-     {
-      "maalot_rating": null,
-      "midroog_rating": null,
-      "name": "",
-      "security_type": "אג\"ח"
-     }
-    ]
-   },
-   "kind": "upcoming",
-   "last_seen": "2026-11-29"
+   "last_seen": "2026-12-03"
   },
   "U10424": {
    "data": {
@@ -689,38 +635,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
-  },
-  "U10427": {
-   "data": {
-    "chp_number": "520031931",
-    "company_name": "בזק",
-    "draft_no": null,
-    "draft_title": null,
-    "id": 10427,
-    "is_new_company": false,
-    "link_presentation": null,
-    "link_prospectus": null,
-    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1781160",
-    "maya_report_id": 1781160,
-    "new_company_type": null,
-    "securities": [
-     {
-      "maalot_rating": "ilAA",
-      "midroog_rating": "Aa2.il",
-      "name": "",
-      "security_type": "אג\"ח"
-     },
-     {
-      "maalot_rating": "ilAA",
-      "midroog_rating": "Aa2.il",
-      "name": "",
-      "security_type": "אג\"ח"
-     }
-    ]
-   },
-   "kind": "upcoming",
-   "last_seen": "2026-11-29"
+   "last_seen": "2026-12-03"
   },
   "U10431": {
    "data": {
@@ -745,7 +660,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10439": {
    "data": {
@@ -770,7 +685,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10440": {
    "data": {
@@ -795,7 +710,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10441": {
    "data": {
@@ -820,7 +735,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10443": {
    "data": {
@@ -845,7 +760,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10444": {
    "data": {
@@ -895,7 +810,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10450": {
    "data": {
@@ -932,32 +847,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
-  },
-  "U10453": {
-   "data": {
-    "chp_number": "",
-    "company_name": "שבלת",
-    "draft_no": 2,
-    "draft_title": "טיוטת תשקיף",
-    "id": 10453,
-    "is_new_company": true,
-    "link_presentation": "https://maya.tase.co.il/he/reports/1780842",
-    "link_prospectus": "https://maya.tase.co.il/he/reports/1785007",
-    "link_trust_indenture": null,
-    "maya_report_id": 1785007,
-    "new_company_type": "חברת אג\"ח חדשה",
-    "securities": [
-     {
-      "maalot_rating": null,
-      "midroog_rating": null,
-      "name": "",
-      "security_type": "אג\"ח"
-     }
-    ]
-   },
-   "kind": "upcoming",
-   "last_seen": "2026-11-29"
+   "last_seen": "2026-12-03"
   },
   "U10454": {
    "data": {
@@ -988,7 +878,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10455": {
    "data": {
@@ -1013,7 +903,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10456": {
    "data": {
@@ -1038,7 +928,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10457": {
    "data": {
@@ -1063,7 +953,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10462": {
    "data": {
@@ -1088,7 +978,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10463": {
    "data": {
@@ -1113,7 +1003,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10465": {
    "data": {
@@ -1138,7 +1028,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10466": {
    "data": {
@@ -1163,7 +1053,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   },
   "U10467": {
    "data": {
@@ -1188,7 +1078,32 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
+  },
+  "U10469": {
+   "data": {
+    "chp_number": "517397485",
+    "company_name": "ענבר ריביות",
+    "draft_no": null,
+    "draft_title": "תיקון תשקיף",
+    "id": 10469,
+    "is_new_company": true,
+    "link_presentation": null,
+    "link_prospectus": "https://maya.tase.co.il/he/reports/1786304",
+    "link_trust_indenture": null,
+    "maya_report_id": 1786304,
+    "new_company_type": "חברת אג\"ח חדשה",
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": "Aaa.il",
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-03"
   },
   "U9973": {
    "data": {
@@ -1213,7 +1128,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-03"
   }
  }
 }

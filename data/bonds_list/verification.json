@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-03",
  "status": "ok",
- "datawise_date": "2026-12-01",
- "expected": 778,
- "maya": 778,
+ "datawise_date": "2026-12-02",
+ "expected": 779,
+ "maya": 779,
  "missing_in_maya": [],
  "missing_detail": [],
  "extra_in_maya": [],
