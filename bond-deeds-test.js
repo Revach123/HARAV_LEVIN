@@ -126,7 +126,7 @@
     if (!BD) return;
     const b = bizById(BD.bid); if (!b) return close();
     let root = $("bd-root");
-    const keep = root ? (root.querySelector(".bd-body") || {}).scrollTop || 0 : 0;
+    const keep = root ? (root.querySelector(".bd-ov") || {}).scrollTop || 0 : 0;
     if (!root) { root = document.createElement("div"); root.id = "bd-root"; document.body.appendChild(root); document.addEventListener("keydown", onKey, true); }
     const cs = compScope(b), a = b.agch_approved || "";
     const stBtn = (v, l) => { const on = v === "pick" ? cs === "pick" : AGCH_OF[v] === null ? a === AG_BOTH() : a === AGCH_OF[v]; const like = !on && a === "כן" && cs === v;
@@ -141,8 +141,8 @@
       const cs2 = cards();
       body = `<div class="bd-grid">${cs2.map(c => cardHtml(c, b)).join("")}${addCardHtml()}</div>${!cs2.length ? `<div class="bd-empty">לחברה אין כרגע אג"ח בבורסה.</div>` : ""}`;
     }
-    root.innerHTML = `<div class="bd-ov" onclick="if(event.target===this)BD.close()"><div class="bd-box" role="dialog" aria-label='שטרות הת"ע אג"ח'>${head}${status}<div class="bd-body">${body}</div><div class="bd-foot" id="bd-msg">${E(BD.msg)}</div></div></div>`;
-    const nb = root.querySelector(".bd-body"); if (nb) nb.scrollTop = keep;
+    root.innerHTML = `<div class="bd-ov" onclick="if(event.target===this)BD.close()"><div class="bd-box" role="dialog" aria-label='שטרות הת"ע אג"ח'><div class="bd-top">${head}${status}</div><div class="bd-body">${body}</div><div class="bd-foot" id="bd-msg">${E(BD.msg)}</div></div></div>`;
+    const nb = root.querySelector(".bd-ov"); if (nb) nb.scrollTop = keep;
     if (BD.addOpen) { const i = $("bd-fut-in"); if (i) i.focus(); }
   }
 
@@ -374,7 +374,7 @@
       const b = bizById(f.bid), el = document.createElement("div"); el.id = "bd-ask";
       const done = v => { el.remove(); res(v); };
       el.innerHTML = `<div class="bd-ov" style="z-index:1090"><div class="bd-box" style="max-width:520px"><div class="bd-head"><b>אג"ח שהונפקה</b></div>
-        <div class="bd-q">${b ? `<div class="bd-sub" style="margin-bottom:6px">${E(bizName(b))}</div>` : ""}בעבר, הוכנס שטר עבור <b>${E(f.name)}</b>, לפני הנפקת האג"ח. עכשיו הונפק אג"ח בשם <b>"${E(m.name)}"</b> (נייר ${E(m.id)}), האם מדובר באותו אג"ח?</div>
+        <div class="bd-q">${b ? `<div class="bd-sub" style="margin-bottom:6px">${E(bizName(b))}</div>` : ""}בעבר, הוכנס שטר עבור <b>${E(f.name)}</b>, לפני הנפקת האג"ח. עכשיו הונפק אג"ח בשם <b>"${E(String(m.name || "").replace(/\s+/g, " ").trim())}"</b> (נייר ${E(m.id)}), האם מדובר באותו אג"ח?</div>
         <div class="bd-acts" style="justify-content:center;margin:14px 0 6px"><button type="button" class="bd-mini pri" data-a="yes">כן, אותו אג"ח</button><button type="button" class="bd-mini" data-a="no">לא</button><button type="button" class="bd-link" data-a="later">לשאול בפעם אחרת</button></div></div></div>`;
       el.onclick = e => { const a = e.target.closest("[data-a]"); if (a) done(a.dataset.a); };
       document.body.appendChild(el);
@@ -414,8 +414,9 @@
   .bd-tbtn{font-family:inherit;font-size:11.5px;line-height:1.3;padding:2px 5px;border-radius:6px;border:1px solid #b9c6cc;background:#f4f6f7;color:#33454d;cursor:pointer;white-space:normal;max-width:100%}
   .bd-tbtn.has{border-color:#7fbf95;background:#eaf6ee;color:#1e6b3a}
   .bd-tbtn:hover{filter:brightness(.96)}
-  #bd-root .bd-ov,#bd-ask .bd-ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1040;display:flex;align-items:center;justify-content:center;padding:12px;direction:rtl}
-  .bd-box{background:#fff;border-radius:12px;width:100%;max-width:980px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.3);color:#1f2d33;font-size:14px}
+  #bd-root .bd-ov,#bd-ask .bd-ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1040;display:flex;justify-content:center;padding:12px;direction:rtl;overflow-y:auto}
+  .bd-box{background:#fff;border-radius:12px;width:100%;max-width:980px;margin:auto;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.3);color:#1f2d33;font-size:14px}
+  .bd-top{position:sticky;top:0;z-index:2;background:#fff;border-radius:12px 12px 0 0}
   .bd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 16px 10px;border-bottom:1px solid #e3e8ea}
   .bd-head b{font-size:17px}
   .bd-x{border:none;background:none;font-size:20px;cursor:pointer;color:#667;line-height:1}
@@ -430,7 +431,7 @@
   .bd-sb.sm{font-size:11.5px;padding:3px 8px}
   .bd-note{flex-basis:100%;font-size:12px;color:#6b7a80;margin-top:2px}
   .bd-note.warn{color:#b85c00}
-  .bd-body{padding:14px 16px;overflow:auto;flex:1}
+  .bd-body{padding:14px 16px}
   .bd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
   .bd-card{border:2px solid #c9d1d4;background:#f1f3f4;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
   .bd-card.ok{border-color:#5fb27a;background:#eaf6ee}
@@ -457,9 +458,11 @@
   .bd-add-form{border-style:dashed}
   .bd-in{font-family:inherit;font-size:14px;padding:6px 8px;border:1px solid #b9c6cc;border-radius:6px;width:100%;box-sizing:border-box}
   .bd-empty{padding:18px;text-align:center;color:#6b7a80}
-  .bd-foot{padding:8px 16px;border-top:1px solid #e3e8ea;font-size:12.5px;color:#33454d;min-height:34px}
+  .bd-foot:empty{display:none}
+  .bd-foot{padding:8px 16px;border-top:1px solid #e3e8ea;font-size:12.5px;color:#33454d;min-height:34px;position:sticky;bottom:0;background:#fff;border-radius:0 0 12px 12px}
   .bd-q{padding:14px 16px 0;font-size:15px;line-height:1.6}
-  @media (max-width:600px){.bd-box{max-height:96vh}.bd-grid{grid-template-columns:1fr}.bd-sep{display:none}}`;
+  @media (max-height:820px){.bd-head{padding:9px 14px 7px}.bd-head b{font-size:15px}.bd-status{padding:7px 14px}.bd-body{padding:9px 14px}.bd-grid{gap:9px}.bd-card{padding:7px 9px;gap:5px}.bd-sec{padding:5px 8px;gap:3px}.bd-st{font-size:12.5px}.bd-up{padding:4px 8px;font-size:12px}.bd-foot{padding:5px 14px;min-height:26px}}
+  @media (max-width:600px){.bd-grid{grid-template-columns:1fr}.bd-sep{display:none}}`;
   function addCss() { if ($("bd-css")) return; const s = document.createElement("style"); s.id = "bd-css"; s.textContent = css; document.head.appendChild(s); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { addCss(); checkFuture(); }); else { addCss(); checkFuture(); }
 
