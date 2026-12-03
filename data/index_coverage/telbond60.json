@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T21:58:32+00:00",
- "tradeDate": "01/12/2026",
+ "updated": "2026-12-03T03:11:26+00:00",
+ "tradeDate": "02/12/2026",
  "indices": {
   "709": {
    "name": "תל בונד 60 צמודות",
@@ -16,840 +16,840 @@
    "index": "709",
    "securityNumber": "1158476",
    "name": "מקורות   אגח 11",
-   "weight": 4.22617,
+   "weight": 4.22985,
    "hp": "520010869"
   },
   {
    "index": "709",
    "securityNumber": "1209253",
    "name": "עזריאלי   אגח ט",
-   "weight": 3.59842,
+   "weight": 3.60339,
    "hp": "510960719"
   },
   {
    "index": "709",
    "securityNumber": "1196799",
    "name": "חשמל     אגח 35",
-   "weight": 3.51011,
+   "weight": 3.51517,
    "hp": "520000472"
   },
   {
    "index": "709",
    "securityNumber": "1201839",
    "name": "לאומי אגח 186",
-   "weight": 3.12823,
+   "weight": 3.1198,
    "hp": "520018078"
   },
   {
    "index": "709",
    "securityNumber": "6040547",
    "name": "לאומי אגח 183",
-   "weight": 2.95111,
+   "weight": 2.94651,
    "hp": "520018078"
   },
   {
    "index": "709",
    "securityNumber": "6000285",
    "name": "חשמל     אגח 31",
-   "weight": 2.91646,
+   "weight": 2.91294,
    "hp": "520000472"
   },
   {
    "index": "709",
    "securityNumber": "1196781",
    "name": "חשמל     אגח 34",
-   "weight": 2.90484,
+   "weight": 2.91159,
    "hp": "520000472"
   },
   {
    "index": "709",
    "securityNumber": "1178680",
    "name": "עזריאלי   אגח ח",
-   "weight": 2.88902,
+   "weight": 2.89545,
    "hp": "510960719"
   },
   {
    "index": "709",
    "securityNumber": "6000392",
    "name": "חשמל     אגח 33",
-   "weight": 2.76589,
+   "weight": 2.77609,
    "hp": "520000472"
   },
   {
    "index": "709",
    "securityNumber": "1215953",
    "name": "דיסק מנ  אגח יז",
-   "weight": 2.48526,
+   "weight": 2.47711,
    "hp": "520029935"
   },
   {
    "index": "709",
    "securityNumber": "1156611",
    "name": "עזריאלי   אגח ו",
-   "weight": 2.42815,
+   "weight": 2.42783,
    "hp": "510960719"
   },
   {
    "index": "709",
    "securityNumber": "2310381",
    "name": "מז טפ הנפק   52",
-   "weight": 2.41285,
+   "weight": 2.40953,
    "hp": "520032046"
   },
   {
    "index": "709",
    "securityNumber": "2310498",
    "name": "מז טפ הנ אגח 62",
-   "weight": 2.39412,
+   "weight": 2.38892,
    "hp": "520032046"
   },
   {
    "index": "709",
    "securityNumber": "1174556",
    "name": "רבוע נדלן אגח ט",
-   "weight": 2.3834,
+   "weight": 2.38507,
    "hp": "513765859"
   },
   {
    "index": "709",
    "securityNumber": "1228667",
    "name": "לאומי אגח 188",
-   "weight": 2.36388,
+   "weight": 2.36431,
    "hp": "520018078"
   },
   {
    "index": "709",
    "securityNumber": "1194638",
    "name": "מליסרון  אגח כא",
-   "weight": 2.22628,
+   "weight": 2.22091,
    "hp": "520037789"
   },
   {
    "index": "709",
    "securityNumber": "2260636",
    "name": "מבנה אגח כה",
-   "weight": 2.18843,
+   "weight": 2.19101,
    "hp": "520024126"
   },
   {
    "index": "709",
    "securityNumber": "1227453",
    "name": "פועלים  אגח 204",
-   "weight": 1.98089,
+   "weight": 1.977,
    "hp": "520000118"
   },
   {
    "index": "709",
    "securityNumber": "6000210",
    "name": "חשמל     אגח 27",
-   "weight": 1.94994,
+   "weight": 1.94945,
    "hp": "520000472"
   },
   {
    "index": "709",
    "securityNumber": "7480304",
    "name": "דיסק מנ  אגח טו",
-   "weight": 1.88747,
+   "weight": 1.88248,
    "hp": "520029935"
   },
   {
    "index": "709",
    "securityNumber": "1172782",
    "name": "אמות      אגח ח",
-   "weight": 1.84874,
+   "weight": 1.84782,
    "hp": "520026683"
   },
   {
    "index": "709",
    "securityNumber": "1191345",
    "name": "פועלים  אגח 201",
-   "weight": 1.79338,
+   "weight": 1.78991,
    "hp": "520000118"
   },
   {
    "index": "709",
    "securityNumber": "1178672",
    "name": "עזריאלי   אגח ז",
-   "weight": 1.78592,
+   "weight": 1.78893,
    "hp": "510960719"
   },
   {
    "index": "709",
    "securityNumber": "1110915",
    "name": "אדמה אגח ב",
-   "weight": 1.59346,
+   "weight": 1.59267,
    "hp": "520043605"
   },
   {
    "index": "709",
    "securityNumber": "1145572",
    "name": "נמלי ישראל אגחב",
-   "weight": 1.58717,
+   "weight": 1.58658,
    "hp": "513569780"
   },
   {
    "index": "709",
    "securityNumber": "1203157",
    "name": "דיסק מנ  אגח טז",
-   "weight": 1.5796,
+   "weight": 1.57625,
    "hp": "520029935"
   },
   {
    "index": "709",
    "securityNumber": "1234434",
    "name": "דיסק מנ  אגח יח",
-   "weight": 1.56354,
+   "weight": 1.56123,
    "hp": "520029935"
   },
   {
    "index": "709",
    "securityNumber": "1216423",
    "name": "לאומי התח נד406",
-   "weight": 1.54536,
+   "weight": 1.54681,
    "hp": "520018078"
   },
   {
    "index": "709",
    "securityNumber": "1213883",
    "name": "מז טפ הנ אגח 70",
-   "weight": 1.53155,
+   "weight": 1.52959,
    "hp": "520032046"
   },
   {
    "index": "709",
    "securityNumber": "1202142",
    "name": "מז טפ הנ אגח 68",
-   "weight": 1.46667,
+   "weight": 1.46397,
    "hp": "520032046"
   },
   {
    "index": "709",
    "securityNumber": "3230398",
    "name": "מליסרון  אגח יט",
-   "weight": 1.39254,
+   "weight": 1.393,
    "hp": "520037789"
   },
   {
    "index": "709",
    "securityNumber": "1158609",
    "name": "אמות      אגח ו",
-   "weight": 1.37685,
+   "weight": 1.3746,
    "hp": "520026683"
   },
   {
    "index": "709",
    "securityNumber": "1201821",
    "name": "לאומי אגח 185",
-   "weight": 1.29749,
+   "weight": 1.2963,
    "hp": "520018078"
   },
   {
    "index": "709",
    "securityNumber": "2310555",
    "name": "מז טפ הנ אגח 64",
-   "weight": 1.28787,
+   "weight": 1.29018,
    "hp": "520032046"
   },
   {
    "index": "709",
    "securityNumber": "1243328",
    "name": "עזריאלי  אגח יא",
-   "weight": 1.27135,
+   "weight": 1.27739,
    "hp": "510960719"
   },
   {
    "index": "709",
    "securityNumber": "1193630",
    "name": "נכסים ובנ אגח י",
-   "weight": 1.26474,
+   "weight": 1.26796,
    "hp": "520025438"
   },
   {
    "index": "709",
    "securityNumber": "1160944",
    "name": "ארפורט    אגח ט",
-   "weight": 1.24074,
+   "weight": 1.24108,
    "hp": "511659401"
   },
   {
    "index": "709",
    "securityNumber": "1238237",
    "name": "בינל הנפק אגחיד",
-   "weight": 1.16881,
+   "weight": 1.16812,
    "hp": "513141879"
   },
   {
    "index": "709",
    "securityNumber": "1229285",
    "name": "אמפא      אגח א",
-   "weight": 1.14486,
+   "weight": 1.14767,
    "hp": "510000813"
   },
   {
    "index": "709",
    "securityNumber": "6040539",
    "name": "לאומי אגח 182",
-   "weight": 1.13264,
+   "weight": 1.13128,
    "hp": "520018078"
   },
   {
    "index": "709",
    "securityNumber": "3230273",
    "name": "מליסרון  אגח יז",
-   "weight": 1.12486,
+   "weight": 1.12543,
    "hp": "520037789"
   },
   {
    "index": "709",
    "securityNumber": "1195585",
    "name": "פניקס הון אגחיב",
-   "weight": 1.11742,
+   "weight": 1.1184,
    "hp": "514290345"
   },
   {
    "index": "709",
    "securityNumber": "1228469",
    "name": "בינל הנפק אגחיג",
-   "weight": 1.10336,
+   "weight": 1.10227,
    "hp": "513141879"
   },
   {
    "index": "709",
    "securityNumber": "1199868",
    "name": "פועלים  אגח 203",
-   "weight": 1.10207,
+   "weight": 1.10093,
    "hp": "520000118"
   },
   {
    "index": "709",
    "securityNumber": "1182831",
    "name": "מימון ישיר אגחה",
-   "weight": 1.08334,
+   "weight": 1.08425,
    "hp": "513893123"
   },
   {
    "index": "709",
    "securityNumber": "1260785",
    "name": "ג'י סיטי אגח טז",
-   "weight": 1.08038,
+   "weight": 1.07732,
    "hp": "520033234"
   },
   {
    "index": "709",
    "securityNumber": "1147503",
    "name": "נתיבי גז  אגח ד",
-   "weight": 1.0538,
+   "weight": 1.05476,
    "hp": "513436394"
   },
   {
    "index": "709",
    "securityNumber": "1165141",
    "name": "מגה אור   אגח ט",
-   "weight": 1.0521,
+   "weight": 1.05383,
    "hp": "513257873"
   },
   {
    "index": "709",
    "securityNumber": "1171271",
    "name": "ריט 1     אגח ז",
-   "weight": 1.01104,
+   "weight": 1.01118,
    "hp": "513821488"
   },
   {
    "index": "709",
    "securityNumber": "1214121",
    "name": "פועלים הת נד יב",
-   "weight": 0.99006,
+   "weight": 0.98981,
    "hp": "520000118"
   },
   {
    "index": "709",
    "securityNumber": "7670284",
    "name": "הפניקס    אגח 5",
-   "weight": 0.96256,
+   "weight": 0.96359,
    "hp": "520017450"
   },
   {
    "index": "709",
    "securityNumber": "1214139",
    "name": "פועלים הת נד יג",
-   "weight": 0.95832,
+   "weight": 0.9613,
    "hp": "520000118"
   },
   {
    "index": "709",
    "securityNumber": "1197284",
    "name": "אלון רבוע אגח ט",
-   "weight": 0.92395,
+   "weight": 0.92534,
    "hp": "520042847"
   },
   {
    "index": "709",
    "securityNumber": "1204999",
    "name": "אמות      אגח ט",
-   "weight": 0.90379,
+   "weight": 0.90579,
    "hp": "520026683"
   },
   {
    "index": "709",
    "securityNumber": "1260736",
    "name": "ג'י סיטי אגח יד",
-   "weight": 0.89738,
+   "weight": 0.89667,
    "hp": "520033234"
   },
   {
    "index": "709",
    "securityNumber": "1178375",
    "name": "מגה אור  אגח יא",
-   "weight": 0.87266,
+   "weight": 0.87498,
    "hp": "513257873"
   },
   {
    "index": "709",
    "securityNumber": "1222587",
    "name": "גב ים    אגח יב",
-   "weight": 0.43664,
+   "weight": 0.43658,
    "hp": "520001736"
   },
   {
    "index": "709",
    "securityNumber": "1239664",
    "name": "חשמל     אגח 39",
-   "weight": 0.34104,
+   "weight": 0.34119,
    "hp": "520000472"
   },
   {
    "index": "709",
    "securityNumber": "1156603",
    "name": "עזריאלי   אגח ה",
-   "weight": 0.30627,
+   "weight": 0.30592,
    "hp": "510960719"
   },
   {
    "index": "709",
    "securityNumber": "1220714",
    "name": "מבנה אגח כו",
-   "weight": 0.21481,
+   "weight": 0.21474,
    "hp": "520024126"
   },
   {
    "index": "765",
    "securityNumber": "1211416",
    "name": "נופר אנרג אגח ד",
-   "weight": 2.07381,
+   "weight": 2.06946,
    "hp": "514599943"
   },
   {
    "index": "765",
    "securityNumber": "1216233",
    "name": "קרסו נדלן אגח ב",
-   "weight": 2.06483,
+   "weight": 2.06624,
    "hp": "510488190"
   },
   {
    "index": "765",
    "securityNumber": "1228618",
    "name": "דלק קב   אגח מא",
-   "weight": 2.05303,
+   "weight": 2.05421,
    "hp": "520044322"
   },
   {
    "index": "765",
    "securityNumber": "1230309",
    "name": "כלל הון  אגח טו",
-   "weight": 2.04716,
+   "weight": 2.04871,
    "hp": "513754069"
   },
   {
    "index": "765",
    "securityNumber": "2810372",
    "name": "אייסיאל   אגח ז",
-   "weight": 2.04471,
+   "weight": 2.0475,
    "hp": "520027830"
   },
   {
    "index": "765",
    "securityNumber": "1220607",
    "name": "הראל הנפק נד כא",
-   "weight": 2.04363,
+   "weight": 2.04612,
    "hp": "513834200"
-  },
-  {
-   "index": "765",
-   "securityNumber": "1215078",
-   "name": "קיסטון אינ אגחב",
-   "weight": 2.04314,
-   "hp": "515983476"
-  },
-  {
-   "index": "765",
-   "securityNumber": "1228766",
-   "name": "שכון ובי אגח 11",
-   "weight": 2.04181,
-   "hp": "520036104"
-  },
-  {
-   "index": "765",
-   "securityNumber": "1218122",
-   "name": "אנלייט אנר אגחז",
-   "weight": 2.04151,
-   "hp": "520041146"
-  },
-  {
-   "index": "765",
-   "securityNumber": "1216043",
-   "name": "נאוויטס   אגח ז",
-   "weight": 2.04017,
-   "hp": "550263107"
-  },
-  {
-   "index": "765",
-   "securityNumber": "1228659",
-   "name": "לאומי אגח 187",
-   "weight": 2.04008,
-   "hp": "520018078"
-  },
-  {
-   "index": "765",
-   "securityNumber": "1223452",
-   "name": "פועלים  אגח 102",
-   "weight": 2.03931,
-   "hp": "520000118"
-  },
-  {
-   "index": "765",
-   "securityNumber": "1216035",
-   "name": "אלבר     אגח כב",
-   "weight": 2.03874,
-   "hp": "512025891"
-  },
-  {
-   "index": "765",
-   "securityNumber": "1197276",
-   "name": "אלון רבוע אגח ח",
-   "weight": 2.03854,
-   "hp": "520042847"
-  },
-  {
-   "index": "765",
-   "securityNumber": "7460421",
-   "name": "שטראוס    אגח ו",
-   "weight": 2.03797,
-   "hp": "520003781"
-  },
-  {
-   "index": "765",
-   "securityNumber": "7590151",
-   "name": "גב ים     אגח ח",
-   "weight": 2.03771,
-   "hp": "520001736"
-  },
-  {
-   "index": "765",
-   "securityNumber": "2590578",
-   "name": "בזן      אגח יב",
-   "weight": 2.03719,
-   "hp": "520036658"
-  },
-  {
-   "index": "765",
-   "securityNumber": "3900495",
-   "name": "אלוני חץ אגח יב",
-   "weight": 2.03658,
-   "hp": "520038506"
-  },
-  {
-   "index": "765",
-   "securityNumber": "7670334",
-   "name": "הפניקס    אגח 6",
-   "weight": 2.03639,
-   "hp": "520017450"
-  },
-  {
-   "index": "765",
-   "securityNumber": "1205004",
-   "name": "אמות      אגח י",
-   "weight": 2.03554,
-   "hp": "520026683"
-  },
-  {
-   "index": "765",
-   "securityNumber": "2310548",
-   "name": "מז טפ הנ אגח 63",
-   "weight": 2.0354,
-   "hp": "520032046"
   },
   {
    "index": "765",
    "securityNumber": "1239540",
    "name": "מגדל הון אגח יט",
-   "weight": 2.03305,
+   "weight": 2.04352,
    "hp": "513230029"
   },
   {
    "index": "765",
-   "securityNumber": "7390263",
-   "name": "אלקטרה    אגח ו",
-   "weight": 2.03171,
-   "hp": "520028911"
+   "securityNumber": "1218122",
+   "name": "אנלייט אנר אגחז",
+   "weight": 2.0414,
+   "hp": "520041146"
+  },
+  {
+   "index": "765",
+   "securityNumber": "1228766",
+   "name": "שכון ובי אגח 11",
+   "weight": 2.04109,
+   "hp": "520036104"
+  },
+  {
+   "index": "765",
+   "securityNumber": "1215078",
+   "name": "קיסטון אינ אגחב",
+   "weight": 2.04079,
+   "hp": "515983476"
+  },
+  {
+   "index": "765",
+   "securityNumber": "1228659",
+   "name": "לאומי אגח 187",
+   "weight": 2.03935,
+   "hp": "520018078"
   },
   {
    "index": "765",
    "securityNumber": "1207836",
    "name": "ישראל קנדה אגחח",
-   "weight": 2.02959,
+   "weight": 2.03865,
    "hp": "520039298"
+  },
+  {
+   "index": "765",
+   "securityNumber": "1216043",
+   "name": "נאוויטס   אגח ז",
+   "weight": 2.03803,
+   "hp": "550263107"
+  },
+  {
+   "index": "765",
+   "securityNumber": "1216035",
+   "name": "אלבר     אגח כב",
+   "weight": 2.03764,
+   "hp": "512025891"
+  },
+  {
+   "index": "765",
+   "securityNumber": "1205004",
+   "name": "אמות      אגח י",
+   "weight": 2.03732,
+   "hp": "520026683"
+  },
+  {
+   "index": "765",
+   "securityNumber": "3900495",
+   "name": "אלוני חץ אגח יב",
+   "weight": 2.03651,
+   "hp": "520038506"
+  },
+  {
+   "index": "765",
+   "securityNumber": "7460421",
+   "name": "שטראוס    אגח ו",
+   "weight": 2.03617,
+   "hp": "520003781"
+  },
+  {
+   "index": "765",
+   "securityNumber": "7390263",
+   "name": "אלקטרה    אגח ו",
+   "weight": 2.03609,
+   "hp": "520028911"
+  },
+  {
+   "index": "765",
+   "securityNumber": "1223452",
+   "name": "פועלים  אגח 102",
+   "weight": 2.03563,
+   "hp": "520000118"
+  },
+  {
+   "index": "765",
+   "securityNumber": "7590151",
+   "name": "גב ים     אגח ח",
+   "weight": 2.03363,
+   "hp": "520001736"
+  },
+  {
+   "index": "765",
+   "securityNumber": "1197276",
+   "name": "אלון רבוע אגח ח",
+   "weight": 2.0335,
+   "hp": "520042847"
+  },
+  {
+   "index": "765",
+   "securityNumber": "2590578",
+   "name": "בזן      אגח יב",
+   "weight": 2.03213,
+   "hp": "520036658"
+  },
+  {
+   "index": "765",
+   "securityNumber": "7670334",
+   "name": "הפניקס    אגח 6",
+   "weight": 2.03166,
+   "hp": "520017450"
+  },
+  {
+   "index": "765",
+   "securityNumber": "2310548",
+   "name": "מז טפ הנ אגח 63",
+   "weight": 2.0301,
+   "hp": "520032046"
   },
   {
    "index": "765",
    "securityNumber": "2300309",
    "name": "בזק      אגח 13",
-   "weight": 2.00497,
+   "weight": 2.00605,
    "hp": "520031931"
   },
   {
    "index": "765",
    "securityNumber": "1241967",
    "name": "אפי נכסים אגחיח",
-   "weight": 1.9981,
+   "weight": 1.99654,
    "hp": "510560188"
   },
   {
    "index": "765",
    "securityNumber": "1226331",
    "name": "שפיר הנדס אגח ד",
-   "weight": 1.97905,
+   "weight": 1.98158,
    "hp": "514892801"
   },
   {
    "index": "765",
    "securityNumber": "1229004",
    "name": "מנורה הון התח י",
-   "weight": 1.8984,
+   "weight": 1.90489,
    "hp": "513937714"
   },
   {
    "index": "765",
    "securityNumber": "1192731",
    "name": "שלמה החז אגח יט",
-   "weight": 1.89115,
+   "weight": 1.89204,
    "hp": "520034372"
   },
   {
    "index": "765",
    "securityNumber": "1183920",
    "name": "סאמיט    אגח יב",
-   "weight": 1.70686,
+   "weight": 1.70856,
    "hp": "520043720"
   },
   {
    "index": "765",
    "securityNumber": "1219286",
    "name": "פתאל אירו אגח ו",
-   "weight": 1.70087,
+   "weight": 1.70386,
    "hp": "515328250"
   },
   {
    "index": "765",
    "securityNumber": "1162817",
    "name": "פז אנרגיה אגח ח",
-   "weight": 1.66464,
+   "weight": 1.66339,
    "hp": "510216054"
   },
   {
    "index": "765",
    "securityNumber": "1192616",
    "name": "יוניברסל  אגח ו",
-   "weight": 1.62598,
+   "weight": 1.62709,
    "hp": "511809071"
   },
   {
    "index": "765",
    "securityNumber": "1203942",
    "name": "פתאל החז  אגח ה",
-   "weight": 1.62357,
+   "weight": 1.62494,
    "hp": "512607888"
   },
   {
    "index": "765",
    "securityNumber": "1203264",
    "name": "או.פי.סי  אגח ד",
-   "weight": 1.59289,
+   "weight": 1.59366,
    "hp": "514401702"
-  },
-  {
-   "index": "765",
-   "securityNumber": "1161751",
-   "name": "אנרג'יקס  אגח א",
-   "weight": 1.58067,
-   "hp": "513901371"
   },
   {
    "index": "765",
    "securityNumber": "1223486",
    "name": "אזורים   אגח 16",
-   "weight": 1.57894,
+   "weight": 1.58,
    "hp": "520025990"
+  },
+  {
+   "index": "765",
+   "securityNumber": "1161751",
+   "name": "אנרג'יקס  אגח א",
+   "weight": 1.5793,
+   "hp": "513901371"
   },
   {
    "index": "765",
    "securityNumber": "7480163",
    "name": "דיסק מנ  אגח יד",
-   "weight": 1.57306,
+   "weight": 1.56991,
    "hp": "520029935"
   },
   {
    "index": "765",
    "securityNumber": "1198571",
    "name": "שוב אנרגיה אגחא",
-   "weight": 1.54384,
+   "weight": 1.54414,
    "hp": "510459928"
   },
   {
    "index": "765",
    "securityNumber": "1225291",
    "name": "אלדן תחבו אגחיא",
-   "weight": 1.54014,
+   "weight": 1.53934,
    "hp": "510454333"
   },
   {
    "index": "765",
    "securityNumber": "1205566",
    "name": "נכסים בנ אגח יא",
-   "weight": 1.52843,
+   "weight": 1.52538,
    "hp": "520025438"
   },
   {
    "index": "765",
    "securityNumber": "5760301",
    "name": "חברהלישראלאגח14",
-   "weight": 1.51029,
+   "weight": 1.50803,
    "hp": "520028010"
   },
   {
    "index": "765",
    "securityNumber": "1214428",
    "name": "אקונרג'י  אגח ב",
-   "weight": 1.44123,
+   "weight": 1.44049,
    "hp": "516339777"
   },
   {
    "index": "765",
    "securityNumber": "7770258",
    "name": "שופרסל    אגח ז",
-   "weight": 1.40191,
+   "weight": 1.40051,
    "hp": "520022732"
   },
   {
    "index": "765",
    "securityNumber": "1217694",
    "name": "מגדלי תיכוןאגחז",
-   "weight": 1.36028,
+   "weight": 1.36438,
    "hp": "512719485"
   },
   {
    "index": "765",
    "securityNumber": "1240811",
    "name": "פוקס      אגח ב",
-   "weight": 1.32952,
+   "weight": 1.33051,
    "hp": "512157603"
   },
   {
    "index": "765",
    "securityNumber": "1178235",
    "name": "אלביט מע' אגח ב",
-   "weight": 1.2705,
+   "weight": 1.26914,
    "hp": "520043027"
   },
   {
    "index": "765",
    "securityNumber": "1242825",
    "name": "גמא       אגח ה",
-   "weight": 1.22717,
+   "weight": 1.22196,
    "hp": "512711789"
   },
   {
    "index": "765",
    "securityNumber": "1223155",
    "name": "וילאר    אגח יא",
-   "weight": 1.21462,
+   "weight": 1.21791,
    "hp": "520038910"
   },
   {
    "index": "765",
    "securityNumber": "1223296",
    "name": "אאורה אגח יט",
-   "weight": 1.21063,
+   "weight": 1.21242,
    "hp": "520038274"
   },
   {
    "index": "765",
    "securityNumber": "1140102",
    "name": "אשטרום קב אגח ג",
-   "weight": 1.20145,
+   "weight": 1.19964,
    "hp": "510381601"
   },
   {
    "index": "765",
    "securityNumber": "1161371",
    "name": "מיטב השק אגח ד",
-   "weight": 1.13296,
+   "weight": 1.13508,
    "hp": "520043795"
   },
   {
    "index": "765",
    "securityNumber": "1232834",
    "name": "ארפורט   אגח יג",
-   "weight": 1.08666,
+   "weight": 1.08741,
    "hp": "511659401"
   },
   {
    "index": "765",
    "securityNumber": "1226224",
    "name": "קרסו מוט' אגח ו",
-   "weight": 1.04077,
+   "weight": 1.04131,
    "hp": "514065283"
   },
   {
    "index": "765",
    "securityNumber": "2320232",
    "name": "ישראמקו   אגח ג",
-   "weight": 1.02298,
+   "weight": 1.02199,
    "hp": "550010003"
   },
   {
    "index": "765",
    "securityNumber": "1157668",
    "name": "שלמה נדלן אגח ד",
-   "weight": 1.0065,
+   "weight": 1.00489,
    "hp": "513957472"
   },
   {
    "index": "765",
    "securityNumber": "1207752",
    "name": "אלקו     אגח יד",
-   "weight": 0.964,
+   "weight": 0.96374,
    "hp": "520025370"
   },
   {
    "index": "765",
    "securityNumber": "5010335",
    "name": "אלקטרה צר אגח א",
-   "weight": 0.93159,
+   "weight": 0.9328,
    "hp": "520039967"
   },
   {
    "index": "765",
    "securityNumber": "1186162",
    "name": "דמרי      אגח י",
-   "weight": 0.82983,
+   "weight": 0.82964,
    "hp": "511399388"
   },
   {
    "index": "765",
    "securityNumber": "1203553",
    "name": "אלקטרהנדלן אגחז",
-   "weight": 0.78395,
+   "weight": 0.78199,
    "hp": "510607328"
   }
  ],
