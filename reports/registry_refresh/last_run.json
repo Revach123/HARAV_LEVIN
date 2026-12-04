@@ -6,35 +6,35 @@
   "values_lost": 0,
   "empty_before": {
    "registrar_name": 29,
-   "biz_type": 32
+   "biz_type": 29
   },
   "empty_after": {
    "registrar_name": 29,
    "biz_type": 29
   },
-  "updated": "2026-12-03T01:04:52.417336Z",
+  "updated": "2026-12-04T03:37:56.151815Z",
   "source": "d1",
   "businesses": 1305,
   "numeric_chp": 1302,
   "found_in_registry": 1223,
   "found_ratio": 0.939,
   "failed_batches": 0,
-  "datawise_rows": 2254,
-  "datawise_date": "2026-12-02",
+  "datawise_rows": 2256,
+  "datawise_date": "2026-12-03",
   "bond_companies": 363,
   "changes": {
    "registrar_name": 1,
-   "biz_type": 3,
+   "biz_type": 0,
    "tase_has_agch": 0,
-   "registry_status": 3,
-   "has_agch_any": 1,
-   "permits_category": 1
+   "registry_status": 0,
+   "has_agch_any": 0,
+   "permits_category": 0
   },
   "fills_of_empty": {
    "registrar_name": 0,
-   "biz_type": 3,
+   "biz_type": 0,
    "tase_has_agch": 0,
-   "registry_status": 3,
+   "registry_status": 0,
    "has_agch_any": 0,
    "permits_category": 0
   },
@@ -46,72 +46,16 @@
   },
   "readback_mismatches": 0,
   "mode": "applied",
-  "statements_applied": 4,
+  "statements_applied": 1,
   "problems": []
  },
  "changes": [
   {
-   "id": "mx4msjb1h49f",
-   "chp": "517397485",
-   "field": "has_agch_any",
-   "old": "אין",
-   "new": "יש"
-  },
-  {
-   "id": "mx4msjb1h49f",
-   "chp": "517397485",
-   "field": "permits_category",
-   "old": "שונות",
-   "new": "חברות מנפיקות אג\"ח"
-  },
-  {
-   "id": "mx671qtrj4d8",
-   "chp": "570067041",
-   "field": "registry_status",
-   "old": "",
-   "new": "פעילה"
-  },
-  {
-   "id": "mx671qtrj4d8",
-   "chp": "570067041",
-   "field": "biz_type",
-   "old": "",
-   "new": "אגודה שיתופית רשומה"
-  },
-  {
-   "id": "mx676dyp5mp3",
-   "chp": "515149847",
-   "field": "registry_status",
-   "old": "",
-   "new": "פעילה"
-  },
-  {
-   "id": "mx676dyp5mp3",
-   "chp": "515149847",
-   "field": "biz_type",
-   "old": "",
-   "new": "חברה פרטית - בע\"מ"
-  },
-  {
-   "id": "mx678nhodw0g",
-   "chp": "516530433",
-   "field": "registry_status",
-   "old": "",
-   "new": "פעילה"
-  },
-  {
-   "id": "mx678nhodw0g",
-   "chp": "516530433",
+   "id": "mp64mfvfgxpv",
+   "chp": "520036120",
    "field": "registrar_name",
-   "old": "סטיל פי טי ספורט בע\"מ",
-   "new": "סטיל פי טי ספורט  בע\"מ"
-  },
-  {
-   "id": "mx678nhodw0g",
-   "chp": "516530433",
-   "field": "biz_type",
-   "old": "",
-   "new": "חברה פרטית - בע\"מ"
+   "old": "כלל החזקות עסקי ביטוח בע\"מ",
+   "new": "כלל פיננסים וביטוח בע\"מ"
   }
  ],
  "not_found": [
