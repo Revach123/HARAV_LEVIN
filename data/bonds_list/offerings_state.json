@@ -29,34 +29,63 @@
    "kind": "open",
    "last_seen": "2026-12-01"
   },
-  "O1242817": {
+  "O1239979": {
    "data": {
-    "begins_at": "2026-12-03T08:30:00",
-    "chp_number": "512711789",
-    "ends_at": "2026-12-03T15:30:00",
-    "interest": 4.24,
+    "begins_at": "2026-12-07T09:00:00",
+    "chp_number": "512025891",
+    "ends_at": "2026-12-07T16:00:00",
+    "interest": 3.15,
     "is_new_company": false,
     "is_variable_interest": false,
-    "issuer_id": 1510,
-    "issuer_name": "הפניקס גמא",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1786383",
-    "offer_number": 1242817,
+    "issuer_id": 1382,
+    "issuer_name": "אלבר",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1786637",
+    "offer_number": 1239979,
     "offer_type": "מחיר",
     "offering_type": "הצעה אחידה",
-    "price_per_unit": 1020.8,
+    "price_per_unit": 1049,
     "securities": [
      {
-      "linkage_type": "ללא",
-      "maalot_rating": "ilAA",
-      "midroog_rating": "Aa2.il",
-      "security_id": 1242825,
-      "security_name": "גמא       אגח ה",
+      "linkage_type": "מדד",
+      "maalot_rating": "ilA+",
+      "midroog_rating": null,
+      "security_id": 1216027,
+      "security_name": "אלבר     אגח כא",
       "security_type": "אג\"ח קונצרני"
      }
     ]
    },
    "kind": "open",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
+  },
+  "O1239987": {
+   "data": {
+    "begins_at": "2026-12-07T09:00:00",
+    "chp_number": "512025891",
+    "ends_at": "2026-12-07T16:00:00",
+    "interest": 5.45,
+    "is_new_company": false,
+    "is_variable_interest": false,
+    "issuer_id": 1382,
+    "issuer_name": "אלבר",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1786637",
+    "offer_number": 1239987,
+    "offer_type": "מחיר",
+    "offering_type": "הצעה אחידה",
+    "price_per_unit": 1027,
+    "securities": [
+     {
+      "linkage_type": "ללא",
+      "maalot_rating": "ilA+",
+      "midroog_rating": null,
+      "security_id": 1216035,
+      "security_name": "אלבר     אגח כב",
+      "security_type": "אג\"ח קונצרני"
+     }
+    ]
+   },
+   "kind": "open",
+   "last_seen": "2026-12-04"
   },
   "O1246511": {
    "data": {
@@ -139,7 +168,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10121": {
    "data": {
@@ -164,7 +193,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10128": {
    "data": {
@@ -189,7 +218,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10131": {
    "data": {
@@ -214,7 +243,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10225": {
    "data": {
@@ -239,7 +268,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10227": {
    "data": {
@@ -264,7 +293,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10237": {
    "data": {
@@ -289,7 +318,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10243": {
    "data": {
@@ -314,7 +343,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10259": {
    "data": {
@@ -339,7 +368,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10287": {
    "data": {
@@ -364,7 +393,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10289": {
    "data": {
@@ -389,7 +418,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10296": {
    "data": {
@@ -414,7 +443,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10316": {
    "data": {
@@ -439,7 +468,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10329": {
    "data": {
@@ -464,7 +493,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10358": {
    "data": {
@@ -489,7 +518,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10371": {
    "data": {
@@ -514,7 +543,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10404": {
    "data": {
@@ -539,7 +568,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10405": {
    "data": {
@@ -589,7 +618,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10420": {
    "data": {
@@ -614,7 +643,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10422": {
    "data": {
@@ -639,7 +668,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10424": {
    "data": {
@@ -664,7 +693,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10431": {
    "data": {
@@ -739,7 +768,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10441": {
    "data": {
@@ -764,7 +793,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10443": {
    "data": {
@@ -789,32 +818,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
-  },
-  "U10444": {
-   "data": {
-    "chp_number": "520035171",
-    "company_name": "אדגר השקעות",
-    "draft_no": null,
-    "draft_title": null,
-    "id": 10444,
-    "is_new_company": false,
-    "link_presentation": null,
-    "link_prospectus": null,
-    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1783522",
-    "maya_report_id": 1783522,
-    "new_company_type": null,
-    "securities": [
-     {
-      "maalot_rating": null,
-      "midroog_rating": "A2.il",
-      "name": "",
-      "security_type": "אג\"ח"
-     }
-    ]
-   },
-   "kind": "upcoming",
-   "last_seen": "2026-11-30"
+   "last_seen": "2026-12-04"
   },
   "U10445": {
    "data": {
@@ -839,7 +843,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10450": {
    "data": {
@@ -907,7 +911,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10455": {
    "data": {
@@ -932,7 +936,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10456": {
    "data": {
@@ -957,7 +961,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10457": {
    "data": {
@@ -982,7 +986,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10462": {
    "data": {
@@ -1007,7 +1011,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10463": {
    "data": {
@@ -1032,7 +1036,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10465": {
    "data": {
@@ -1057,7 +1061,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10466": {
    "data": {
@@ -1082,7 +1086,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10467": {
    "data": {
@@ -1107,7 +1111,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   },
   "U10469": {
    "data": {
@@ -1132,7 +1136,113 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
+  },
+  "U10470": {
+   "data": {
+    "chp_number": "520032046",
+    "company_name": "מזרחי טפחות הנפ",
+    "draft_no": 1,
+    "draft_title": null,
+    "id": 10470,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": null,
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1786647",
+    "maya_report_id": 1786647,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-04"
+  },
+  "U10471": {
+   "data": {
+    "chp_number": "510381601",
+    "company_name": "אשטרום קבוצה",
+    "draft_no": null,
+    "draft_title": null,
+    "id": 10471,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": null,
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1782869",
+    "maya_report_id": 1786648,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": "ilA",
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     },
+     {
+      "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-04"
+  },
+  "U10472": {
+   "data": {
+    "chp_number": "511930125",
+    "company_name": "סלקום",
+    "draft_no": null,
+    "draft_title": null,
+    "id": 10472,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": null,
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1786696",
+    "maya_report_id": 1786696,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": "ilA",
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-04"
+  },
+  "U10473": {
+   "data": {
+    "chp_number": "520038274",
+    "company_name": "אאורה",
+    "draft_no": null,
+    "draft_title": null,
+    "id": 10473,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": null,
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1786703",
+    "maya_report_id": 1786703,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-04"
   },
   "U9973": {
    "data": {
@@ -1157,7 +1267,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-03"
+   "last_seen": "2026-12-04"
   }
  }
 }
