@@ -1,20 +1,13 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "status": "ok",
- "datawise_date": "2026-12-03",
- "expected": 780,
- "maya": 780,
+ "datawise_date": "2026-12-04",
+ "expected": 779,
+ "maya": 779,
  "missing_in_maya": [],
  "missing_detail": [],
  "extra_in_maya": [],
  "limit": 23,
- "kept_no_terms": [
-  {
-   "security_id": 2310464,
-   "security_name": "מז טפ הנפ אגח61",
-   "company": "מזרחי טפחות חברה להנפקות בע\"מ",
-   "chp_number": "520032046"
-  }
- ],
+ "kept_no_terms": [],
  "dropped_no_terms": []
 }
