@@ -4,7 +4,8 @@
 המקור: api.tase.co.il (securitiesmarketdata, cl1=2 = אג"ח; MarketValue באלפי ש"ח) + סיווג סוג הנייר מ-datawise
 (אותו סיווג coarse_type כמו ברשימת האג"ח). אג"ח ממשלתיות ומק"מ לא נכללות.
 פלט: data/index_coverage/bonds_market.json  - לחישוב "כמה אחוז מכלל האג"ח הקונצרניות (לפי שווי)" בדף הניהול.
-שגיאה / נתונים חלקיים = יציאה בקוד שגיאה בלי לדרוס את הקובץ הקיים.
+שגיאה / נתונים חלקיים = לא דורס את הקובץ הקיים. כשל חד-פעמי (הקובץ הקיים עודכן ב-MAX_STALE_HOURS האחרונות) = אזהרה ויציאה ב-0;
+כשל חוזר (הקובץ ישן יותר) = יציאה בקוד שגיאה.
 """
 import datetime
 import json
@@ -21,9 +22,20 @@ from classify import coarse_type  # noqa: E402
 OUT = os.path.join(ROOT, "data", "index_coverage", "bonds_market.json")
 CORPORATE = {"אג\"ח קונצרני", "אג\"ח להמרה"}
 MIN_BONDS = 300
+MAX_STALE_HOURS = 30
 HDR = {"accept": "application/json, text/plain, */*", "accept-language": "he-IL",
        "content-type": "application/json;charset=UTF-8", "origin": "https://market.tase.co.il",
        "referer": "https://market.tase.co.il/", "user-agent": "Mozilla/5.0"}
+
+
+def _fresh():
+    """True אם הקובץ הקיים עודכן לאחרונה (כלומר זה כשל ראשון, לא חוזר)."""
+    try:
+        with open(OUT, encoding="utf-8") as fh:
+            up = datetime.datetime.fromisoformat(json.load(fh)["updated"])
+        return datetime.datetime.now(datetime.timezone.utc) - up < datetime.timedelta(hours=MAX_STALE_HOURS)
+    except Exception:  # noqa: BLE001
+        return False
 
 
 def _key():
@@ -106,5 +118,8 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as e:  # noqa: BLE001
+        if _fresh():
+            print(f"::warning::כשל חד-פעמי, הקובץ הקיים נשמר: {e}")
+            sys.exit(0)
         print("ERROR:", e, file=sys.stderr)
         sys.exit(1)
