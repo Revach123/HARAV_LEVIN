@@ -1,34 +1,5 @@
 {
  "items": {
-  "O1235993": {
-   "data": {
-    "begins_at": "2026-12-01T12:00:00",
-    "chp_number": "511809071",
-    "ends_at": "2026-12-01T19:00:00",
-    "interest": 0.24,
-    "is_new_company": false,
-    "is_variable_interest": true,
-    "issuer_id": 2072,
-    "issuer_name": "יוניברסל מוטורס",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1785847",
-    "offer_number": 1235993,
-    "offer_type": "ריבית",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1000,
-    "securities": [
-     {
-      "linkage_type": "ללא",
-      "maalot_rating": "ilA-1",
-      "midroog_rating": null,
-      "security_id": null,
-      "security_name": "נע\"מ 3",
-      "security_type": "ני\"ע מסחריים"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-01"
-  },
   "O1239979": {
    "data": {
     "begins_at": "2026-12-07T09:00:00",
@@ -56,7 +27,7 @@
     ]
    },
    "kind": "open",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "O1239987": {
    "data": {
@@ -85,7 +56,7 @@
     ]
    },
    "kind": "open",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "O1246511": {
    "data": {
@@ -168,7 +139,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10121": {
    "data": {
@@ -193,7 +164,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10128": {
    "data": {
@@ -218,7 +189,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10131": {
    "data": {
@@ -243,7 +214,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10225": {
    "data": {
@@ -268,7 +239,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10227": {
    "data": {
@@ -293,7 +264,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10237": {
    "data": {
@@ -318,7 +289,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10243": {
    "data": {
@@ -343,7 +314,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10259": {
    "data": {
@@ -368,7 +339,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10287": {
    "data": {
@@ -393,7 +364,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10289": {
    "data": {
@@ -418,7 +389,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10296": {
    "data": {
@@ -443,7 +414,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10316": {
    "data": {
@@ -468,7 +439,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10329": {
    "data": {
@@ -493,7 +464,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10358": {
    "data": {
@@ -518,7 +489,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10371": {
    "data": {
@@ -543,7 +514,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10404": {
    "data": {
@@ -568,7 +539,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10405": {
    "data": {
@@ -618,7 +589,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10420": {
    "data": {
@@ -643,7 +614,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10422": {
    "data": {
@@ -668,7 +639,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10424": {
    "data": {
@@ -693,7 +664,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10431": {
    "data": {
@@ -768,7 +739,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10441": {
    "data": {
@@ -793,7 +764,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10443": {
    "data": {
@@ -818,7 +789,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10445": {
    "data": {
@@ -843,7 +814,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10450": {
    "data": {
@@ -911,7 +882,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10455": {
    "data": {
@@ -936,7 +907,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10456": {
    "data": {
@@ -961,7 +932,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10457": {
    "data": {
@@ -986,7 +957,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10462": {
    "data": {
@@ -1011,7 +982,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10463": {
    "data": {
@@ -1036,7 +1007,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10465": {
    "data": {
@@ -1061,7 +1032,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10466": {
    "data": {
@@ -1086,7 +1057,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10467": {
    "data": {
@@ -1111,7 +1082,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10469": {
    "data": {
@@ -1136,7 +1107,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10470": {
    "data": {
@@ -1161,7 +1132,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10471": {
    "data": {
@@ -1192,7 +1163,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10472": {
    "data": {
@@ -1217,7 +1188,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U10473": {
    "data": {
@@ -1242,7 +1213,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "U9973": {
    "data": {
@@ -1267,7 +1238,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   }
  }
 }
