@@ -1,1 +1,0 @@
-UPDATE businesses SET registrar_name = 'כלל החזקות עסקי ביטוח בע"מ' WHERE id = 'mp64mfvfgxpv';
