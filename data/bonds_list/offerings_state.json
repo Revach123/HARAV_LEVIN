@@ -10,7 +10,7 @@
     "is_variable_interest": false,
     "issuer_id": 1382,
     "issuer_name": "אלבר",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1786637",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1786930",
     "offer_number": 1239979,
     "offer_type": "מחיר",
     "offering_type": "הצעה אחידה",
@@ -39,7 +39,7 @@
     "is_variable_interest": false,
     "issuer_id": 1382,
     "issuer_name": "אלבר",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1786637",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1786930",
     "offer_number": 1239987,
     "offer_type": "מחיר",
     "offering_type": "הצעה אחידה",
@@ -1123,6 +1123,31 @@
     "securities": [
      {
       "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-06"
+  },
+  "U10477": {
+   "data": {
+    "chp_number": "511930125",
+    "company_name": "סלקום",
+    "draft_no": null,
+    "draft_title": null,
+    "id": 10477,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": null,
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1786945",
+    "maya_report_id": 1786945,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": "ilA",
       "midroog_rating": null,
       "name": "",
       "security_type": "אג\"ח"
