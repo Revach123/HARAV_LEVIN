@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "upcoming": [
   {
    "id": 10358,
@@ -854,29 +854,6 @@
    "chp_number": ""
   },
   {
-   "chp_number": "517397485",
-   "company_name": "ענבר ריביות",
-   "draft_no": null,
-   "draft_title": "תשקיף להשלמה",
-   "id": 10405,
-   "is_new_company": true,
-   "link_presentation": null,
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1779465",
-   "link_trust_indenture": null,
-   "maya_report_id": 1779465,
-   "new_company_type": "חברת אג\"ח חדשה",
-   "securities": [
-    {
-     "maalot_rating": null,
-     "midroog_rating": "Aaa.il",
-     "name": "",
-     "security_type": "אג\"ח"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-12-02"
-  },
-  {
    "chp_number": "511930125",
    "company_name": "סלקום",
    "draft_no": null,
@@ -1008,60 +985,6 @@
     }
    ],
    "chp_number": "512025891"
-  },
-  {
-   "begins_at": "2026-12-02T08:30:00",
-   "chp_number": "517352274",
-   "ends_at": "2026-12-02T15:30:00",
-   "interest": 3.27,
-   "is_new_company": false,
-   "is_variable_interest": false,
-   "issuer_id": 2589,
-   "issuer_name": "אביעד ריביות",
-   "link_offer_report": "https://maya.tase.co.il/he/reports/1786078",
-   "offer_number": 1246511,
-   "offer_type": "ריבית",
-   "offering_type": "הצעה אחידה",
-   "price_per_unit": 1000,
-   "securities": [
-    {
-     "linkage_type": "ללא",
-     "maalot_rating": null,
-     "midroog_rating": "Aaa.il",
-     "security_id": null,
-     "security_name": "אגרות חוב (סדרה ב')",
-     "security_type": "אג\"ח מובנות"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-12-02"
-  },
-  {
-   "begins_at": "2026-12-02T08:00:00",
-   "chp_number": "517207239",
-   "ends_at": "2026-12-02T15:30:00",
-   "interest": 0.18,
-   "is_new_company": false,
-   "is_variable_interest": true,
-   "issuer_id": 2551,
-   "issuer_name": "מיכל פקדונות",
-   "link_offer_report": "https://maya.tase.co.il/he/reports/1785980",
-   "offer_number": 1248343,
-   "offer_type": "ריבית",
-   "offering_type": "הצעה אחידה",
-   "price_per_unit": 1000,
-   "securities": [
-    {
-     "linkage_type": "ללא",
-     "maalot_rating": null,
-     "midroog_rating": "Aaa.il",
-     "security_id": null,
-     "security_name": "אגח ו",
-     "security_type": "אג\"ח מובנות"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-12-02"
   }
  ],
  "companies": [
@@ -1195,8 +1118,7 @@
    "chp_number": "517207239",
    "name": "מיכל פקדונות",
    "statuses": [
-    "הנפקה עתידית",
-    "בהנפקה"
+    "הנפקה עתידית"
    ]
   },
   {
@@ -1210,8 +1132,7 @@
    "chp_number": "517352274",
    "name": "אביעד ריביות",
    "statuses": [
-    "הנפקה עתידית",
-    "בהנפקה"
+    "הנפקה עתידית"
    ]
   },
   {
