@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "status": "ok",
  "datawise_date": "2026-12-04",
  "expected": 779,
@@ -8,13 +8,6 @@
  "missing_detail": [],
  "extra_in_maya": [],
  "limit": 23,
- "kept_no_terms": [
-  {
-   "security_id": 1238336,
-   "security_name": "מניבים ריט אגחה",
-   "company": "מניבים קרן הריט החדשה בע\"מ",
-   "chp_number": "515327120"
-  }
- ],
+ "kept_no_terms": [],
  "dropped_no_terms": []
 }

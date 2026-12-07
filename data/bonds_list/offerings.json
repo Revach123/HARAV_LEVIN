@@ -65,27 +65,6 @@
    "chp_number": "520032046"
   },
   {
-   "id": 10445,
-   "maya_report_id": 1784065,
-   "company_name": "מודיעין יהש",
-   "is_new_company": false,
-   "new_company_type": null,
-   "draft_no": 1,
-   "draft_title": "טיוטת דו\"ח הצעת מדף",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1644280",
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1644280",
-   "link_presentation": null,
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "550012405"
-  },
-  {
    "id": 10473,
    "maya_report_id": 1786703,
    "company_name": "אאורה",
@@ -260,27 +239,6 @@
    "chp_number": "516214871"
   },
   {
-   "id": 10128,
-   "maya_report_id": 1748228,
-   "company_name": "בוליגו",
-   "is_new_company": false,
-   "new_company_type": null,
-   "draft_no": null,
-   "draft_title": null,
-   "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1748228",
-   "link_presentation": null,
-   "securities": [
-    {
-     "security_type": "אג\"ח להמרה",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "514766195"
-  },
-  {
    "id": 10371,
    "maya_report_id": 1775683,
    "company_name": "אלון רבוע כחול",
@@ -344,109 +302,25 @@
    "chp_number": ""
   },
   {
-   "id": 10121,
-   "maya_report_id": 1747128,
-   "company_name": "יסודות איתנים",
+   "id": 10479,
+   "maya_report_id": 1787072,
+   "company_name": "פאי פלוס",
    "is_new_company": false,
    "new_company_type": null,
-   "draft_no": 2,
-   "draft_title": "טיוטת דו\"ח הצעת מדף",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1747128",
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1745355",
-   "link_presentation": null,
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "515099018"
-  },
-  {
-   "id": 10316,
-   "maya_report_id": 1769535,
-   "company_name": "סטרוברי אינק",
-   "is_new_company": false,
-   "new_company_type": null,
-   "draft_no": 1,
-   "draft_title": "טיוטת דו\"ח הצעת מדף",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1769535",
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1769528",
-   "link_presentation": null,
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "842336054"
-  },
-  {
-   "id": 10237,
-   "maya_report_id": 1762252,
-   "company_name": "גשם למשתכן",
-   "is_new_company": false,
-   "new_company_type": null,
-   "draft_no": 1,
-   "draft_title": "טיוטת דו\"ח הצעת מדף",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1762252",
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1762252",
-   "link_presentation": "https://maya.tase.co.il/he/reports/1757347",
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "515541415"
-  },
-  {
-   "id": 9973,
-   "maya_report_id": 1738858,
-   "company_name": "ג'י טי נדל\"ן",
-   "is_new_company": false,
-   "new_company_type": "חברת אג\"ח חדשה",
    "draft_no": null,
-   "draft_title": "טיוטת תשקיף להשלמה",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1675171",
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1738858",
+   "draft_title": null,
+   "link_prospectus": null,
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1787055",
    "link_presentation": null,
    "securities": [
     {
      "security_type": "אג\"ח",
      "name": "",
-     "maalot_rating": null,
+     "maalot_rating": "ilAAA",
      "midroog_rating": null
     }
    ],
-   "chp_number": "515763894"
-  },
-  {
-   "id": 10259,
-   "maya_report_id": 1763959,
-   "company_name": "אג'לן",
-   "is_new_company": false,
-   "new_company_type": "חברת אג\"ח חדשה",
-   "draft_no": null,
-   "draft_title": "תיקון תשקיף",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1763959",
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1668196",
-   "link_presentation": "https://maya.tase.co.il/he/reports/1666571",
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "2352046"
+   "chp_number": "516901774"
   },
   {
    "id": 10440,
@@ -468,27 +342,6 @@
     }
    ],
    "chp_number": "513609131"
-  },
-  {
-   "id": 10131,
-   "maya_report_id": 1748370,
-   "company_name": "פרשקובסקי גרופ",
-   "is_new_company": false,
-   "new_company_type": null,
-   "draft_no": null,
-   "draft_title": null,
-   "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1748370",
-   "link_presentation": null,
-   "securities": [
-    {
-     "security_type": "אג\"ח להמרה",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "510925043"
   },
   {
    "id": 10225,
@@ -554,27 +407,6 @@
    "chp_number": "517207239"
   },
   {
-   "id": 10227,
-   "maya_report_id": 1759697,
-   "company_name": "איגל פרופרטיז",
-   "is_new_company": true,
-   "new_company_type": "חברת אג\"ח חדשה",
-   "draft_no": null,
-   "draft_title": "תשקיף להשלמה",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1744890",
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1759697",
-   "link_presentation": "https://maya.tase.co.il/he/reports/1749157",
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": "A3.il"
-    }
-   ],
-   "chp_number": ""
-  },
-  {
    "id": 10424,
    "maya_report_id": 1780929,
    "company_name": "סלדן",
@@ -585,27 +417,6 @@
    "link_prospectus": "https://maya.tase.co.il/he/reports/1773968",
    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1780929",
    "link_presentation": "https://maya.tase.co.il/he/reports/1774345",
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": ""
-  },
-  {
-   "id": 10118,
-   "maya_report_id": 1746861,
-   "company_name": "ניצנים",
-   "is_new_company": true,
-   "new_company_type": "חברת אג\"ח חדשה",
-   "draft_no": null,
-   "draft_title": "תיקון תשקיף",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1746861",
-   "link_trust_indenture": null,
-   "link_presentation": "https://maya.tase.co.il/he/reports/1746865",
    "securities": [
     {
      "security_type": "אג\"ח",
@@ -638,27 +449,6 @@
    "chp_number": "512084336"
   },
   {
-   "id": 10422,
-   "maya_report_id": 1780503,
-   "company_name": "איביאי ריב פיק",
-   "is_new_company": false,
-   "new_company_type": null,
-   "draft_no": 2,
-   "draft_title": "טיוטת דו\"ח הצעת מדף",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1780355",
-   "link_trust_indenture": null,
-   "link_presentation": null,
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": "Aaa.il"
-    }
-   ],
-   "chp_number": "517220448"
-  },
-  {
    "id": 10289,
    "maya_report_id": 1767283,
    "company_name": "נגה נכסים",
@@ -674,27 +464,6 @@
      "security_type": "אג\"ח",
      "name": "",
      "maalot_rating": null,
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": ""
-  },
-  {
-   "id": 10296,
-   "maya_report_id": 1768132,
-   "company_name": "פישר ברדרס פרופ",
-   "is_new_company": true,
-   "new_company_type": "חברת אג\"ח חדשה",
-   "draft_no": null,
-   "draft_title": "תשקיף להשלמה",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1767253",
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1768132",
-   "link_presentation": "https://maya.tase.co.il/he/reports/1763315",
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": "ilAA-",
      "midroog_rating": null
     }
    ],
@@ -827,33 +596,257 @@
    "chp_number": ""
   },
   {
-   "chp_number": "520031931",
-   "company_name": "בזק",
+   "chp_number": "",
+   "company_name": "ניצנים",
    "draft_no": null,
-   "draft_title": null,
-   "id": 10454,
-   "is_new_company": false,
-   "link_presentation": null,
-   "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1785001",
-   "maya_report_id": 1785001,
-   "new_company_type": null,
+   "draft_title": "תיקון תשקיף",
+   "id": 10118,
+   "is_new_company": true,
+   "link_presentation": "https://maya.tase.co.il/he/reports/1746865",
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1746861",
+   "link_trust_indenture": null,
+   "maya_report_id": 1746861,
+   "new_company_type": "חברת אג\"ח חדשה",
    "securities": [
     {
-     "maalot_rating": "ilAA",
-     "midroog_rating": "Aa2.il",
-     "name": "",
-     "security_type": "אג\"ח"
-    },
-    {
-     "maalot_rating": "ilAA",
-     "midroog_rating": "Aa2.il",
+     "maalot_rating": null,
+     "midroog_rating": null,
      "name": "",
      "security_type": "אג\"ח"
     }
    ],
    "carried": true,
-   "last_seen": "2026-12-06"
+   "last_seen": "2026-12-07"
+  },
+  {
+   "chp_number": "515099018",
+   "company_name": "יסודות איתנים",
+   "draft_no": 2,
+   "draft_title": "טיוטת דו\"ח הצעת מדף",
+   "id": 10121,
+   "is_new_company": false,
+   "link_presentation": null,
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1747128",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1745355",
+   "maya_report_id": 1747128,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-07"
+  },
+  {
+   "chp_number": "514766195",
+   "company_name": "בוליגו",
+   "draft_no": null,
+   "draft_title": null,
+   "id": 10128,
+   "is_new_company": false,
+   "link_presentation": null,
+   "link_prospectus": null,
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1748228",
+   "maya_report_id": 1748228,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח להמרה"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-07"
+  },
+  {
+   "chp_number": "510925043",
+   "company_name": "פרשקובסקי גרופ",
+   "draft_no": null,
+   "draft_title": null,
+   "id": 10131,
+   "is_new_company": false,
+   "link_presentation": null,
+   "link_prospectus": null,
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1748370",
+   "maya_report_id": 1748370,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח להמרה"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-07"
+  },
+  {
+   "chp_number": "",
+   "company_name": "איגל פרופרטיז",
+   "draft_no": null,
+   "draft_title": "תשקיף להשלמה",
+   "id": 10227,
+   "is_new_company": true,
+   "link_presentation": "https://maya.tase.co.il/he/reports/1749157",
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1744890",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1759697",
+   "maya_report_id": 1759697,
+   "new_company_type": "חברת אג\"ח חדשה",
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": "A3.il",
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-07"
+  },
+  {
+   "chp_number": "515541415",
+   "company_name": "גשם למשתכן",
+   "draft_no": 1,
+   "draft_title": "טיוטת דו\"ח הצעת מדף",
+   "id": 10237,
+   "is_new_company": false,
+   "link_presentation": "https://maya.tase.co.il/he/reports/1757347",
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1762252",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1762252",
+   "maya_report_id": 1762252,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-07"
+  },
+  {
+   "chp_number": "2352046",
+   "company_name": "אג'לן",
+   "draft_no": null,
+   "draft_title": "תיקון תשקיף",
+   "id": 10259,
+   "is_new_company": false,
+   "link_presentation": "https://maya.tase.co.il/he/reports/1666571",
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1763959",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1668196",
+   "maya_report_id": 1763959,
+   "new_company_type": "חברת אג\"ח חדשה",
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-07"
+  },
+  {
+   "chp_number": "",
+   "company_name": "פישר ברדרס פרופ",
+   "draft_no": null,
+   "draft_title": "תשקיף להשלמה",
+   "id": 10296,
+   "is_new_company": true,
+   "link_presentation": "https://maya.tase.co.il/he/reports/1763315",
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1767253",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1768132",
+   "maya_report_id": 1768132,
+   "new_company_type": "חברת אג\"ח חדשה",
+   "securities": [
+    {
+     "maalot_rating": "ilAA-",
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-07"
+  },
+  {
+   "chp_number": "842336054",
+   "company_name": "סטרוברי אינק",
+   "draft_no": 1,
+   "draft_title": "טיוטת דו\"ח הצעת מדף",
+   "id": 10316,
+   "is_new_company": false,
+   "link_presentation": null,
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1769535",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1769528",
+   "maya_report_id": 1769535,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-07"
+  },
+  {
+   "chp_number": "517220448",
+   "company_name": "איביאי ריב פיק",
+   "draft_no": 2,
+   "draft_title": "טיוטת דו\"ח הצעת מדף",
+   "id": 10422,
+   "is_new_company": false,
+   "link_presentation": null,
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1780355",
+   "link_trust_indenture": null,
+   "maya_report_id": 1780503,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": "Aaa.il",
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-07"
+  },
+  {
+   "chp_number": "550012405",
+   "company_name": "מודיעין יהש",
+   "draft_no": 1,
+   "draft_title": "טיוטת דו\"ח הצעת מדף",
+   "id": 10445,
+   "is_new_company": false,
+   "link_presentation": null,
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1644280",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1644280",
+   "maya_report_id": 1784065,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-07"
   },
   {
    "chp_number": "511930125",
@@ -877,6 +870,29 @@
    ],
    "carried": true,
    "last_seen": "2026-12-06"
+  },
+  {
+   "chp_number": "515763894",
+   "company_name": "ג'י טי נדל\"ן",
+   "draft_no": null,
+   "draft_title": "טיוטת תשקיף להשלמה",
+   "id": 9973,
+   "is_new_company": false,
+   "link_presentation": null,
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1675171",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1738858",
+   "maya_report_id": 1738858,
+   "new_company_type": "חברת אג\"ח חדשה",
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-07"
   }
  ],
  "open": [
@@ -979,6 +995,56 @@
     }
    ],
    "chp_number": "512025891"
+  },
+  {
+   "offer_number": 1232909,
+   "issuer_id": 230,
+   "issuer_name": "בזק",
+   "is_new_company": false,
+   "begins_at": "2026-12-07T08:00:00",
+   "ends_at": "2026-12-07T15:00:00",
+   "offer_type": "ריבית",
+   "offering_type": "הצעה אחידה",
+   "interest": 4.82,
+   "is_variable_interest": false,
+   "price_per_unit": 1000,
+   "link_offer_report": "https://maya.tase.co.il/he/reports/1786972",
+   "securities": [
+    {
+     "security_id": null,
+     "security_name": "אגח 15",
+     "security_type": "אג\"ח קונצרני",
+     "linkage_type": "ללא",
+     "maalot_rating": "ilAA",
+     "midroog_rating": "Aa2.il"
+    }
+   ],
+   "chp_number": "520031931"
+  },
+  {
+   "offer_number": 1232917,
+   "issuer_id": 230,
+   "issuer_name": "בזק",
+   "is_new_company": false,
+   "begins_at": "2026-12-07T08:00:00",
+   "ends_at": "2026-12-07T15:00:00",
+   "offer_type": "ריבית",
+   "offering_type": "הצעה אחידה",
+   "interest": 3,
+   "is_variable_interest": false,
+   "price_per_unit": 1000,
+   "link_offer_report": "https://maya.tase.co.il/he/reports/1786972",
+   "securities": [
+    {
+     "security_id": null,
+     "security_name": "אגח 16",
+     "security_type": "אג\"ח קונצרני",
+     "linkage_type": "מדד",
+     "maalot_rating": "ilAA",
+     "midroog_rating": "Aa2.il"
+    }
+   ],
+   "chp_number": "520031931"
   }
  ],
  "companies": [
@@ -1109,6 +1175,13 @@
    ]
   },
   {
+   "chp_number": "516901774",
+   "name": "פאי פלוס",
+   "statuses": [
+    "הנפקה עתידית"
+   ]
+  },
+  {
    "chp_number": "517207239",
    "name": "מיכל פקדונות",
    "statuses": [
@@ -1154,7 +1227,7 @@
    "chp_number": "520031931",
    "name": "בזק",
    "statuses": [
-    "הנפקה עתידית"
+    "בהנפקה"
    ]
   },
   {
@@ -1209,13 +1282,13 @@
  ],
  "unmatched": [
   "סנילביץ'",
-  "איגל פרופרטיז",
   "סלדן",
-  "ניצנים",
   "נגה נכסים",
-  "פישר ברדרס פרופ",
   "לייטסטון מוקסי",
   "שבלת",
-  "שדה קוזיה"
+  "שדה קוזיה",
+  "ניצנים",
+  "איגל פרופרטיז",
+  "פישר ברדרס פרופ"
  ]
 }
