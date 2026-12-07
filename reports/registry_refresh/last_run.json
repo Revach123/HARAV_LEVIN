@@ -6,50 +6,303 @@
   "values_lost": 0,
   "empty_before": {
    "registrar_name": 29,
-   "biz_type": 29
+   "biz_type": 44
   },
   "empty_after": {
    "registrar_name": 29,
    "biz_type": 29
   },
-  "updated": "2026-12-06T10:54:03.611189Z",
+  "updated": "2026-12-07T12:06:05.013939Z",
   "source": "d1",
-  "businesses": 1305,
-  "numeric_chp": 1302,
-  "found_in_registry": 1223,
-  "found_ratio": 0.939,
+  "businesses": 1320,
+  "numeric_chp": 1317,
+  "found_in_registry": 1238,
+  "found_ratio": 0.94,
   "failed_batches": 0,
   "datawise_rows": 2255,
   "datawise_date": "2026-12-04",
   "bond_companies": 363,
   "changes": {
-   "registrar_name": 0,
-   "biz_type": 0,
+   "registrar_name": 6,
+   "biz_type": 15,
    "tase_has_agch": 0,
-   "registry_status": 0,
+   "registry_status": 15,
    "has_agch_any": 0,
    "permits_category": 0
   },
   "fills_of_empty": {
    "registrar_name": 0,
-   "biz_type": 0,
+   "biz_type": 15,
    "tase_has_agch": 0,
-   "registry_status": 0,
+   "registry_status": 15,
    "has_agch_any": 0,
    "permits_category": 0
   },
   "registry_status_counts": {
    "לא ידוע": 150,
-   "פעילה": 1105,
+   "פעילה": 1120,
    "מחוסלת/חיסול": 35,
    "בפירוק": 15
   },
   "readback_mismatches": 0,
   "mode": "applied",
-  "statements_applied": 0,
+  "statements_applied": 15,
   "problems": []
  },
- "changes": [],
+ "changes": [
+  {
+   "id": "mxc1gvu6o42j",
+   "chp": "517007407",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxc1gvu6o42j",
+   "chp": "517007407",
+   "field": "registrar_name",
+   "old": "עופרים מדיה בע\"מ",
+   "new": "עופרים מדיה  בע\"מ"
+  },
+  {
+   "id": "mxc1gvu6o42j",
+   "chp": "517007407",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mxc1kxfvuxaz",
+   "chp": "516781929",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxc1kxfvuxaz",
+   "chp": "516781929",
+   "field": "registrar_name",
+   "old": "סימפל ספורט בע\"מ",
+   "new": "סימפל ספורט  בע\"מ"
+  },
+  {
+   "id": "mxc1kxfvuxaz",
+   "chp": "516781929",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mxc1n46bgsxz",
+   "chp": "516515384",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxc1n46bgsxz",
+   "chp": "516515384",
+   "field": "registrar_name",
+   "old": "ערוץ כלכלי ישראלי בע\"מ",
+   "new": "ערוץ כלכלי ישראלי  בע\"מ"
+  },
+  {
+   "id": "mxc1n46bgsxz",
+   "chp": "516515384",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mxc1pujcjdr2",
+   "chp": "514812403",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxc1pujcjdr2",
+   "chp": "514812403",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mxc368g67cej",
+   "chp": "513176503",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxc368g67cej",
+   "chp": "513176503",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mxc39uqkrmgf",
+   "chp": "514926492",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxc39uqkrmgf",
+   "chp": "514926492",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mxc3bf7n9psx",
+   "chp": "515051423",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxc3bf7n9psx",
+   "chp": "515051423",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mxc3ffnrw7n5",
+   "chp": "515075737",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxc3ffnrw7n5",
+   "chp": "515075737",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mxc3ileryexg",
+   "chp": "515969400",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxc3ileryexg",
+   "chp": "515969400",
+   "field": "registrar_name",
+   "old": "אריאה א.י. ניהול ושירותים בע\"מ",
+   "new": "אריאה א.י.  ניהול ושירותים  בע\"מ"
+  },
+  {
+   "id": "mxc3ileryexg",
+   "chp": "515969400",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mxc3luwd50oz",
+   "chp": "516345956",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxc3luwd50oz",
+   "chp": "516345956",
+   "field": "registrar_name",
+   "old": "אמפלפילדס אלטרנטיב אינווסטמנטס בע\"מ",
+   "new": "אמפלפילדס אלטרנטיב אינווסטמנטס  בע\"מ"
+  },
+  {
+   "id": "mxc3luwd50oz",
+   "chp": "516345956",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mxc3o0nvlnb5",
+   "chp": "540267762",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxc3o0nvlnb5",
+   "chp": "540267762",
+   "field": "biz_type",
+   "old": "",
+   "new": "שותפות - לא בע\"מ"
+  },
+  {
+   "id": "mxc3q4h2y9s2",
+   "chp": "516569738",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxc3q4h2y9s2",
+   "chp": "516569738",
+   "field": "registrar_name",
+   "old": "אלט גרופ א.י. ניהול הון בע\"מ",
+   "new": "אלט גרופ א.י. ניהול הון  בע\"מ"
+  },
+  {
+   "id": "mxc3q4h2y9s2",
+   "chp": "516569738",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mxc3rub17f01",
+   "chp": "515007805",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxc3rub17f01",
+   "chp": "515007805",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mxc3vjecdf0g",
+   "chp": "514618784",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxc3vjecdf0g",
+   "chp": "514618784",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mxc3yfia7vem",
+   "chp": "516519410",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxc3yfia7vem",
+   "chp": "516519410",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  }
+ ],
  "not_found": [
   {
    "id": "mp64j1qp0r2p",
