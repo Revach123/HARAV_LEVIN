@@ -58,64 +58,6 @@
    "kind": "open",
    "last_seen": "2026-12-07"
   },
-  "O1239979": {
-   "data": {
-    "begins_at": "2026-12-07T09:00:00",
-    "chp_number": "512025891",
-    "ends_at": "2026-12-07T16:00:00",
-    "interest": 3.15,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 1382,
-    "issuer_name": "אלבר",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1786930",
-    "offer_number": 1239979,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1049,
-    "securities": [
-     {
-      "linkage_type": "מדד",
-      "maalot_rating": "ilA+",
-      "midroog_rating": null,
-      "security_id": 1216027,
-      "security_name": "אלבר     אגח כא",
-      "security_type": "אג\"ח קונצרני"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-07"
-  },
-  "O1239987": {
-   "data": {
-    "begins_at": "2026-12-07T09:00:00",
-    "chp_number": "512025891",
-    "ends_at": "2026-12-07T16:00:00",
-    "interest": 5.45,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 1382,
-    "issuer_name": "אלבר",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1786930",
-    "offer_number": 1239987,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1027,
-    "securities": [
-     {
-      "linkage_type": "ללא",
-      "maalot_rating": "ilA+",
-      "midroog_rating": null,
-      "security_id": 1216035,
-      "security_name": "אלבר     אגח כב",
-      "security_type": "אג\"ח קונצרני"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-07"
-  },
   "U10118": {
    "data": {
     "chp_number": "",
@@ -239,7 +181,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10227": {
    "data": {
@@ -314,7 +256,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10259": {
    "data": {
@@ -364,7 +306,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10289": {
    "data": {
@@ -389,7 +331,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10296": {
    "data": {
@@ -464,7 +406,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10358": {
    "data": {
@@ -489,7 +431,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10371": {
    "data": {
@@ -514,7 +456,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10404": {
    "data": {
@@ -539,7 +481,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10410": {
    "data": {
@@ -564,7 +506,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10420": {
    "data": {
@@ -589,7 +531,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10422": {
    "data": {
@@ -639,7 +581,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10440": {
    "data": {
@@ -664,7 +606,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10441": {
    "data": {
@@ -689,7 +631,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10443": {
    "data": {
@@ -714,7 +656,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10445": {
    "data": {
@@ -764,7 +706,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10456": {
    "data": {
@@ -789,7 +731,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10457": {
    "data": {
@@ -814,7 +756,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10462": {
    "data": {
@@ -839,7 +781,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10463": {
    "data": {
@@ -864,7 +806,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10465": {
    "data": {
@@ -889,7 +831,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10466": {
    "data": {
@@ -914,7 +856,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10467": {
    "data": {
@@ -939,7 +881,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10469": {
    "data": {
@@ -964,7 +906,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10470": {
    "data": {
@@ -989,7 +931,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10471": {
    "data": {
@@ -1020,7 +962,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10472": {
    "data": {
@@ -1070,7 +1012,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10477": {
    "data": {
@@ -1095,7 +1037,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U10479": {
    "data": {
@@ -1120,7 +1062,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-07"
+   "last_seen": "2026-12-08"
   },
   "U9973": {
    "data": {

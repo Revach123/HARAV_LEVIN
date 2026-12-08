@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "upcoming": [
   {
    "id": 10358,
@@ -897,154 +897,58 @@
  ],
  "open": [
   {
-   "offer_number": 1239979,
-   "issuer_id": 1382,
-   "issuer_name": "אלבר",
+   "begins_at": "2026-12-07T08:00:00",
+   "chp_number": "520031931",
+   "ends_at": "2026-12-07T15:00:00",
+   "interest": 4.82,
    "is_new_company": false,
-   "begins_at": "2026-12-07T09:00:00",
-   "ends_at": "2026-12-07T16:00:00",
-   "offer_type": "מחיר",
-   "offering_type": "הצעה אחידה",
-   "interest": 3.15,
    "is_variable_interest": false,
-   "price_per_unit": 1049,
-   "link_offer_report": "https://maya.tase.co.il/he/reports/1786637",
-   "securities": [
-    {
-     "security_id": 1216027,
-     "security_name": "אלבר     אגח כא",
-     "security_type": "אג\"ח קונצרני",
-     "linkage_type": "מדד",
-     "maalot_rating": "ilA+",
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "512025891"
-  },
-  {
-   "offer_number": 1239987,
-   "issuer_id": 1382,
-   "issuer_name": "אלבר",
-   "is_new_company": false,
-   "begins_at": "2026-12-07T09:00:00",
-   "ends_at": "2026-12-07T16:00:00",
-   "offer_type": "מחיר",
-   "offering_type": "הצעה אחידה",
-   "interest": 5.45,
-   "is_variable_interest": false,
-   "price_per_unit": 1027,
-   "link_offer_report": "https://maya.tase.co.il/he/reports/1786637",
-   "securities": [
-    {
-     "security_id": 1216035,
-     "security_name": "אלבר     אגח כב",
-     "security_type": "אג\"ח קונצרני",
-     "linkage_type": "ללא",
-     "maalot_rating": "ilA+",
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "512025891"
-  },
-  {
-   "offer_number": 1239979,
-   "issuer_id": 1382,
-   "issuer_name": "אלבר",
-   "is_new_company": false,
-   "begins_at": "2026-12-07T09:00:00",
-   "ends_at": "2026-12-07T16:00:00",
-   "offer_type": "מחיר",
-   "offering_type": "הצעה אחידה",
-   "interest": 3.15,
-   "is_variable_interest": false,
-   "price_per_unit": 1049,
-   "link_offer_report": "https://maya.tase.co.il/he/reports/1786930",
-   "securities": [
-    {
-     "security_id": 1216027,
-     "security_name": "אלבר     אגח כא",
-     "security_type": "אג\"ח קונצרני",
-     "linkage_type": "מדד",
-     "maalot_rating": "ilA+",
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "512025891"
-  },
-  {
-   "offer_number": 1239987,
-   "issuer_id": 1382,
-   "issuer_name": "אלבר",
-   "is_new_company": false,
-   "begins_at": "2026-12-07T09:00:00",
-   "ends_at": "2026-12-07T16:00:00",
-   "offer_type": "מחיר",
-   "offering_type": "הצעה אחידה",
-   "interest": 5.45,
-   "is_variable_interest": false,
-   "price_per_unit": 1027,
-   "link_offer_report": "https://maya.tase.co.il/he/reports/1786930",
-   "securities": [
-    {
-     "security_id": 1216035,
-     "security_name": "אלבר     אגח כב",
-     "security_type": "אג\"ח קונצרני",
-     "linkage_type": "ללא",
-     "maalot_rating": "ilA+",
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "512025891"
-  },
-  {
-   "offer_number": 1232909,
    "issuer_id": 230,
    "issuer_name": "בזק",
-   "is_new_company": false,
-   "begins_at": "2026-12-07T08:00:00",
-   "ends_at": "2026-12-07T15:00:00",
+   "link_offer_report": "https://maya.tase.co.il/he/reports/1786972",
+   "offer_number": 1232909,
    "offer_type": "ריבית",
    "offering_type": "הצעה אחידה",
-   "interest": 4.82,
-   "is_variable_interest": false,
    "price_per_unit": 1000,
-   "link_offer_report": "https://maya.tase.co.il/he/reports/1786972",
    "securities": [
     {
+     "linkage_type": "ללא",
+     "maalot_rating": "ilAA",
+     "midroog_rating": "Aa2.il",
      "security_id": null,
      "security_name": "אגח 15",
-     "security_type": "אג\"ח קונצרני",
-     "linkage_type": "ללא",
-     "maalot_rating": "ilAA",
-     "midroog_rating": "Aa2.il"
+     "security_type": "אג\"ח קונצרני"
     }
    ],
-   "chp_number": "520031931"
+   "carried": true,
+   "last_seen": "2026-12-07"
   },
   {
-   "offer_number": 1232917,
+   "begins_at": "2026-12-07T08:00:00",
+   "chp_number": "520031931",
+   "ends_at": "2026-12-07T15:00:00",
+   "interest": 3,
+   "is_new_company": false,
+   "is_variable_interest": false,
    "issuer_id": 230,
    "issuer_name": "בזק",
-   "is_new_company": false,
-   "begins_at": "2026-12-07T08:00:00",
-   "ends_at": "2026-12-07T15:00:00",
+   "link_offer_report": "https://maya.tase.co.il/he/reports/1786972",
+   "offer_number": 1232917,
    "offer_type": "ריבית",
    "offering_type": "הצעה אחידה",
-   "interest": 3,
-   "is_variable_interest": false,
    "price_per_unit": 1000,
-   "link_offer_report": "https://maya.tase.co.il/he/reports/1786972",
    "securities": [
     {
-     "security_id": null,
-     "security_name": "אגח 16",
-     "security_type": "אג\"ח קונצרני",
      "linkage_type": "מדד",
      "maalot_rating": "ilAA",
-     "midroog_rating": "Aa2.il"
+     "midroog_rating": "Aa2.il",
+     "security_id": null,
+     "security_name": "אגח 16",
+     "security_type": "אג\"ח קונצרני"
     }
    ],
-   "chp_number": "520031931"
+   "carried": true,
+   "last_seen": "2026-12-07"
   }
  ],
  "companies": [
@@ -1088,13 +992,6 @@
    "name": "סלקום",
    "statuses": [
     "הנפקה עתידית"
-   ]
-  },
-  {
-   "chp_number": "512025891",
-   "name": "אלבר",
-   "statuses": [
-    "בהנפקה"
    ]
   },
   {
