@@ -86,15 +86,15 @@
    "chp_number": "520038274"
   },
   {
-   "id": 10441,
-   "maya_report_id": 1783138,
+   "id": 10480,
+   "maya_report_id": 1787404,
    "company_name": "הכשרת הישוב",
    "is_new_company": false,
    "new_company_type": null,
    "draft_no": null,
    "draft_title": null,
    "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1783138",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1787404",
    "link_presentation": null,
    "securities": [
     {
@@ -147,6 +147,33 @@
     }
    ],
    "chp_number": "512726712"
+  },
+  {
+   "id": 10482,
+   "maya_report_id": 1787591,
+   "company_name": "אשטרום קבוצה",
+   "is_new_company": false,
+   "new_company_type": null,
+   "draft_no": null,
+   "draft_title": null,
+   "link_prospectus": null,
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1787591",
+   "link_presentation": null,
+   "securities": [
+    {
+     "security_type": "אג\"ח",
+     "name": "",
+     "maalot_rating": "ilA",
+     "midroog_rating": null
+    },
+    {
+     "security_type": "אג\"ח",
+     "name": "",
+     "maalot_rating": null,
+     "midroog_rating": null
+    }
+   ],
+   "chp_number": "510381601"
   },
   {
    "id": 10471,
@@ -344,27 +371,6 @@
    "chp_number": "513609131"
   },
   {
-   "id": 10225,
-   "maya_report_id": 1759263,
-   "company_name": "פנטהאוז",
-   "is_new_company": false,
-   "new_company_type": null,
-   "draft_no": 3,
-   "draft_title": "תשקיף להשלמה",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1683500",
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1759263",
-   "link_presentation": "https://maya.tase.co.il/he/reports/1680579",
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "511400723"
-  },
-  {
    "id": 10410,
    "maya_report_id": 1779927,
    "company_name": "אי.אס.איי",
@@ -447,27 +453,6 @@
     }
    ],
    "chp_number": "512084336"
-  },
-  {
-   "id": 10289,
-   "maya_report_id": 1767283,
-   "company_name": "נגה נכסים",
-   "is_new_company": true,
-   "new_company_type": null,
-   "draft_no": null,
-   "draft_title": "תשקיף להשלמה",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1767283",
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1763439",
-   "link_presentation": "https://maya.tase.co.il/he/reports/1763440",
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": ""
   },
   {
    "id": 10287,
@@ -554,14 +539,14 @@
    "chp_number": "517397485"
   },
   {
-   "id": 10455,
-   "maya_report_id": 1785054,
+   "id": 10481,
+   "maya_report_id": 1787422,
    "company_name": "שבלת",
    "is_new_company": true,
    "new_company_type": "חברת אג\"ח חדשה",
    "draft_no": null,
    "draft_title": "תשקיף להשלמה",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1785054",
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1787422",
    "link_trust_indenture": null,
    "link_presentation": "https://maya.tase.co.il/he/reports/1780842",
    "securities": [
@@ -688,6 +673,29 @@
    "last_seen": "2026-12-07"
   },
   {
+   "chp_number": "511400723",
+   "company_name": "פנטהאוז",
+   "draft_no": 3,
+   "draft_title": "תשקיף להשלמה",
+   "id": 10225,
+   "is_new_company": false,
+   "link_presentation": "https://maya.tase.co.il/he/reports/1680579",
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1683500",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1759263",
+   "maya_report_id": 1759263,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-08"
+  },
+  {
    "chp_number": "",
    "company_name": "איגל פרופרטיז",
    "draft_no": null,
@@ -755,6 +763,29 @@
    ],
    "carried": true,
    "last_seen": "2026-12-07"
+  },
+  {
+   "chp_number": "",
+   "company_name": "נגה נכסים",
+   "draft_no": null,
+   "draft_title": "תשקיף להשלמה",
+   "id": 10289,
+   "is_new_company": true,
+   "link_presentation": "https://maya.tase.co.il/he/reports/1763440",
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1767283",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1763439",
+   "maya_report_id": 1767283,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-08"
   },
   {
    "chp_number": "",
@@ -826,6 +857,29 @@
    "last_seen": "2026-12-07"
   },
   {
+   "chp_number": "520020116",
+   "company_name": "הכשרת הישוב",
+   "draft_no": null,
+   "draft_title": null,
+   "id": 10441,
+   "is_new_company": false,
+   "link_presentation": null,
+   "link_prospectus": null,
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1783138",
+   "maya_report_id": 1783138,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-08"
+  },
+  {
    "chp_number": "550012405",
    "company_name": "מודיעין יהש",
    "draft_no": 1,
@@ -847,6 +901,29 @@
    ],
    "carried": true,
    "last_seen": "2026-12-07"
+  },
+  {
+   "chp_number": "",
+   "company_name": "שבלת",
+   "draft_no": null,
+   "draft_title": "תשקיף להשלמה",
+   "id": 10455,
+   "is_new_company": true,
+   "link_presentation": "https://maya.tase.co.il/he/reports/1780842",
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1785054",
+   "link_trust_indenture": null,
+   "maya_report_id": 1785054,
+   "new_company_type": "חברת אג\"ח חדשה",
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-08"
   },
   {
    "chp_number": "511930125",
@@ -1180,12 +1257,13 @@
  "unmatched": [
   "סנילביץ'",
   "סלדן",
-  "נגה נכסים",
   "לייטסטון מוקסי",
   "שבלת",
   "שדה קוזיה",
   "ניצנים",
   "איגל פרופרטיז",
-  "פישר ברדרס פרופ"
+  "נגה נכסים",
+  "פישר ברדרס פרופ",
+  "שבלת"
  ]
 }
