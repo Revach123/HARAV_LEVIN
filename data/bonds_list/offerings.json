@@ -1,27 +1,6 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "upcoming": [
-  {
-   "id": 10470,
-   "maya_report_id": 1786647,
-   "company_name": "מזרחי טפחות הנפ",
-   "is_new_company": false,
-   "new_company_type": null,
-   "draft_no": 1,
-   "draft_title": null,
-   "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1786647",
-   "link_presentation": null,
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "520032046"
-  },
   {
    "id": 10473,
    "maya_report_id": 1786703,
@@ -1007,6 +986,31 @@
    "chp_number": "513623314"
   },
   {
+   "offer_number": 1250331,
+   "issuer_id": 231,
+   "issuer_name": "מזרחי טפחות הנפ",
+   "is_new_company": false,
+   "begins_at": "2026-12-09T09:30:00",
+   "ends_at": "2026-12-09T16:30:00",
+   "offer_type": "ריבית",
+   "offering_type": "הצעה אחידה",
+   "interest": 0,
+   "is_variable_interest": true,
+   "price_per_unit": 1000,
+   "link_offer_report": "https://maya.tase.co.il/he/reports/1787644",
+   "securities": [
+    {
+     "security_id": null,
+     "security_name": "מזרחי הנ מכרז 40",
+     "security_type": "ני\"ע מסחריים",
+     "linkage_type": null,
+     "maalot_rating": null,
+     "midroog_rating": null
+    }
+   ],
+   "chp_number": "520032046"
+  },
+  {
    "begins_at": "2026-12-07T08:00:00",
    "chp_number": "520031931",
    "ends_at": "2026-12-07T15:00:00",
@@ -1248,7 +1252,7 @@
    "chp_number": "520032046",
    "name": "מזרחי טפחות הנפ",
    "statuses": [
-    "הנפקה עתידית"
+    "בהנפקה"
    ]
   },
   {
