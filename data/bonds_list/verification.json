@@ -1,38 +1,13 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "status": "ok",
- "datawise_date": "2026-12-07",
+ "datawise_date": "2026-12-09",
  "expected": 779,
  "maya": 779,
  "missing_in_maya": [],
  "missing_detail": [],
  "extra_in_maya": [],
  "limit": 23,
- "kept_no_terms": [
-  {
-   "security_id": 1204718,
-   "security_name": "קופרליין אגח ד",
-   "company": "קופרליין אמריקאס לימיטד",
-   "chp_number": "1865427"
-  },
-  {
-   "security_id": 1224070,
-   "security_name": "קופרליין אגח ה",
-   "company": "קופרליין אמריקאס לימיטד",
-   "chp_number": "1865427"
-  },
-  {
-   "security_id": 1206044,
-   "security_name": "פסיפיק אגח ד",
-   "company": "פסיפיק אוק אסאואר(בי וי איי) הולדינגס, לטד",
-   "chp_number": "1900288"
-  },
-  {
-   "security_id": 1163062,
-   "security_name": "פסיפיק אגח ב",
-   "company": "פסיפיק אוק אסאואר(בי וי איי) הולדינגס, לטד",
-   "chp_number": "1900288"
-  }
- ],
+ "kept_no_terms": [],
  "dropped_no_terms": []
 }
