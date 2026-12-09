@@ -116,12 +116,99 @@
    "kind": "open",
    "last_seen": "2026-12-07"
   },
+  "O1247402": {
+   "data": {
+    "begins_at": "2026-12-09T09:30:00",
+    "chp_number": "520032046",
+    "ends_at": "2026-12-09T16:30:00",
+    "interest": 4.28,
+    "is_new_company": false,
+    "is_variable_interest": false,
+    "issuer_id": 231,
+    "issuer_name": "מזרחי טפחות הנפ",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1787644",
+    "offer_number": 1247402,
+    "offer_type": "ריבית",
+    "offering_type": "הצעה אחידה",
+    "price_per_unit": 1000,
+    "securities": [
+     {
+      "linkage_type": "ללא",
+      "maalot_rating": "ilAAA",
+      "midroog_rating": "Aaa",
+      "security_id": null,
+      "security_name": "אגח 75",
+      "security_type": "אג\"ח קונצרני"
+     }
+    ]
+   },
+   "kind": "open",
+   "last_seen": "2026-12-09"
+  },
+  "O1247410": {
+   "data": {
+    "begins_at": "2026-12-09T09:30:00",
+    "chp_number": "520032046",
+    "ends_at": "2026-12-09T16:30:00",
+    "interest": 2.87,
+    "is_new_company": false,
+    "is_variable_interest": false,
+    "issuer_id": 231,
+    "issuer_name": "מזרחי טפחות הנפ",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1787644",
+    "offer_number": 1247410,
+    "offer_type": "ריבית",
+    "offering_type": "הצעה אחידה",
+    "price_per_unit": 1000,
+    "securities": [
+     {
+      "linkage_type": "מדד",
+      "maalot_rating": "ilAA-",
+      "midroog_rating": "Aa3.il",
+      "security_id": null,
+      "security_name": "אגח 76",
+      "security_type": "אגח הוני ניתן להמרה"
+     }
+    ]
+   },
+   "kind": "open",
+   "last_seen": "2026-12-09"
+  },
+  "O1247469": {
+   "data": {
+    "begins_at": "2026-12-09T12:30:00",
+    "chp_number": "511809071",
+    "ends_at": "2026-12-09T19:30:00",
+    "interest": 2.2,
+    "is_new_company": false,
+    "is_variable_interest": false,
+    "issuer_id": 2072,
+    "issuer_name": "יוניברסל מוטורס",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1787791",
+    "offer_number": 1247469,
+    "offer_type": "מחיר",
+    "offering_type": "הצעה אחידה",
+    "price_per_unit": 1102.5,
+    "securities": [
+     {
+      "linkage_type": "מדד",
+      "maalot_rating": "ilAA-",
+      "midroog_rating": null,
+      "security_id": 1192608,
+      "security_name": "יוניברסל  אגח ה",
+      "security_type": "אג\"ח קונצרני"
+     }
+    ]
+   },
+   "kind": "open",
+   "last_seen": "2026-12-09"
+  },
   "O1250331": {
    "data": {
     "begins_at": "2026-12-09T09:30:00",
     "chp_number": "520032046",
     "ends_at": "2026-12-09T16:30:00",
-    "interest": 0,
+    "interest": 0.02,
     "is_new_company": false,
     "is_variable_interest": true,
     "issuer_id": 231,
@@ -133,11 +220,11 @@
     "price_per_unit": 1000,
     "securities": [
      {
-      "linkage_type": null,
-      "maalot_rating": null,
-      "midroog_rating": null,
+      "linkage_type": "ללא",
+      "maalot_rating": "ilA-1+",
+      "midroog_rating": "P-1.il",
       "security_id": null,
-      "security_name": "מזרחי הנ מכרז 40",
+      "security_name": "נע\"מ 8",
       "security_type": "ני\"ע מסחריים"
      }
     ]
@@ -1066,7 +1153,7 @@
     "new_company_type": null,
     "securities": [
      {
-      "maalot_rating": "ilA",
+      "maalot_rating": "ilAA-",
       "midroog_rating": null,
       "name": "",
       "security_type": "אג\"ח"
@@ -1116,7 +1203,7 @@
     "new_company_type": null,
     "securities": [
      {
-      "maalot_rating": null,
+      "maalot_rating": "ilA",
       "midroog_rating": null,
       "name": "",
       "security_type": "אג\"ח"
@@ -1173,6 +1260,31 @@
      },
      {
       "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-09"
+  },
+  "U10483": {
+   "data": {
+    "chp_number": "516901774",
+    "company_name": "פאי פלוס",
+    "draft_no": 1,
+    "draft_title": "טיוטת דו\"ח הצעת מדף",
+    "id": 10483,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": "https://maya.tase.co.il/he/reports/1787744",
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1787055",
+    "maya_report_id": 1787744,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": "ilAAA",
       "midroog_rating": null,
       "name": "",
       "security_type": "אג\"ח"
