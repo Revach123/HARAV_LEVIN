@@ -12,19 +12,19 @@
    "registrar_name": 29,
    "biz_type": 29
   },
-  "updated": "2026-12-08T13:44:32.015167Z",
+  "updated": "2026-12-09T15:29:53.412172Z",
   "source": "d1",
   "businesses": 1320,
   "numeric_chp": 1317,
   "found_in_registry": 1238,
   "found_ratio": 0.94,
   "failed_batches": 0,
-  "datawise_rows": 2255,
-  "datawise_date": "2026-12-07",
+  "datawise_rows": 2256,
+  "datawise_date": "2026-12-08",
   "bond_companies": 363,
   "changes": {
    "registrar_name": 0,
-   "biz_type": 0,
+   "biz_type": 1,
    "tase_has_agch": 0,
    "registry_status": 0,
    "has_agch_any": 0,
@@ -46,10 +46,18 @@
   },
   "readback_mismatches": 0,
   "mode": "applied",
-  "statements_applied": 0,
+  "statements_applied": 1,
   "problems": []
  },
- "changes": [],
+ "changes": [
+  {
+   "id": "mp64jm6wupst",
+   "chp": "520038894",
+   "field": "biz_type",
+   "old": "חברה ציבורית - בע\"מ",
+   "new": "חברה פרטית - בע\"מ"
+  }
+ ],
  "not_found": [
   {
    "id": "mp64j1qp0r2p",
