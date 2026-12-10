@@ -1244,6 +1244,37 @@
    "kind": "upcoming",
    "last_seen": "2026-12-10"
   },
+  "U10484": {
+   "data": {
+    "chp_number": "513639013",
+    "company_name": "נאייקס",
+    "draft_no": null,
+    "draft_title": null,
+    "id": 10484,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": null,
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1788052",
+    "maya_report_id": 1788052,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     },
+     {
+      "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-10"
+  },
   "U9973": {
    "data": {
     "chp_number": "515763894",

@@ -155,6 +155,33 @@
    "chp_number": "516117181"
   },
   {
+   "id": 10484,
+   "maya_report_id": 1788052,
+   "company_name": "נאייקס",
+   "is_new_company": false,
+   "new_company_type": null,
+   "draft_no": null,
+   "draft_title": null,
+   "link_prospectus": null,
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1788052",
+   "link_presentation": null,
+   "securities": [
+    {
+     "security_type": "אג\"ח",
+     "name": "",
+     "maalot_rating": null,
+     "midroog_rating": null
+    },
+    {
+     "security_type": "אג\"ח",
+     "name": "",
+     "maalot_rating": null,
+     "midroog_rating": null
+    }
+   ],
+   "chp_number": "513639013"
+  },
+  {
    "id": 10443,
    "maya_report_id": 1783503,
    "company_name": "אלומה",
@@ -1198,6 +1225,13 @@
    "name": "ביג",
    "statuses": [
     "בהנפקה"
+   ]
+  },
+  {
+   "chp_number": "513639013",
+   "name": "נאייקס",
+   "statuses": [
+    "הנפקה עתידית"
    ]
   },
   {

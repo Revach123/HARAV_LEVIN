@@ -1,13 +1,20 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "status": "ok",
- "datawise_date": "2026-12-09",
- "expected": 779,
- "maya": 779,
+ "datawise_date": "2026-12-10",
+ "expected": 784,
+ "maya": 784,
  "missing_in_maya": [],
  "missing_detail": [],
  "extra_in_maya": [],
  "limit": 23,
- "kept_no_terms": [],
+ "kept_no_terms": [
+  {
+   "security_id": 1191659,
+   "security_name": "מימון ישיר אגחו",
+   "company": "מימון ישיר מקבוצת ישיר (2006) בע\"מ",
+   "chp_number": "513893123"
+  }
+ ],
  "dropped_no_terms": []
 }
