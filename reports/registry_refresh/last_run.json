@@ -6,41 +6,41 @@
   "values_lost": 0,
   "empty_before": {
    "registrar_name": 29,
-   "biz_type": 29
+   "biz_type": 30
   },
   "empty_after": {
    "registrar_name": 29,
    "biz_type": 29
   },
-  "updated": "2026-12-09T15:29:53.412172Z",
+  "updated": "2026-12-10T17:18:54.375389Z",
   "source": "d1",
-  "businesses": 1320,
-  "numeric_chp": 1317,
-  "found_in_registry": 1238,
+  "businesses": 1321,
+  "numeric_chp": 1318,
+  "found_in_registry": 1239,
   "found_ratio": 0.94,
   "failed_batches": 0,
-  "datawise_rows": 2256,
-  "datawise_date": "2026-12-08",
+  "datawise_rows": 2255,
+  "datawise_date": "2026-12-10",
   "bond_companies": 363,
   "changes": {
-   "registrar_name": 0,
+   "registrar_name": 1,
    "biz_type": 1,
    "tase_has_agch": 0,
-   "registry_status": 0,
+   "registry_status": 1,
    "has_agch_any": 0,
    "permits_category": 0
   },
   "fills_of_empty": {
    "registrar_name": 0,
-   "biz_type": 0,
+   "biz_type": 1,
    "tase_has_agch": 0,
-   "registry_status": 0,
+   "registry_status": 1,
    "has_agch_any": 0,
    "permits_category": 0
   },
   "registry_status_counts": {
    "לא ידוע": 150,
-   "פעילה": 1120,
+   "פעילה": 1121,
    "מחוסלת/חיסול": 35,
    "בפירוק": 15
   },
@@ -51,10 +51,24 @@
  },
  "changes": [
   {
-   "id": "mp64jm6wupst",
-   "chp": "520038894",
+   "id": "mxgmetor5k0z",
+   "chp": "515958031",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxgmetor5k0z",
+   "chp": "515958031",
+   "field": "registrar_name",
+   "old": "קבוצת שבלת (אס.בי.אל.טי) בע\"מ",
+   "new": "קבוצת שבלת (אס.בי.אל.טי)  בע\"מ"
+  },
+  {
+   "id": "mxgmetor5k0z",
+   "chp": "515958031",
    "field": "biz_type",
-   "old": "חברה ציבורית - בע\"מ",
+   "old": "",
    "new": "חברה פרטית - בע\"מ"
   }
  ],
