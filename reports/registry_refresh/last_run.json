@@ -6,35 +6,35 @@
   "values_lost": 0,
   "empty_before": {
    "registrar_name": 29,
-   "biz_type": 30
+   "biz_type": 29
   },
   "empty_after": {
    "registrar_name": 29,
    "biz_type": 29
   },
-  "updated": "2026-12-10T17:18:54.375389Z",
+  "updated": "2026-12-11T18:42:31.863457Z",
   "source": "d1",
   "businesses": 1321,
   "numeric_chp": 1318,
   "found_in_registry": 1239,
   "found_ratio": 0.94,
   "failed_batches": 0,
-  "datawise_rows": 2255,
-  "datawise_date": "2026-12-10",
+  "datawise_rows": 2263,
+  "datawise_date": "2026-12-11",
   "bond_companies": 363,
   "changes": {
    "registrar_name": 1,
-   "biz_type": 1,
+   "biz_type": 0,
    "tase_has_agch": 0,
-   "registry_status": 1,
+   "registry_status": 0,
    "has_agch_any": 0,
    "permits_category": 0
   },
   "fills_of_empty": {
    "registrar_name": 0,
-   "biz_type": 1,
+   "biz_type": 0,
    "tase_has_agch": 0,
-   "registry_status": 1,
+   "registry_status": 0,
    "has_agch_any": 0,
    "permits_category": 0
   },
@@ -51,25 +51,11 @@
  },
  "changes": [
   {
-   "id": "mxgmetor5k0z",
-   "chp": "515958031",
-   "field": "registry_status",
-   "old": "",
-   "new": "פעילה"
-  },
-  {
-   "id": "mxgmetor5k0z",
-   "chp": "515958031",
+   "id": "mp64l3mqg08e",
+   "chp": "516921285",
    "field": "registrar_name",
-   "old": "קבוצת שבלת (אס.בי.אל.טי) בע\"מ",
-   "new": "קבוצת שבלת (אס.בי.אל.טי)  בע\"מ"
-  },
-  {
-   "id": "mxgmetor5k0z",
-   "chp": "515958031",
-   "field": "biz_type",
-   "old": "",
-   "new": "חברה פרטית - בע\"מ"
+   "old": "מנורה אי.אר.אן מימון  בע\"מ",
+   "new": "מנורה הלוואה לכל מטרה בע\"מ"
   }
  ],
  "not_found": [

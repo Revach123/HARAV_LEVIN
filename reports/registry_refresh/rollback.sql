@@ -1,1 +1,1 @@
-UPDATE businesses SET registry_status = '', registrar_name = 'קבוצת שבלת (אס.בי.אל.טי) בע"מ', biz_type = '' WHERE id = 'mxgmetor5k0z';
+UPDATE businesses SET registrar_name = 'מנורה אי.אר.אן מימון  בע"מ' WHERE id = 'mp64l3mqg08e';
