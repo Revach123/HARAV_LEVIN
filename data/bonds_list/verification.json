@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "status": "ok",
- "datawise_date": "2026-12-10",
+ "datawise_date": "2026-12-11",
  "expected": 784,
  "maya": 784,
  "missing_in_maya": [],
@@ -10,10 +10,16 @@
  "limit": 23,
  "kept_no_terms": [
   {
-   "security_id": 1191659,
-   "security_name": "מימון ישיר אגחו",
-   "company": "מימון ישיר מקבוצת ישיר (2006) בע\"מ",
-   "chp_number": "513893123"
+   "security_id": 1193630,
+   "security_name": "נכסים ובנ אגח י",
+   "company": "חברה לנכסים ולבנין בעמ",
+   "chp_number": "520025438"
+  },
+  {
+   "security_id": 1237239,
+   "security_name": "נכסים בנ אגח יב",
+   "company": "חברה לנכסים ולבנין בעמ",
+   "chp_number": "520025438"
   }
  ],
  "dropped_no_terms": []
