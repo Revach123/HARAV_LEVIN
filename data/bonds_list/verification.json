@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "status": "ok",
  "datawise_date": "2026-12-11",
  "expected": 784,
@@ -8,19 +8,6 @@
  "missing_detail": [],
  "extra_in_maya": [],
  "limit": 23,
- "kept_no_terms": [
-  {
-   "security_id": 1193630,
-   "security_name": "נכסים ובנ אגח י",
-   "company": "חברה לנכסים ולבנין בעמ",
-   "chp_number": "520025438"
-  },
-  {
-   "security_id": 1237239,
-   "security_name": "נכסים בנ אגח יב",
-   "company": "חברה לנכסים ולבנין בעמ",
-   "chp_number": "520025438"
-  }
- ],
+ "kept_no_terms": [],
  "dropped_no_terms": []
 }
