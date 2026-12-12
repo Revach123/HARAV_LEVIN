@@ -1,1 +1,0 @@
-UPDATE businesses SET registrar_name = 'מנורה אי.אר.אן מימון  בע"מ' WHERE id = 'mp64l3mqg08e';
