@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "upcoming": [
   {
    "id": 10473,
@@ -503,75 +503,6 @@
    "chp_number": ""
   },
   {
-   "chp_number": "511400723",
-   "company_name": "פנטהאוז",
-   "draft_no": 3,
-   "draft_title": "תשקיף להשלמה",
-   "id": 10225,
-   "is_new_company": false,
-   "link_presentation": "https://maya.tase.co.il/he/reports/1680579",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1683500",
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1759263",
-   "maya_report_id": 1759263,
-   "new_company_type": null,
-   "securities": [
-    {
-     "maalot_rating": null,
-     "midroog_rating": null,
-     "name": "",
-     "security_type": "אג\"ח"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-12-08"
-  },
-  {
-   "chp_number": "",
-   "company_name": "נגה נכסים",
-   "draft_no": null,
-   "draft_title": "תשקיף להשלמה",
-   "id": 10289,
-   "is_new_company": true,
-   "link_presentation": "https://maya.tase.co.il/he/reports/1763440",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1767283",
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1763439",
-   "maya_report_id": 1767283,
-   "new_company_type": null,
-   "securities": [
-    {
-     "maalot_rating": null,
-     "midroog_rating": null,
-     "name": "",
-     "security_type": "אג\"ח"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-12-08"
-  },
-  {
-   "chp_number": "520034380",
-   "company_name": "אינטרגאמא",
-   "draft_no": null,
-   "draft_title": null,
-   "id": 10358,
-   "is_new_company": false,
-   "link_presentation": null,
-   "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1774418",
-   "maya_report_id": 1774418,
-   "new_company_type": null,
-   "securities": [
-    {
-     "maalot_rating": null,
-     "midroog_rating": null,
-     "name": "",
-     "security_type": "אג\"ח"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-12-08"
-  },
-  {
    "chp_number": "520042847",
    "company_name": "אלון רבוע כחול",
    "draft_no": null,
@@ -593,81 +524,6 @@
    ],
    "carried": true,
    "last_seen": "2026-12-10"
-  },
-  {
-   "chp_number": "520020116",
-   "company_name": "הכשרת הישוב",
-   "draft_no": null,
-   "draft_title": null,
-   "id": 10441,
-   "is_new_company": false,
-   "link_presentation": null,
-   "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1783138",
-   "maya_report_id": 1783138,
-   "new_company_type": null,
-   "securities": [
-    {
-     "maalot_rating": null,
-     "midroog_rating": null,
-     "name": "",
-     "security_type": "אג\"ח"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-12-08"
-  },
-  {
-   "chp_number": "",
-   "company_name": "שבלת",
-   "draft_no": null,
-   "draft_title": "תשקיף להשלמה",
-   "id": 10455,
-   "is_new_company": true,
-   "link_presentation": "https://maya.tase.co.il/he/reports/1780842",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1785054",
-   "link_trust_indenture": null,
-   "maya_report_id": 1785054,
-   "new_company_type": "חברת אג\"ח חדשה",
-   "securities": [
-    {
-     "maalot_rating": null,
-     "midroog_rating": null,
-     "name": "",
-     "security_type": "אג\"ח"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-12-08"
-  },
-  {
-   "chp_number": "510381601",
-   "company_name": "אשטרום קבוצה",
-   "draft_no": null,
-   "draft_title": null,
-   "id": 10471,
-   "is_new_company": false,
-   "link_presentation": null,
-   "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1782869",
-   "maya_report_id": 1786648,
-   "new_company_type": null,
-   "securities": [
-    {
-     "maalot_rating": "ilA",
-     "midroog_rating": null,
-     "name": "",
-     "security_type": "אג\"ח"
-    },
-    {
-     "maalot_rating": null,
-     "midroog_rating": null,
-     "name": "",
-     "security_type": "אג\"ח"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-12-08"
   },
   {
    "chp_number": "516901774",
@@ -873,13 +729,6 @@
    ]
   },
   {
-   "chp_number": "511400723",
-   "name": "פנטהאוז",
-   "statuses": [
-    "הנפקה עתידית"
-   ]
-  },
-  {
    "chp_number": "511930125",
    "name": "סלקום",
    "statuses": [
@@ -999,13 +848,6 @@
    ]
   },
   {
-   "chp_number": "520034380",
-   "name": "אינטרגאמא",
-   "statuses": [
-    "הנפקה עתידית"
-   ]
-  },
-  {
    "chp_number": "520035171",
    "name": "אדגר השקעות",
    "statuses": [
@@ -1032,8 +874,6 @@
   "סלדן",
   "לייטסטון מוקסי",
   "שבלת",
-  "שדה קוזיה",
-  "נגה נכסים",
-  "שבלת"
+  "שדה קוזיה"
  ]
 }
