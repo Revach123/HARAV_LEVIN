@@ -1,0 +1,2 @@
+UPDATE businesses SET registry_status = '', registrar_name = 'נשר נכסים עם עתיד בע"מ', biz_type = '' WHERE id = 'mxm1xkthny3j';
+UPDATE businesses SET registry_status = '', biz_type = '' WHERE id = 'mxm1zdh0h381';

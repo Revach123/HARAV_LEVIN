@@ -6,50 +6,86 @@
   "values_lost": 0,
   "empty_before": {
    "registrar_name": 29,
-   "biz_type": 29
+   "biz_type": 31
   },
   "empty_after": {
    "registrar_name": 29,
    "biz_type": 29
   },
-  "updated": "2026-12-12T17:21:54.855522Z",
+  "updated": "2026-12-13T16:40:40.136965Z",
   "source": "d1",
-  "businesses": 1321,
-  "numeric_chp": 1318,
-  "found_in_registry": 1239,
+  "businesses": 1323,
+  "numeric_chp": 1320,
+  "found_in_registry": 1241,
   "found_ratio": 0.94,
   "failed_batches": 0,
-  "datawise_rows": 2263,
+  "datawise_rows": 2264,
   "datawise_date": "2026-12-11",
   "bond_companies": 363,
   "changes": {
-   "registrar_name": 0,
-   "biz_type": 0,
+   "registrar_name": 1,
+   "biz_type": 2,
    "tase_has_agch": 0,
-   "registry_status": 0,
+   "registry_status": 2,
    "has_agch_any": 0,
    "permits_category": 0
   },
   "fills_of_empty": {
    "registrar_name": 0,
-   "biz_type": 0,
+   "biz_type": 2,
    "tase_has_agch": 0,
-   "registry_status": 0,
+   "registry_status": 2,
    "has_agch_any": 0,
    "permits_category": 0
   },
   "registry_status_counts": {
    "לא ידוע": 150,
-   "פעילה": 1121,
+   "פעילה": 1123,
    "מחוסלת/חיסול": 35,
    "בפירוק": 15
   },
   "readback_mismatches": 0,
   "mode": "applied",
-  "statements_applied": 0,
+  "statements_applied": 2,
   "problems": []
  },
- "changes": [],
+ "changes": [
+  {
+   "id": "mxm1xkthny3j",
+   "chp": "516882248",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxm1xkthny3j",
+   "chp": "516882248",
+   "field": "registrar_name",
+   "old": "נשר נכסים עם עתיד בע\"מ",
+   "new": "נשר נכסים עם עתיד  בע\"מ"
+  },
+  {
+   "id": "mxm1xkthny3j",
+   "chp": "516882248",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  },
+  {
+   "id": "mxm1zdh0h381",
+   "chp": "515423267",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
+  },
+  {
+   "id": "mxm1zdh0h381",
+   "chp": "515423267",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
+  }
+ ],
  "not_found": [
   {
    "id": "mp64j1qp0r2p",
