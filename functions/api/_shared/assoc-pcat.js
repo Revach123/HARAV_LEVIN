@@ -19,6 +19,18 @@ export function isAssociation(row) {
     || /עמותה/.test(String(row.biz_type || "")) || /\(\s*ע["״']?ר\s*\)/.test(name) || /עמותה/.test(String(row.notes || ""));
 }
 
+// הערה אוטומטית לכל עמותה: "עמותה - לא חברה בע"מ" (מוצגת ברשימת החברות). עמותה שכבר יש לה הערה עם "עמותה" - בלי שינוי.
+// כמה הערות: notes מופרד בשורה חדשה ו-notes_scope בפסיק באותו סדר (חלון "עריכת הערות לעסק זה" בדף הניהול).
+// אותו כלל בריצה הלילית: scripts/registry_refresh/refresh_businesses.py (with_assoc_note).
+export const ASSOC_NOTE = 'עמותה - לא חברה בע"מ';
+export function withAssocNote(notes, scope, row) {
+  const n = String(notes || ""), s = String(scope || "");
+  if (/עמותה/.test(n) || !isAssociation({ ...row, notes: n })) return null;
+  if (!n.trim()) return { notes: ASSOC_NOTE, notes_scope: "companies" };
+  const parts = n.split("\n"), scs = s.includes(",") || n.includes("\n") ? s.split(",") : [s];
+  return { notes: n + "\n" + ASSOC_NOTE, notes_scope: [...parts.map((_, i) => (scs[i] || "").trim() || "companies"), "companies"].join(",") };
+}
+
 export function withAssocPcat(value, row) {
   let cur = String(value || "").split("|").map(x => x.trim()).filter(Boolean).map(x => (x === OLD_BIZ_PCAT ? BIZ_PCAT : x));
   cur = [...new Set(cur)];

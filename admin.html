@@ -980,11 +980,30 @@
   .sc-btns.need .sc-b { border-color:var(--red); }
   .note-ed { display:block; font-family:inherit; font-size:11px; line-height:1.2; color:var(--accent-dark); background:none; border:0; padding:2px 0 0; margin:0; cursor:pointer; white-space:nowrap; }
   .note-ed:hover { text-decoration:underline; }
+  .note-eds { display:flex; gap:10px; align-items:baseline; }
+  .note-ed.more { font-weight:700; }
+  .note-line { display:flex; gap:6px; align-items:baseline; font-size:12px; line-height:1.3; padding:2px 6px; margin-bottom:3px; border:1px solid var(--border); border-radius:5px; background:var(--bg); cursor:pointer; }
+  .note-line .nl-t { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .note-line .nl-s { flex:none; font-size:11px; color:var(--accent-dark); background:var(--accent-bg); border-radius:4px; padding:0 5px; }
   .fd-box { border:1px dashed var(--border); border-radius:8px; padding:10px 12px; background:var(--bg); }
   .fd-up { font-family:inherit; font-size:14px; padding:8px 14px; border:1px solid var(--accent); color:var(--accent-dark); background:#fff; border-radius:7px; cursor:pointer; font-weight:600; }
   .fd-file { display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:14px; }
   .fd-file button { border:none; background:none; color:var(--red); cursor:pointer; font-size:15px; }
   .fd-slots { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .fd-btns { display:flex; flex-wrap:wrap; gap:6px; }
+  .fd-btns .fd-s { font-family:inherit; font-size:14px; padding:8px 12px; border:1px solid var(--accent); color:var(--accent-dark); background:#fff; border-radius:7px; cursor:pointer; font-weight:600; }
+  .fd-btns.sm .fd-s { font-size:12px; padding:3px 8px; font-weight:500; }
+  .subs-2col { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+  @media (max-width:760px) { .subs-2col { grid-template-columns:1fr; } }
+  .ns-sub { padding:6px 0; border-bottom:1px solid #edf2f2; }
+  .ns-sub .fd-file, .fb-row .fd-file { font-size:12.5px; margin:4px 0; }
+  .fb-card { border:1px solid var(--border); border-radius:8px; padding:8px 10px; background:var(--bg); }
+  .fb-title { font-weight:700; font-size:13.5px; margin-bottom:4px; }
+  .fb-note { font-size:12px; color:var(--muted); font-weight:400; }
+  .fb-row { padding:6px 0; border-top:1px solid #e3ecec; }
+  .fb-name { font-size:13px; margin-bottom:3px; }
+  .fb-line { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:3px; }
+  .fb-lbl { font-size:12px; color:var(--muted); min-width:80px; }
   .fd-slots .fd-s { font-family:inherit; font-size:14px; padding:9px 10px; border:1px solid var(--border); border-radius:7px; background:#fff; cursor:pointer; color:var(--text); }
   .fd-slots .fd-s.wide { grid-column:1 / -1; }
   .fd-slots .fd-s.on { border-color:var(--accent); background:var(--accent-bg); color:var(--accent-dark); font-weight:700; }
@@ -1426,7 +1445,7 @@ function admRowsHtml(items, grp0) {
                   const sc = b.notes_scope || ((b0.notes || "").trim() ? "companies" : "");   // הערה ישנה בלי בחירה = חברות
                   const bt = (v, l) => `<button type="button" class="sc-b ${sc===v?"on":""}" onclick="noteScopeChange('${b.id}','${v}')">${l}</button>`;
                   return `<span class="sc-btns ${sc?"":"need"}" title="באיזו רשימה מוצגת ההערה">${bt("companies","חברות")}${bt("bonds","אג\"ח")}${bt("both","שתיהן")}</span>`; })()}</div>`}
-                  <button type="button" class="note-ed" onclick="openNotesEditor('${b.id}')">✏️ עריכת הערות לעסק זה</button>
+                  <div class="note-eds">${notesList(b.notes, b.notes_scope).length > NOTES_SHOWN ? `<button type="button" class="note-ed more" onclick="openNotesEditor('${b.id}')">עוד... (${notesList(b.notes, b.notes_scope).length - NOTES_SHOWN})</button>` : ""}<button type="button" class="note-ed" onclick="openNotesEditor('${b.id}')">✏️ עריכת הערות לעסק זה</button></div>
                 </td>
                 <td style="text-align:center;">
                   <select onchange="visChange('${b.id}', this)"
@@ -1605,15 +1624,15 @@ function renderForm() {
 
       <div id="f-notes-area">${formNotesHtml(b)}</div>
 
+      ${!isEdit && !(window.PD && PD.hideTabs && PD.hideTabs()) ? `<div class="field">
+        <label>שטרות היתר עיסקא <span style="color:var(--light);font-weight:400">(לא חובה: השטרות יועלו וישויכו לחברה עם שמירת העסק)</span></label>
+        <div class="fd-box" id="fd-box">${formDocHtml()}</div>
+      </div>` : ""}
+
       <div class="field" id="subs-field" style="${noChp ? "display:none;" : ""}">
         <label>תתי-שורות <span style="color:var(--light);font-weight:400">(רישום נוסף לאותה חברה, למשל "מסלול הלכה"; מופיע ברשימות מתחת לחברה)</span></label>
         <div id="subs-box">${formSubsHtml()}</div>
       </div>
-
-      ${!isEdit && !(window.PD && PD.hideTabs && PD.hideTabs()) ? `<div class="field">
-        <label>היתר עיסקא <span style="color:var(--light);font-weight:400">(לא חובה: המסמך יועלה וישויך לחברה עם שמירת העסק)</span></label>
-        <div class="fd-box" id="fd-box">${formDocHtml()}</div>
-      </div>` : ""}
 
       <p class="error-msg" id="form-err"></p>
       <button class="btn-primary" onclick="doSave()" ${saving?"disabled":""}>
@@ -2226,7 +2245,7 @@ function setView(v) {
   if (v === "home" || v === "admin" || v === "form") setTimeout(() => checkUpdates(true), 0);
   if (view === "form" && v !== "form" && formDirty && !confirmLeave()) return;
   if (formModal && v !== "form") closeFormModal(false);
-  if (v === "form" && view !== "form") { formDirty = false; newSubs = []; formDocs = []; }
+  if (v === "form" && view !== "form") { formDirty = false; newSubs = []; formDocs = []; formBonds = { chp: "", loading: false, rows: [], err: "" }; }
   view = v;
   if (window.PD && PD.onView) PD.onView(v);          // המשך העלאת קבצים אחרי הוספת עסק מתוך חלון ההעלאה
   if (v !== "csv-import") {
@@ -2350,6 +2369,16 @@ function formNotesValue() {          // ההערות שבטופס, בפורמט 
 function formNotesSet(p) {
   editBiz = { ...(editBiz || {}), ...p }; formDirty = true;
   const a = document.getElementById("f-notes-area"); if (a) a.innerHTML = formNotesHtml(editBiz);
+}
+// עמותה חדשה (מספר 58..., רשם העמותות, "עמותה" בסוג, או "(ע"ר)" בשם - כמו isAssociation ב-functions/api/_shared/assoc-pcat.js):
+// ההערה "עמותה - לא חברה בע"מ" נוספת אוטומטית לטופס (מוצגת ברשימת החברות). אפשר להסיר או לשנות לפני השמירה.
+const ASSOC_NOTE = 'עמותה - לא חברה בע"מ';          // כמו ASSOC_NOTE ב-functions/api/_shared/assoc-pcat.js
+function formAssocNote(res) {
+  const num = String(res.id || "").replace(/\D/g, ""), txt = `${res.name || ""} ${res.type || ""} ${res.bizType || ""}`;
+  if (!(/^58\d{7}$/.test(num) || /עמות/.test(txt) || /\(\s*ע["״']?ר\s*\)/.test(txt))) return;
+  const cur = notesList(formNotesValue().notes, formNotesValue().notes_scope);
+  if (cur.some(x => /עמותה/.test(x.text))) return;
+  formNotesSet(notesPack([...cur, { text: ASSOC_NOTE, scope: "companies" }]));
 }
 function formScopePick(v) {            // "היכן להציג את ההערה" בטופס: כפתורי בחירה
   const h = document.getElementById("f-notes-scope"); if (h) h.value = v;
@@ -2564,6 +2593,7 @@ async function doLookup(auto) {
       editBiz = { ...(editBiz || {}), biz_type: chpResult.bizType };
     }
     formDirty = true;
+    if (!editBiz?.id) { formBondsLoad(number); formAssocNote(chpResult); }          // עסק חדש: רשימת האג"ח של החברה, והערת עמותה
   } else if (!editBiz?.id) {
     const regEl = document.getElementById("f-reg"); if (regEl) regEl.value = "";   // לא נמצא: אין שם מהרשם (אפשר ללחוץ "אין ח.פ.")
   }
@@ -2831,10 +2861,10 @@ function allNoteTexts() {          // כל ההערות הקיימות (כל ה�
   return [...new Set(businesses.flatMap(b => notesList(b.notes, b.notes_scope).map(x => x.text)))].sort((a, c) => a.localeCompare(c, "he"));
 }
 const notesDatalist = id => `<datalist id="${id}">${allNoteTexts().map(n => `<option value="${escHtml(n)}">`).join("")}</datalist>`;
-function notesSummaryHtml(b) {          // כמה הערות: שורה אחת מקוצרת (המלא בריחוף), כדי לא להגדיל את גובה השורה
+const NOTES_SHOWN = 2;          // בטבלת העדכון: עד 2 הערות בשורה (כדי לא להגדיל את גובה השורה); השאר - "עוד..." שפותח את חלון ההערות
+function notesSummaryHtml(b) {          // כמה הערות: שורה לכל הערה (מקוצרת, המלא בריחוף) עם היכן היא מוצגת
   const l = notesList(b.notes, b.notes_scope), lbl = s => (NOTE_SCOPES.find(x => x[0] === s) || [, "?"])[1];
-  const full = l.map(x => `${x.text} (${lbl(x.scope)})`).join("\n");
-  return `<div title="${escHtml(full)}" style="white-space:normal;font-size:12px;line-height:1.35;max-height:2.7em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">${l.map(x => `${escHtml(x.text)} <span style="color:var(--muted);font-size:11px">(${lbl(x.scope)})</span>`).join(" · ")}</div>`;
+  return l.slice(0, NOTES_SHOWN).map(x => `<div class="note-line" title="${escHtml(x.text)} (${lbl(x.scope)})" onclick="openNotesEditor('${b.id}')"><span class="nl-t">${escHtml(x.text)}</span><span class="nl-s">${lbl(x.scope)}</span></div>`).join("");
 }
 
 // חלון עריכת הערות: שורה לכל הערה (בחירה מהרשימה או הקלדה חדשה) + היכן להציג אותה.
@@ -3333,10 +3363,19 @@ async function doSave() {
     if (!isEdit && newSubs.length && (payload.chp_number || "").trim()) {          // תתי-שורות שנרשמו בטופס לעסק החדש
       for (const x of newSubs) {
         const sub = { id: uid(), chp_number: payload.chp_number, entity_type: payload.entity_type || "company", registrar_name: payload.registrar_name || "", permit_name: x.name, category: payload.category || "", region: payload.region || "", notes: "", visibility: x.vis || "", agch_approved: "לא", biz_type: payload.biz_type || "", has_details: 0 };
-        try { await apiFetch("/businesses", { method: "POST", body: JSON.stringify(sub) }); businesses = [...businesses, sub]; logChange("add", null, sub); } catch (e) { alert("תת-השורה \"" + x.name + "\" לא נשמרה: " + e.message); }
+        try { await apiFetch("/businesses", { method: "POST", body: JSON.stringify(sub) }); businesses = [...businesses, sub]; logChange("add", null, sub); x.id = sub.id; } catch (e) { alert("תת-השורה \"" + x.name + "\" לא נשמרה: " + e.message); }
       }
     }
+    const subDocs = isEdit ? [] : newSubs.filter(x => x.id).flatMap(x => x.docs.map(d => ({ ...d, bid: x.id, name: x.name })));
     newSubs = [];
+    const fbChp = String(formBonds.chp || "").trim(), fbRows = !isEdit && fbChp && fbChp === String(payload.chp_number || "").trim() ? formBonds.rows : [];
+    const listItems = fbRows.filter(r => r.scope).map(r => ({ security_id: r.id, bond_name: r.name, symbol: r.symbol, scope: r.scope }));
+    if (listItems.length) {          // "הוספה לרשימה" בהת"ע מיוחד לאג"ח: אג"ח מסוימים (approved_bonds)
+      try { await apiFetch("/approved-bonds", { method: "PUT", body: JSON.stringify({ chp: fbChp, items: listItems, remove: [] }) }); if (window.PD && PD.apprReload) PD.apprReload(); }
+      catch (e) { alert("העסק נוסף, אך הוספת האג\"ח לרשימה נכשלה: " + e.message); }
+    }
+    const bondDocs = fbRows.flatMap(r => r.docs.map(d => ({ ...d, bond: { id: String(r.id), name: r.name, symbol: r.symbol, company: payload.registrar_name || payload.permit_name || "", chp: fbChp } })));
+    formBonds = { chp: "", loading: false, rows: [], err: "" };
     if (!isEdit && window.PD && PD.bizAdded) setTimeout(() => PD.bizAdded(payload), 400);      // שיוך אוטומטי של מסמך שממתין לחברה החדשה
     let docMsg = "";
     if (!isEdit && formDocs.length && window.PD && PD.uploadForBiz) {          // היתרי עיסקא שנבחרו בטופס: העלאה ושיוך לעסק החדש
@@ -3344,6 +3383,12 @@ async function doSave() {
       showStatus("מעלה את היתר העיסקא…");
       try { for (const fd of fds) await PD.uploadForBiz(fd.file, payload.id, fd.slots); }
       catch (e) { docMsg = ""; alert("העסק נוסף, אך העלאת היתר העיסקא נכשלה: " + (e.message || e) + "\nאפשר להעלות אותו מכפתור \"העלאת היתר\" של העסק."); }
+    }
+    if ((subDocs.length || bondDocs.length) && window.PD && PD.uploadForBiz) {          // שטרות של תתי-שורות ושל אג"ח (הת"ע מיוחד לאג"ח)
+      showStatus("מעלה את שטרות תתי-השורות והאג\"ח…");
+      for (const sd of subDocs) { try { await PD.uploadForBiz(sd.file, sd.bid, sd.slots); } catch (e) { alert(`השטר "${sd.file.name}" של תת-השורה "${sd.name}" לא הועלה: ${e.message || e}`); } }
+      for (const bd of bondDocs) { try { await PD.uploadForBond(bd.file, payload.id, bd.slots, bd.bond); } catch (e) { alert(`השטר "${bd.file.name}" של ${bd.bond.name} לא הועלה: ${e.message || e}`); } }
+      docMsg = "העסק נוסף, והשטרות הועלו ושויכו ✓";
     }
     showStatus(isEdit ? "עודכן בהצלחה" : (docMsg || "נוסף בהצלחה"));
     saving = false; formDirty = false; setView(formReturn);
@@ -3356,59 +3401,97 @@ async function doSave() {
   }
 }
 
-let newSubs = [];          // תתי-שורות לעסק חדש: נוצרות אחרי "הוסף עסק"
-// היתר עיסקא לעסק חדש: עד שני שטרות (פרטי / כללי, או שטר אחד משותף), לפי "פרטי / כללי" של העסק.
-// "רק כללי" / "רק פרטי": כפתור אחד, השטר משויך ישר לסוג הזה. "יש גם פרטי": אחרי ההעלאה - פרטי / כללי / משותף,
-// ואם נבחר סוג אחד בלבד - "עדיין חסר שטר X", ואז "להעלאת השטר" או "שמירה בלי שטר X". המסמכים מועלים ומשויכים אחרי "הוסף עסק".
-let formDocs = [];          // [{ file, slots: null | ["private"] | ["general"] | ["private","general"] }]
+let newSubs = [];          // תתי-שורות לעסק חדש: נוצרות אחרי "הוסף עסק". [{ name, vis, docs: [{ file, slots }] }]
+// שטרות היתר עיסקא לעסק חדש: שלושה כפתורים - שטר פרטי / שטר כללי / שטר משותף (פרטי + כללי), לפי "פרטי / כללי" של העסק.
+// כפתור של סוג שכבר יש לו שטר נעלם. המסמכים מועלים ומשויכים אחרי "הוסף עסק". אותם כפתורים גם לכל תת-שורה ולכל אג"ח (הת"ע מיוחד לאג"ח).
+let formDocs = [];          // [{ file, slots: ["private"] | ["general"] | ["private","general"] }]
 const FD_SLOTS = { private: ["private"], general: ["general"], both: ["private", "general"] };
 const FD_HE = { private: "פרטי", general: "כללי" };
+const FD_BTN = { private: "📄 שטר פרטי", general: "📄 שטר כללי", both: "📄 שטר משותף: פרטי + כללי" };
+const fdSlotsHe = sl => sl.length === 2 ? "משותף: פרטי + כללי" : "שטר " + FD_HE[sl[0]];
 function fdVis() { return (document.getElementById("f-visibility")?.value ?? "?"); }
-function fdAllowed() { const v = fdVis(); return v === "" ? ["general"] : v === "רק פרטי" ? ["private"] : ["private", "general"]; }   // "?" = עוד לא נבחר / "רק לאג"ח": כמו שניהם
-function fdMissing() { const have = new Set(formDocs.flatMap(d => d.slots || [])); return fdAllowed().filter(t => !have.has(t)); }
+const fdAllowedFor = v => v === "" ? ["general"] : v === "רק פרטי" ? ["private"] : ["private", "general"];   // "?" (עוד לא נבחר) / "פרטי" / "רק לאג"ח": שניהם
+function fdAllowed() { return fdAllowedFor(fdVis()); }
+// כפתורי ההעלאה שנשארו: סוגים מותרים שעוד אין להם שטר; "משותף" רק כששניהם פנויים
+function fdBtnsHtml(allowed, docs, target) {
+  const have = new Set(docs.flatMap(d => d.slots)), free = allowed.filter(t => !have.has(t));
+  const keys = [...free, ...(free.length === 2 ? ["both"] : [])];
+  return keys.map(k => `<button type="button" class="fd-s" onclick="fdPick('${target}','${k}')">${FD_BTN[k]}</button>`).join("");
+}
+const fdFilesHtml = (docs, clr) => docs.map((d, i) => `<div class="fd-file">📄 <b>${escHtml(d.file.name)}</b> <span style="color:var(--accent-dark)">· ${fdSlotsHe(d.slots)}</span> <button type="button" title="הסרת הקובץ" onclick="${clr}(${i})">✕</button></div>`).join("");
 function formDocHtml() {
-  const allowed = fdAllowed(), single = allowed.length === 1;
-  const fileInput = `<input type="file" id="fd-file" accept=".pdf,image/*" style="display:none" onchange="formDocPick(this)">`;
-  if (!formDocs.length) return `<button type="button" class="fd-up" onclick="document.getElementById('fd-file').click()">📄 להעלאת היתר עיסקא${single ? ` (שטר ${FD_HE[allowed[0]]})` : ""}</button>` + fileInput;
-  const lines = formDocs.map((d, i) => `<div class="fd-file">📄 <b>${escHtml(d.file.name)}</b>${d.slots ? ` <span style="color:var(--accent-dark)">· ${d.slots.length === 2 ? "משותף: פרטי + כללי" : "שטר " + FD_HE[d.slots[0]]}</span>` : ""} <button type="button" title="הסרת הקובץ" onclick="formDocClear(${i})">✕</button></div>`).join("");
-  const last = formDocs[formDocs.length - 1];
-  if (!last.slots) {          // שטר ראשון בחברה עם פרטי וכללי: בחירת השיוך
-    const b = (v, t, w) => `<button type="button" class="fd-s ${w ? "wide" : ""}" onclick="formDocSlot('${v}')">${t}</button>`;
-    return lines + `<div style="font-size:13px;color:var(--light);margin-bottom:6px">לאיזה היתר עיסקא של החברה המסמך?</div>
-      <div class="fd-slots ${last.need ? "need" : ""}">${b("private", "📄 פרטי")}${b("general", "📄 כללי")}${b("both", "📄 משותף: פרטי + כללי", true)}</div>`;
-  }
-  const miss = fdMissing();
-  if (miss.length === 1 && !single) {          // נבחר סוג אחד: העלאת השטר השני, או שמירה בלעדיו
-    const he = FD_HE[miss[0]];
-    return lines + `<div style="font-size:14px;font-weight:700;color:#b85c00;margin:4px 0 6px">עדיין חסר שטר ${he}</div>
-      <div class="fd-slots">
-      <button type="button" class="fd-s on" onclick="document.getElementById('fd-file').click()">📄 להעלאת השטר</button>
-      <button type="button" class="fd-s" onclick="doSave()">💾 שמירה בלי שטר ${he}</button></div>` + fileInput;
-  }
-  return lines;
+  const btns = fdBtnsHtml(fdAllowed(), formDocs, "main");
+  return fdFilesHtml(formDocs, "formDocClear") + (btns ? `<div class="fd-btns">${btns}</div>` : "");
 }
 function formDocPaint() { const el = document.getElementById("fd-box"); if (el) el.innerHTML = formDocHtml(); }
+let fdTarget = null;          // לאן הקובץ שנבחר: { target: "main" | "sub:3" | "bond:<מספר נייר>", slot }
+function fdPick(target, slot) {
+  fdTarget = { target, slot };
+  let inp = document.getElementById("fd-file-any");
+  if (!inp) { inp = document.createElement("input"); inp.type = "file"; inp.id = "fd-file-any"; inp.accept = ".pdf,image/*"; inp.style.display = "none"; inp.onchange = () => formDocPick(inp); document.body.appendChild(inp); }
+  inp.value = ""; inp.click();
+}
 function formDocPick(inp) {
-  const f = inp.files && inp.files[0]; if (!f) return;
-  const allowed = fdAllowed(), miss = fdMissing();
-  // סוג אחד אפשרי (חברה עם סוג אחד, או השטר השני) - משויך ישר; אחרת בוחרים
-  const slots = allowed.length === 1 ? allowed : formDocs.length && miss.length === 1 ? miss : null;
-  formDocs.push({ file: f, slots }); formDirty = true; formDocPaint();
+  const f = inp.files && inp.files[0], t = fdTarget; if (!f || !t) return;
+  const doc = { file: f, slots: FD_SLOTS[t.slot] }; formDirty = true;
+  if (t.target === "main") {
+    formDocs.push(doc);
+    const sel = document.getElementById("f-visibility");          // "פרטי / כללי" שעוד לא נבחר: לפי השטר (פרטי / משותף = "יש גם פרטי")
+    if (sel && sel.value === "?" && doc.slots.includes("private")) sel.value = "פרטי";
+    formDocPaint();
+  } else if (t.target.startsWith("sub:")) { const x = newSubs[+t.target.slice(4)]; if (x) x.docs.push(doc); subsRepaint(); }
+  else if (t.target.startsWith("bond:")) { const x = formBonds.rows.find(r => String(r.id) === t.target.slice(5)); if (x) x.docs.push(doc); subsRepaint(); }
 }
 function formDocClear(i) { formDocs.splice(i, 1); formDocPaint(); }
-function formDocSlot(v) {
-  const d = formDocs[formDocs.length - 1]; if (!d) return;
-  d.slots = FD_SLOTS[v]; d.need = false; formDirty = true;
-  const sel = document.getElementById("f-visibility");          // "פרטי / כללי" שעוד לא נבחר: "יש גם פרטי" (השלוש מוצגות רק לחברה עם פרטי וכללי)
-  if (sel && sel.value === "?") sel.value = "פרטי";
-  formDocPaint();
+function formDocVis() { formDocPaint(); }          // שינוי "פרטי / כללי": הכפתורים מתעדכנים (שטר שלא מתאים - נחסם בשמירה)
+
+// הת"ע מיוחד לאג"ח (בהוספת עסק): רשימת האג"ח של החברה נטענת אוטומטית לפי הח.פ. ליד כל אג"ח: הוספה לרשימת האג"ח
+// (פרטי / כללי / שתיהן - נשמר ב"אג"ח מסוימים", approved_bonds) והעלאת שטר (פרטי / כללי / משותף), שמשויך לאג"ח ומופיע אחר כך כתת-שורה.
+let formBonds = { chp: "", loading: false, rows: [], err: "" };          // rows: [{ id, name, symbol, scope: "" | private | general | both, docs }]
+async function formBondsLoad(chp) {
+  chp = String(chp || "").trim();
+  if (!chp || formBonds.chp === chp) return;
+  formBonds = { chp, loading: true, rows: [], err: "" }; subsRepaint();
+  const norm = x => String(x || "").replace(/^0+/, "");
+  let rows = [];
+  try {
+    const snap = await fetch("/data/bonds_list/maya_securities.json").then(r => r.ok ? r.json() : null).catch(() => null);
+    rows = ((snap && snap.companies) ? (snap.companies[norm(chp)] || snap.companies[chp] || []) : []).map(m => ({ id: Number(m.security_id), name: m.name || "", symbol: m.symbol || "" }));
+    if (!rows.length) {          // חברה שעוד לא בקובץ: האג"ח הסחירות שלה בזמן אמת מהבורסה
+      const live = await apiFetch("/company-bonds?chp=" + encodeURIComponent(chp)).catch(() => null);
+      if (live && live.ok) rows = (live.rows || []).map(m => ({ id: Number(m.security_id), name: m.name || "", symbol: m.symbol || "" }));
+    }
+  } catch (e) { formBonds.err = e.message; }
+  if (formBonds.chp !== chp) return;          // הוקלד ח.פ. אחר בינתיים
+  formBonds.rows = rows.filter(r => r.id).map(r => ({ ...r, scope: "", docs: [] }));
+  formBonds.loading = false; subsRepaint();
 }
-// שינוי "פרטי / כללי" בטופס: שטר שכבר נבחר בחברה עם סוג אחד - לסוג הזה, והכפתורים מתעדכנים
-function formDocVis() {
-  const allowed = fdAllowed();
-  if (allowed.length === 1) formDocs = formDocs.slice(0, 1).map(d => ({ ...d, slots: allowed }));
-  formDocPaint();
+const bondShort = r => (window.PD && PD.bondLabel ? PD.bondLabel({ name: r.name, symbol: r.symbol }) : "") || r.name;
+function formBondScope(id, scope) {
+  const r = formBonds.rows.find(x => x.id === id); if (!r) return;
+  r.scope = r.scope === scope ? "" : scope; formDirty = true;
+  const ag = document.getElementById("f-agch");          // הוספת אג"ח לרשימה = אישור "אג"ח מסוימים" (אם עוד לא נבחר אישור אחר)
+  if (r.scope && ag && (ag.value === "" || ag.value === "לא")) { ag.value = BOND_PICK; const bb = document.getElementById("bp-open-btn"); if (bb) bb.style.display = ""; }
+  subsRepaint();
 }
+function formBondsHtml() {
+  const chp = (document.getElementById("chp")?.value || editBiz?.chp_number || "").trim();
+  let body;
+  if (!chp) body = `<div class="fb-note">רשימת האג"ח של החברה תופיע כאן אחרי הזנת הח.פ.</div>`;
+  else if (formBonds.loading || formBonds.chp !== chp) body = `<div class="fb-note"><span class="spin"></span> טוען את האג"ח של החברה…</div>`;
+  else if (!formBonds.rows.length) body = `<div class="fb-note">לא נמצאו אג"ח סחירות לחברה.</div>`;
+  else body = formBonds.rows.map(r => {
+    const sc = (v, l) => `<button type="button" class="sc-b ${r.scope === v ? "on" : ""}" onclick="formBondScope(${r.id},'${v}')">${l}</button>`;
+    const btns = fdBtnsHtml(["private", "general"], r.docs, "bond:" + r.id);
+    return `<div class="fb-row"><div class="fb-name"><b>${escHtml(bondShort(r))}</b> <span class="fb-note">${escHtml(r.name)} · נייר ${r.id}</span></div>
+      <div class="fb-line"><span class="fb-lbl">הוספה לרשימה:</span><span class="sc-btns">${sc("private", "פרטי")}${sc("general", "כללי")}${sc("both", "שתיהן")}</span></div>
+      ${fdFilesHtml(r.docs, `formBondDocClear.bind(null,${r.id})`)}
+      ${btns ? `<div class="fb-line"><span class="fb-lbl">העלאת הת"ע:</span><span class="fd-btns sm">${btns}</span></div>` : ""}</div>`;
+  }).join("");
+  return `<div class="fb-card"><div class="fb-title">הת"ע מיוחד לאג"ח <span class="fb-note">(מופיע אחר כך כתת-שורה של האג"ח)</span></div>${body}</div>`;
+}
+function formBondDocClear(id, i) { const r = formBonds.rows.find(x => x.id === id); if (r) r.docs.splice(i, 1); subsRepaint(); }
+function formSubDocClear(si, i) { const x = newSubs[si]; if (x) x.docs.splice(i, 1); subsRepaint(); }
 function formSubsHtml() {
   const b = editBiz || {};
   if (b.id) {
@@ -3417,15 +3500,19 @@ function formSubsHtml() {
     if (isSub) return `<div style="font-size:13px;color:var(--muted)">זו תת-שורה. תתי-שורות מוסיפים בחברה הראשית.</div>`;
     return subAddWidget(b.id, true);
   }
-  return `<div class="sub-add-list">${newSubs.map((x, i) => `<div>↳ ${escHtml(x.name)} <span style="color:var(--muted);font-size:12px">(${subVisLabel(x.vis)}, תיווסף עם העסק)</span> <button type="button" class="sub-add-x" onclick="newSubs.splice(${i},1);subsRepaint()">הסרה</button></div>`).join("")}</div>
+  const docsOk = !(window.PD && PD.hideTabs && PD.hideTabs());          // העלאת שטרות: כמו "שטרות היתר עיסקא" למעלה
+  const right = `<div class="sub-add-list">${newSubs.map((x, i) => { const btns = docsOk ? fdBtnsHtml(fdAllowedFor(x.vis), x.docs, "sub:" + i) : "";
+      return `<div class="ns-sub">↳ <b>${escHtml(x.name)}</b> <span style="color:var(--muted);font-size:12px">(${subVisLabel(x.vis)}, תיווסף עם העסק)</span> <button type="button" class="sub-add-x" onclick="newSubs.splice(${i},1);subsRepaint()">הסרה</button>
+        ${fdFilesHtml(x.docs, `formSubDocClear.bind(null,${i})`)}${btns ? `<div class="fb-line"><span class="fb-lbl">העלאת הת"ע:</span><span class="fd-btns sm">${btns}</span></div>` : ""}</div>`; }).join("")}</div>
     <span class="sub-add-form"><input type="text" id="new-sub-name" placeholder="פירוט (למשל: מסלול הלכה)" onkeydown="if(event.key==='Enter'){event.preventDefault();newSubAdd()}"><select id="new-sub-vis">${SUB_VIS_OPTS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select><button type="button" onclick="newSubAdd()">+ הוספת תת-שורה</button></span>`;
+  return `<div class="subs-2col"><div>${right}</div><div>${formBondsHtml()}</div></div>`;
 }
 function subsRepaint() { const el = document.getElementById("subs-box"); if (el) el.innerHTML = formSubsHtml(); }
 function newSubAdd() {
   const n = document.getElementById("new-sub-name"), name = String(n && n.value || "").replace(/\s+/g, " ").trim(), vis = (document.getElementById("new-sub-vis") || {}).value || "";
   if (!name) { if (n) n.focus(); return; }
   if (newSubs.some(x => subNormName(x.name) === subNormName(name))) { alert("כבר יש תת-שורה בשם הזה"); return; }
-  newSubs.push({ name, vis }); formDirty = true; subsRepaint(); const n2 = document.getElementById("new-sub-name"); if (n2) n2.focus();
+  newSubs.push({ name, vis, docs: [] }); formDirty = true; subsRepaint(); const n2 = document.getElementById("new-sub-name"); if (n2) n2.focus();
 }
 
 function handleUnauth() {

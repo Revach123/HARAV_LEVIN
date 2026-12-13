@@ -149,7 +149,7 @@ class D1:
         return res["result"]
 
 
-OPTIONAL_COLS = ("registry_status", "has_agch_any", "permits_category")   # עמודות שנוספו במיגרציות (0002 / 0022 / 0019)
+OPTIONAL_COLS = ("registry_status", "has_agch_any", "permits_category", "notes_scope")   # עמודות שנוספו במיגרציות (0002 / 0022 / 0019)
 
 
 def load_businesses(d1):
@@ -357,6 +357,24 @@ def is_association(b):
                 or re.search(r"\(\s*ע[\"״']?ר\s*\)", name) or "עמותה" in str(b.get("notes") or ""))
 
 
+ASSOC_NOTE = 'עמותה - לא חברה בע"מ'
+
+
+def with_assoc_note(b):
+    """כמו withAssocNote ב-functions/api/_shared/assoc-pcat.js: לכל עמותה הערה "עמותה - לא חברה בע"מ" (ברשימת החברות).
+    עמותה שכבר יש לה הערה עם "עמותה" - בלי שינוי. כמה הערות: notes מופרד בשורה חדשה, notes_scope בפסיק. -> (notes, notes_scope) או None"""
+    n, s = str(b.get("notes") or ""), str(b.get("notes_scope") or "")
+    if "עמותה" in n or not is_association({**b, "notes": n}):
+        return None
+    if not n.strip():
+        return ASSOC_NOTE, "companies"
+    if "notes_scope" not in b:          # בלי העמודה אי אפשר לשמור כמה הערות - לא נוגעים בהערה קיימת
+        return None
+    parts = n.split("\n")
+    scs = s.split(",") if ("," in s or "\n" in n) else [s]
+    return n + "\n" + ASSOC_NOTE, ",".join([(scs[i].strip() if i < len(scs) else "") or "companies" for i in range(len(parts))] + ["companies"])
+
+
 def with_assoc_pcat(value, b):
     """כמו withAssocPcat ב-functions/api/_shared/assoc-pcat.js: "חנויות ומוסדות" -> "עסקים"; עמותה בלי קטגוריה
     שנבחרה (ריק / "שונות") -> "עמותות". קטגוריה שנבחרה ידנית לא נדרסת."""
@@ -380,6 +398,9 @@ def is_liquidated(status):
 def compute_changes(businesses, registry, bond_ids, any_extra=frozenset(), maya=None):
     changes = []
     maya_chp, maya_nochp, _, maya_shorts = maya or ({}, {}, {}, set())
+    by_chp = {}
+    for b in businesses:
+        by_chp.setdefault(str(b.get("chp_number") or "").strip(), []).append(b)
     for b in businesses:
         key = numeric_chp(b.get("chp_number"))
         info = registry.get(key) if key else None
@@ -425,7 +446,23 @@ def compute_changes(businesses, registry, bond_ids, any_extra=frozenset(), maya=
             if pc != (b.get("permits_category") or ""):
                 changes.append({"id": b["id"], "chp": b["chp_number"], "field": "permits_category",
                                 "old": b.get("permits_category"), "new": pc})
+        # הערה "עמותה - לא חברה בע"מ" לכל עמותה - רק בשורה הראשית (לא בתת-שורה עם אותו ח.פ.)
+        an = with_assoc_note(b) if is_main_row(b, by_chp) else None
+        if an:
+            changes.append({"id": b["id"], "chp": b["chp_number"], "field": "notes", "old": b.get("notes"), "new": an[0]})
+            if "notes_scope" in b:
+                changes.append({"id": b["id"], "chp": b["chp_number"], "field": "notes_scope", "old": b.get("notes_scope"), "new": an[1]})
     return changes
+
+
+def is_main_row(b, by_chp):
+    """השורה הראשית של החברה: היחידה עם הח.פ., או זו ששם ההיתר שלה ריק / זהה לשם ברשם (תת-שורה = שם היתר אחר)."""
+    rows = by_chp.get(str(b.get("chp_number") or "").strip(), [b])
+    if len(rows) == 1:
+        return True
+    same = lambda x: not (x.get("permit_name") or "").strip() or (x.get("permit_name") or "").strip() == (x.get("registrar_name") or "").strip()
+    mains = [x for x in rows if same(x)]
+    return len(mains) == 1 and mains[0] is b
 
 
 def build_update_sql(changes):
@@ -551,7 +588,7 @@ def main(apply=False, scope="all"):
         "failed_batches": failed_batches, "datawise_rows": dw_rows, "datawise_date": dw_date,
         "bond_companies": None if bond_ids is None else len(bond_ids),
         "changes": {f: sum(1 for c in changes if c["field"] == f)
-                    for f in ("registrar_name", "biz_type", "tase_has_agch", "registry_status", "has_agch_any", "permits_category")},
+                    for f in ("registrar_name", "biz_type", "tase_has_agch", "registry_status", "has_agch_any", "permits_category", "notes")},
         "fills_of_empty": {f: sum(1 for c in changes if c["field"] == f and not (c["old"] or "").strip())
                            for f in ("registrar_name", "biz_type", "tase_has_agch", "registry_status", "has_agch_any", "permits_category")},
         "registry_status_counts": status_counts,
@@ -583,7 +620,7 @@ def main(apply=False, scope="all"):
         mode = "applied"
         # אימות קריאה-חוזרת: כל ערך חדש נמצא ב-D1
         status_col = "".join(f", {c}" for c in OPTIONAL_COLS if any(c in b for b in businesses))
-        after = {r["id"]: r for r in d1.query(f"SELECT id, registrar_name, biz_type, tase_has_agch{status_col} FROM businesses")[0]["results"]}
+        after = {r["id"]: r for r in d1.query(f"SELECT id, registrar_name, biz_type, tase_has_agch, notes{status_col} FROM businesses")[0]["results"]}
         bad = [c for c in changes if (after.get(c["id"], {}).get(c["field"]) or "") != (c["new"] or "")]
         summary["readback_mismatches"] = len(bad)
         if bad:
