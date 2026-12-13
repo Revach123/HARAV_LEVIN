@@ -18,6 +18,8 @@ const KNOWN = [NOTES_WEAK, NOTES_CONTRACT, NOTES_GOYIM_SINGLE, NOTES_GOYIM_MAJOR
 
 // true = יש ריעותא / בעיה בהיתר העסקה (לפי ההערה ואישור האג"ח)
 export function hasPermitFlaw(notes, agch) {
+  const parts = String(notes || "").split("\n");          // כמה הערות לעסק (מופרדות בשורה חדשה): ריעותא אם באחת מהן
+  if (parts.length > 1) return parts.some(p => p.trim() && hasPermitFlaw(p, agch));
   const n = String(notes || "").replace(/\u00a0/g, " ").trim();
   if (!n) return false;
   if (NOTES_DISQUALIFY.has(n)) return true;

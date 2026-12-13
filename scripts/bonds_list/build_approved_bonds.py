@@ -98,8 +98,18 @@ def chp_norm(v):
         return s
 
 
+def notes_parts(notes_raw, scope=""):
+    """כמה הערות לעסק (חלון "עריכת הערות לעסק זה" בדף הניהול): notes מופרד בשורה חדשה, notes_scope מופרד בפסיק באותו סדר.
+    הערה אחת: [(ההערה, scope)]."""
+    n, s = str(notes_raw or ""), str(scope or "")
+    if "\n" not in n and "," not in s:
+        return [(n, s.strip())] if n.strip() else []
+    scs = s.split(",")
+    return [(t, (scs[i] if i < len(scs) else "").strip()) for i, t in enumerate(n.split("\n")) if t.strip()]
+
+
 def is_goyim(notes_raw):
-    return (notes_raw or "").strip().replace("\xa0", " ") in NOTES_GOYIM
+    return any(t.strip().replace("\xa0", " ") in NOTES_GOYIM for t, _ in notes_parts(notes_raw))
 
 
 def _clean(text):
@@ -137,8 +147,12 @@ def bond_scope(agch, visibility):
 def bond_note(notes_raw, scope=""):
     """הערת החברה לתצוגה ברשימת האג"ח. ברירת המחדל: ההערות מוצגות רק ברשימת החברות (חוץ מ"בעלות גוי" ו"בפירוק", שנשארות תמיד).
     בדף הניהול אפשר לבחור לכל חברה היכן ההערה מוצגת (notes_scope): 'bonds' / 'both' = גם ברשימת האג"ח; ריק / 'companies' = רק בחברות."""
-    n = _clean(notes_raw)
-    return n if (n and (scope or "").strip() in ("bonds", "both") and not is_goyim(n)) else ""
+    out = []
+    for t, sc in notes_parts(notes_raw, scope):          # כמה הערות: כל אחת לפי הבחירה שלה
+        n = _clean(t)
+        if n and sc in ("bonds", "both") and not is_goyim(n):
+            out.append(n)
+    return "; ".join(out)
 
 
 def fmt_interest(v):

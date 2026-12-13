@@ -978,6 +978,8 @@
   .sc-b { font-family:inherit; font-size:12px; color:var(--text); background:#fff; border:1px solid var(--border); border-radius:5px; padding:4px 10px; cursor:pointer; white-space:nowrap; }
   .sc-b.on { border-color:var(--accent); background:var(--accent-bg); color:var(--accent-dark); font-weight:700; }
   .sc-btns.need .sc-b { border-color:var(--red); }
+  .note-ed { display:block; font-family:inherit; font-size:11px; line-height:1.2; color:var(--accent-dark); background:none; border:0; padding:2px 0 0; margin:0; cursor:pointer; white-space:nowrap; }
+  .note-ed:hover { text-decoration:underline; }
   .fd-box { border:1px dashed var(--border); border-radius:8px; padding:10px 12px; background:var(--bg); }
   .fd-up { font-family:inherit; font-size:14px; padding:8px 14px; border:1px solid var(--accent); color:var(--accent-dark); background:#fff; border-radius:7px; cursor:pointer; font-weight:600; }
   .fd-file { display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:14px; }
@@ -1372,6 +1374,7 @@ function renderAdminTable() {
         </tbody>
       </table>
       <div id="adm-more">${admMoreHtml()}</div>
+      ${notesDatalist("notes-dl")}
     </div>`;
 }
 
@@ -1414,15 +1417,16 @@ function admRowsHtml(items, grp0) {
                   <span class="k">סוג עסק</span><span class="v">${escHtml(b.biz_type)||"—"}${b.registry_status && !/^פעיל/.test(b.registry_status) ? ` <span style="${/^(מחוסל|חיסול|מחוק|נגרע)/.test(b.registry_status)?"color:var(--red);font-weight:500;":/^בפרוק/.test(b.registry_status)?"color:#b85c00;font-weight:500;":"color:var(--muted);"}">(${escHtml(b.registry_status)})</span>` : ""}</span>
                   <span class="k">קטגוריה</span><span class="v">${catSelectHtml(b)}</span></div></td>
                 <td style="font-size:12px;">${escHtml(b.region)||"—"}</td>
-                <td>
-                  <input type="text" value="${escHtml(b.notes ?? "")}" placeholder="הערה"
+                <td>${isMultiNotes(b) ? notesSummaryHtml(b) : `
+                  <input type="text" value="${escHtml(b.notes ?? "")}" placeholder="הערה" list="notes-dl" autocomplete="off" title="בחר מהרשימה או הקלד הערה חדשה"
                     onchange="noteInline('${b.id}', this.value)"
                     style="width:100%;box-sizing:border-box;padding:4px 6px;border:1px solid var(--border);border-radius:5px;font-size:12px;background:var(--bg);color:var(--text);">
                   <div style="margin-top:4px;">${(() => {
                   if (!(b.notes || "").trim()) return "";                              // בלי הערה - אין מה לבחור
                   const sc = b.notes_scope || ((b0.notes || "").trim() ? "companies" : "");   // הערה ישנה בלי בחירה = חברות
                   const bt = (v, l) => `<button type="button" class="sc-b ${sc===v?"on":""}" onclick="noteScopeChange('${b.id}','${v}')">${l}</button>`;
-                  return `<span class="sc-btns ${sc?"":"need"}" title="באיזו רשימה מוצגת ההערה">${bt("companies","חברות")}${bt("bonds","אג\"ח")}${bt("both","שתיהן")}</span>`; })()}</div>
+                  return `<span class="sc-btns ${sc?"":"need"}" title="באיזו רשימה מוצגת ההערה">${bt("companies","חברות")}${bt("bonds","אג\"ח")}${bt("both","שתיהן")}</span>`; })()}</div>`}
+                  <button type="button" class="note-ed" onclick="openNotesEditor('${b.id}')">✏️ עריכת הערות לעסק זה</button>
                 </td>
                 <td style="text-align:center;">
                   <select onchange="visChange('${b.id}', this)"
@@ -1599,25 +1603,7 @@ function renderForm() {
         </div>
       </div>
 
-      <div class="field">
-        <label>הערות</label>
-        <input type="text" id="f-notes" value="${escHtml(b.notes||"")}" oninput="document.getElementById('f-notes-scope-wrap').style.display = this.value.trim() ? '' : 'none'"
-          placeholder='בחר מהרשימה או הקלד הערה חדשה'
-          list="notes-list" autocomplete="off">
-        <datalist id="notes-list">
-          ${[...new Set(businesses.map(b=>b.notes).filter(Boolean))]
-            .sort((a,c)=>a.localeCompare(c,"he"))
-            .map(n=>`<option value="${escHtml(n)}">`)
-            .join("")}
-        </datalist>
-      </div>
-
-      <div class="field" id="f-notes-scope-wrap" style="${(b.notes||"").trim() ? "" : "display:none;"}">
-        <label>היכן להציג את ההערה <span style="color:var(--red)">*</span></label>
-        ${(() => { const sc = b.notes_scope || ((b.notes||"").trim() ? "companies" : "");   // הערה קיימת בלי בחירה = מוצגת בחברות
-          return `<input type="hidden" id="f-notes-scope" value="${sc}">
-        <div class="sc-btns" id="f-notes-scope-btns">${[["companies","רק ברשימת החברות"],["bonds","רק ברשימת האג\"ח"],["both","בשתי הרשימות (חברות ואג\"ח)"]].map(([v,l]) => `<button type="button" class="sc-b ${sc===v?"on":""}" onclick="formScopePick('${v}')">${l}</button>`).join("")}</div>`; })()}
-      </div>
+      <div id="f-notes-area">${formNotesHtml(b)}</div>
 
       <div class="field" id="subs-field" style="${noChp ? "display:none;" : ""}">
         <label>תתי-שורות <span style="color:var(--light);font-weight:400">(רישום נוסף לאותה חברה, למשל "מסלול הלכה"; מופיע ברשימות מתחת לחברה)</span></label>
@@ -2087,7 +2073,8 @@ function gsCard(rec, kind, tokens) {
   const title = kind === "biz" ? displayName(rec) : (rec.security_name || "");
   const rows = Object.keys(labels).filter(k => rec[k] !== undefined && rec[k] !== null && String(rec[k]).trim() !== "").map(k => {
     let v = rec[k];
-    if (k === "notes_scope") v = GS_SCOPE[v] ?? v;
+    if (k === "notes_scope") v = String(v).split(",").map(x => GS_SCOPE[x] ?? x).join(" | ");
+    if (k === "notes") v = String(v).split("\n").join(" | ");
     return `<dt>${escHtml(k === "chp_number" ? chpLbl(rec.chp_number, rec.biz_type) : labels[k])}</dt><dd>${gsHighlight(v, tokens)}</dd>`;
   }).join("");
   const btn = kind === "biz" ? `<button class="sbtn" onclick="openForm('${rec.id}')">✏️ עריכה</button>`
@@ -2329,6 +2316,40 @@ function updatePermitGate() {          // שאר הטופס נפתח רק אחר
   if (hf) { const heb = document.getElementById("f-heb"); const rv = (document.getElementById("f-reg")?.value || "").trim(); hf.style.display = (isEngName(v) || isEngName(rv)) ? "" : "none"; }
   const hint = document.getElementById("permit-hint"); if (hint) hint.style.color = (permitMode === "other" && v.length < 4 && v.length > 0) ? "var(--red)" : "var(--light)";
   updateSimilar();
+}
+// הערות בטופס העסק: הערה אחת - שדה + "היכן להציג"; כמה הערות - רשימה, והעריכה בחלון "עריכת הערות לעסק זה"
+function formNotesHtml(b) {
+  const edBtn = `<button type="button" class="btn-ghost" style="margin-top:6px;padding:3px 10px;font-size:12px;" onclick="openNotesEditor()">✏️ עריכת הערות לעסק זה${isMultiNotes(b) ? "" : " (אפשר כמה הערות)"}</button>`;
+  if (isMultiNotes(b)) {
+    const lbl = s => (NOTE_SCOPES.find(x => x[0] === s) || [, "?"])[1];
+    return `<div class="field"><label>הערות</label><input type="hidden" id="f-notes-multi">
+      <ul style="margin:0;padding-inline-start:18px;font-size:13px;line-height:1.7;">${notesList(b.notes, b.notes_scope).map(x => `<li>${escHtml(x.text)} <span style="color:var(--muted);font-size:12px">(${lbl(x.scope)})</span></li>`).join("")}</ul>
+      ${edBtn}</div>`;
+  }
+  const sc = b.notes_scope || ((b.notes || "").trim() ? "companies" : "");   // הערה קיימת בלי בחירה = מוצגת בחברות
+  return `<div class="field">
+        <label>הערות</label>
+        <input type="text" id="f-notes" value="${escHtml(b.notes || "")}" oninput="document.getElementById('f-notes-scope-wrap').style.display = this.value.trim() ? '' : 'none'"
+          placeholder='בחר מהרשימה או הקלד הערה חדשה'
+          list="notes-list" autocomplete="off">
+        ${notesDatalist("notes-list")}
+        ${edBtn}
+      </div>
+
+      <div class="field" id="f-notes-scope-wrap" style="${(b.notes || "").trim() ? "" : "display:none;"}">
+        <label>היכן להציג את ההערה <span style="color:var(--red)">*</span></label>
+        <input type="hidden" id="f-notes-scope" value="${sc}">
+        <div class="sc-btns" id="f-notes-scope-btns">${[["companies","רק ברשימת החברות"],["bonds","רק ברשימת האג\"ח"],["both","בשתי הרשימות (חברות ואג\"ח)"]].map(([v,l]) => `<button type="button" class="sc-b ${sc===v?"on":""}" onclick="formScopePick('${v}')">${l}</button>`).join("")}</div>
+      </div>`;
+}
+function formNotesValue() {          // ההערות שבטופס, בפורמט השמירה (notes / notes_scope)
+  if (document.getElementById("f-notes-multi")) return { notes: editBiz?.notes || "", notes_scope: editBiz?.notes_scope || "" };
+  const n = (document.getElementById("f-notes")?.value || "").trim();
+  return { notes: n, notes_scope: n ? (document.getElementById("f-notes-scope")?.value || "").trim() : "" };
+}
+function formNotesSet(p) {
+  editBiz = { ...(editBiz || {}), ...p }; formDirty = true;
+  const a = document.getElementById("f-notes-area"); if (a) a.innerHTML = formNotesHtml(editBiz);
 }
 function formScopePick(v) {            // "היכן להציג את ההערה" בטופס: כפתורי בחירה
   const h = document.getElementById("f-notes-scope"); if (h) h.value = v;
@@ -2789,6 +2810,90 @@ async function noteInline(id, raw) {
   if ((biz.notes || "").trim()) { delete pendingNotes[id]; await inlineUpdateMany(id, { notes: v, notes_scope: "companies" }); render(); return; }   // הערה ישנה בלי בחירה = חברות
   pendingNotes[id] = v; showStatus("בחר היכן להציג את ההערה"); render();     // הערה חדשה: חובה לבחור
 }
+// כמה הערות לעסק אחד (חלון "עריכת הערות לעסק זה"): notes = ההערות מופרדות בשורה חדשה, notes_scope = היכן להציג כל אחת,
+// מופרד בפסיק ובאותו סדר (למשל "companies,both"). הערה אחת נשמרת כמו תמיד: notes = ההערה, notes_scope = companies / bonds / both.
+const NOTE_SCOPES = [["companies", "חברות"], ["bonds", "אג\"ח"], ["both", "שתיהן"]];
+function notesList(n, s) {
+  n = String(n || ""); s = String(s || "");
+  if (!n.trim()) return [];
+  if (!s.includes(",") && !n.includes("\n")) return [{ text: n.trim(), scope: s.trim() }];
+  const sc = s.split(",").map(x => x.trim());
+  return n.split("\n").map((t, i) => ({ text: t.trim(), scope: sc[i] || "" })).filter(x => x.text);
+}
+function notesPack(list) {
+  const l = list.map(x => ({ text: String(x.text || "").replace(/\s*[\r\n]+\s*/g, " ").trim(), scope: x.scope || "" })).filter(x => x.text);
+  if (!l.length) return { notes: "", notes_scope: "" };
+  if (l.length === 1) return { notes: l[0].text, notes_scope: l[0].scope };
+  return { notes: l.map(x => x.text).join("\n"), notes_scope: l.map(x => x.scope).join(",") };
+}
+const isMultiNotes = b => notesList(b.notes, b.notes_scope).length > 1;
+function allNoteTexts() {          // כל ההערות הקיימות (כל הערה בנפרד), לבחירה מהרשימה
+  return [...new Set(businesses.flatMap(b => notesList(b.notes, b.notes_scope).map(x => x.text)))].sort((a, c) => a.localeCompare(c, "he"));
+}
+const notesDatalist = id => `<datalist id="${id}">${allNoteTexts().map(n => `<option value="${escHtml(n)}">`).join("")}</datalist>`;
+function notesSummaryHtml(b) {          // כמה הערות: שורה אחת מקוצרת (המלא בריחוף), כדי לא להגדיל את גובה השורה
+  const l = notesList(b.notes, b.notes_scope), lbl = s => (NOTE_SCOPES.find(x => x[0] === s) || [, "?"])[1];
+  const full = l.map(x => `${x.text} (${lbl(x.scope)})`).join("\n");
+  return `<div title="${escHtml(full)}" style="white-space:normal;font-size:12px;line-height:1.35;max-height:2.7em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;">${l.map(x => `${escHtml(x.text)} <span style="color:var(--muted);font-size:11px">(${lbl(x.scope)})</span>`).join(" · ")}</div>`;
+}
+
+// חלון עריכת הערות: שורה לכל הערה (בחירה מהרשימה או הקלדה חדשה) + היכן להציג אותה.
+// מטבלת העדכון: נשמר מיד. מתוך טופס העסק: מעדכן את הטופס, ונשמר עם "שמור שינויים" / "הוסף עסק".
+let notesEd = null;
+function openNotesEditor(id) {
+  let cur;
+  if (id) { const biz = businesses.find(b => b.id === id); if (!biz) return; cur = pendingNotes[id] !== undefined ? { notes: pendingNotes[id], notes_scope: "" } : biz; }
+  else cur = formNotesValue();
+  const rows = notesList(cur.notes, cur.notes_scope);
+  notesEd = { id, rows: rows.length ? rows : [{ text: "", scope: "" }], err: "" };
+  notesEdRender(true);
+}
+function notesEdRender(focusLast) {
+  let m = document.getElementById("notes-modal");
+  if (!notesEd) { m?.remove(); return; }
+  if (!m) { m = document.createElement("div"); m.id = "notes-modal"; document.body.appendChild(m); }
+  const biz = notesEd.id ? businesses.find(b => b.id === notesEd.id) : null;
+  const name = biz ? displayName(biz) : (document.getElementById("f-permit")?.value || document.getElementById("f-reg")?.value || "").trim();
+  m.innerHTML = `
+    <div class="modal-overlay" style="z-index:100001" onclick="if(event.target===this) closeNotesEditor()">
+      <div class="modal-box" style="max-width:620px;padding:1.4rem 1.5rem;">
+        <div class="modal-title">עריכת הערות לעסק זה</div>
+        ${name ? `<div class="modal-biz-name" style="margin:.5rem 0 .9rem">${escHtml(name)}</div>` : ""}
+        ${notesDatalist("notes-ed-dl")}
+        <div id="notes-ed-rows" style="display:flex;flex-direction:column;gap:8px;">
+          ${notesEd.rows.map((r, i) => `
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;border:1px solid var(--border);border-radius:8px;padding:7px 8px;background:var(--bg);">
+            <input type="text" list="notes-ed-dl" autocomplete="off" value="${escHtml(r.text)}" placeholder="בחר מהרשימה או הקלד הערה חדשה"
+              oninput="notesEd.rows[${i}].text=this.value;this.nextElementSibling.classList.toggle('need',!!this.value.trim()&&!notesEd.rows[${i}].scope)"
+              style="flex:1 1 230px;min-width:0;padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:13px;background:#fff;color:var(--text);">
+            <span class="sc-btns ${r.text.trim() && !r.scope ? "need" : ""}" title="היכן להציג את ההערה">${NOTE_SCOPES.map(([v, l]) =>
+              `<button type="button" class="sc-b ${r.scope === v ? "on" : ""}" onclick="notesEd.rows[${i}].scope='${v}';notesEdRender()">${l}</button>`).join("")}</span>
+            <button type="button" class="btn-ghost" style="padding:3px 8px;font-size:12px;" title="מחיקת ההערה" onclick="notesEd.rows.splice(${i},1);notesEdRender()">✕</button>
+          </div>`).join("")}
+        </div>
+        <button type="button" class="btn-ghost" style="margin-top:10px;font-size:13px;" onclick="notesEd.rows.push({text:'',scope:''});notesEdRender(true)">➕ הוספת הערה</button>
+        <p class="error-msg" style="margin-top:8px">${escHtml(notesEd.err || "")}</p>
+        <div class="modal-actions">
+          <button class="cancel" onclick="closeNotesEditor()">ביטול</button>
+          <button class="btn-primary" style="flex:1;margin:0" onclick="saveNotesEditor()">שמירת ההערות</button>
+        </div>
+      </div>
+    </div>`;
+  if (focusLast) setTimeout(() => { const ins = m.querySelectorAll("#notes-ed-rows input"); const last = ins[ins.length - 1]; if (last && !last.value) last.focus(); }, 40);
+}
+function closeNotesEditor() { notesEd = null; notesEdRender(); }
+async function saveNotesEditor() {
+  if (!notesEd) return;
+  const rows = notesEd.rows.filter(r => String(r.text || "").trim());
+  if (rows.some(r => !r.scope)) { notesEd.err = "יש לבחור לכל הערה היכן להציג אותה (חברות / אג\"ח / שתיהן)"; notesEdRender(); return; }
+  const packed = notesPack(rows), id = notesEd.id;
+  closeNotesEditor();
+  if (!id) { formNotesSet(packed); return; }
+  const biz = businesses.find(b => b.id === id); if (!biz) return;
+  delete pendingNotes[id];
+  if ((biz.notes || "") !== packed.notes || (biz.notes_scope || "") !== packed.notes_scope) await inlineUpdateMany(id, packed);
+  render();
+}
 async function noteScopeChange(id, scope) {
   if (pendingNotes[id] !== undefined) { const v = pendingNotes[id]; delete pendingNotes[id]; await inlineUpdateMany(id, { notes: v, notes_scope: scope }); }
   else await inlineUpdateMany(id, { notes_scope: scope });
@@ -3011,7 +3116,7 @@ try { changeLog = JSON.parse(sessionStorage.getItem("chglog") || "[]"); chgSeq =
 const saveLog = () => { try { sessionStorage.setItem("chglog", JSON.stringify(changeLog.slice(-200))); } catch {} };
 const CHG_LABELS = { permit_name: "שם בהיתר", registrar_name: "שם ברשם", chp_number: "ח.פ.", category: "קטגוריה", permits_category: "קטגוריה לרשימת השטרות", region: "אזור", notes: "הערה", notes_scope: "היכן להציג הערה", visibility: "פרטי/כללי", agch_approved: "אישור אג\"ח", biz_type: "סוג עסק" };
 const CHG_SCOPE = { companies: "חברות", bonds: "אג\"ח", both: "שתיהן" };
-const chgVal = (f, v) => v === undefined || v === null || v === "" ? (f === "visibility" ? "רק כללי" : "ריק") : f === "notes_scope" ? (CHG_SCOPE[v] || v) : f === "visibility" && v === "פרטי" ? "יש גם פרטי" : v;
+const chgVal = (f, v) => v === undefined || v === null || v === "" ? (f === "visibility" ? "רק כללי" : "ריק") : f === "notes_scope" ? String(v).split(",").map(x => CHG_SCOPE[x] || x).join(" | ") : f === "notes" ? String(v).split("\n").join(" | ") : f === "visibility" && v === "פרטי" ? "יש גם פרטי" : v;
 const chgName = b => ((b.permit_name || b.registrar_name || "") + "").trim() || "(ללא שם)";
 function logChange(type, before, after) {
   const e = { n: ++chgSeq, ts: Date.now(), type, id: (after || before).id, name: chgName(after || before), before, after, changes: [], undone: false };
@@ -3205,8 +3310,8 @@ async function doSave() {
     category:       (document.getElementById("f-cat")?.value       || "").trim(),
     permits_category: (document.getElementById("f-pcat")?.value    || "").trim(),
     region:         (document.getElementById("f-region")?.value    || "").trim(),
-    notes:          (document.getElementById("f-notes")?.value     || "").trim(),
-    notes_scope:    (document.getElementById("f-notes")?.value || "").trim() ? (document.getElementById("f-notes-scope")?.value || "").trim() : "",
+    notes:          formNotesValue().notes,          // הערה אחת, או כמה הערות (חלון "עריכת הערות לעסק זה")
+    notes_scope:    formNotesValue().notes_scope,
     biz_type:       (document.getElementById("f-biztype")?.value   || "").trim(),
     visibility:     visVal,
     agch_approved:  (document.getElementById("f-agch")?.value      || "").trim(),
@@ -3591,7 +3696,7 @@ function exportCsv(allRows = false) {
       b.visibility     || "",
       b.agch_approved === "כן" ? "מאושר" : b.agch_approved === "לא" ? "לא מאושר" : b.agch_approved === BOND_PICK ? "אג\"ח מסוימים" : (b.agch_approved || ""),
       b.tase_has_agch  || "",
-      b.notes          || "",
+      (b.notes || "").split("\n").join("; "),
     ].map(csvCell).join(",")),
   ];
 
