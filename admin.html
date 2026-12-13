@@ -2719,6 +2719,8 @@ function bpAddById() {
   const el = document.getElementById("bp-add-id");
   const id = parseInt(el.value, 10);
   if (!Number.isInteger(id) || id <= 0) { showStatus("מספר אג\"ח לא תקין"); return; }
+  // מספר נייר ערך בבורסה (6 ספרות ומעלה, למשל 1250869) - לא מספר סדרה ("2" = אג"ח ב'), שנשמר כאג"ח שלא קיימת ("אג"ח מספר 2")
+  if (id < 100000) { alert('יש להקליד את מספר נייר הערך בבורסה (למשל 1250869), ולא את מספר הסדרה.\nאג"ח של החברה שמופיעות ברשימה - מסמנים ישירות ברשימה.'); return; }
   if (!bpState.rows.some(r => r.id === id)) bpState.rows.push({ id, name: "אג\"ח מספר " + id, symbol: "", inMaya: false, scope: "both", saved: false, added: true });
   renderBondPicker();
 }
