@@ -698,7 +698,7 @@
    "is_tradable": true,
    "first_seen": "2026-12-10",
    "listed_first_seen": "2026-12-10",
-   "midroog_rating": "",
+   "midroog_rating": "A2.il",
    "maalot_rating": "",
    "ytm_gross": "",
    "interest_frequency": ""
@@ -2940,7 +2940,7 @@
    "listed_first_seen": "2026-10-29",
    "midroog_rating": "Baa1.il",
    "maalot_rating": "",
-   "ytm_gross": 5.29,
+   "ytm_gross": 5.28,
    "interest_frequency": 2
   },
   {
@@ -9632,7 +9632,7 @@
    "listed_first_seen": "2026-10-29",
    "midroog_rating": "",
    "maalot_rating": "ilA+",
-   "ytm_gross": 4.36,
+   "ytm_gross": 4.35,
    "interest_frequency": 2
   },
   {
@@ -14420,7 +14420,7 @@
    "listed_first_seen": "2026-10-29",
    "midroog_rating": "",
    "maalot_rating": "ilAA",
-   "ytm_gross": 4.79,
+   "ytm_gross": 4.78,
    "interest_frequency": 2
   },
   {
