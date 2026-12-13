@@ -1471,7 +1471,8 @@ function admRowsHtml(items, grp0) {
                     <option value="רק כללי" ${b.agch_approved==="רק כללי"?"selected":""}>רק כללי</option>
                     <option value="לא" ${b.agch_approved==="לא"?"selected":""}>לא</option>
                     <option value="בחירת אג&quot;ח מסוימים" ${b.agch_approved===BOND_PICK?"selected":""}>אג"ח מסוימים</option>
-                  </select>${b.agch_approved === BOND_PICK ? (() => {
+                  </select>${!b0._isSub && window.PD && PD.openBondsManage && (b.chp_number || "").toString().trim() && (b.tase_has_agch === "יש" || b.has_agch_any === "יש" || b.agch_approved === BOND_PICK || bsubs.length)
+                    ? `<div style="margin-top:4px"><button type="button" class="btn-ghost" style="padding:2px 8px;font-size:12px" onclick="PD.openBondsManage('${b.id}')" title="רק האג&quot;ח של החברה והשטרות שלהן">📄 ניהול שטרות אג"ח</button></div>` : ""}${b.agch_approved === BOND_PICK ? (() => {
                     const sel = (window.PD && PD.apprOf) ? PD.apprOf(b.chp_number) : [];
                     const sc = { private: " (רק פרטי)", general: " (רק כללי)" };
                     return `<div style="margin-top:4px"><button type="button" class="btn-ghost" style="padding:2px 8px;font-size:12px" onclick="openBondPicker('${b.id}')">לבחירת אג"ח</button></div>`

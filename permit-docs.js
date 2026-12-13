@@ -1409,24 +1409,22 @@
   }
   // ───────── שיוך מסמך לאג"ח, מתוך חלון ניהול מסמכי החברה ─────────
   function mgBond(docId) { M.bond = M.bond === docId ? "" : docId; M.bondQ = ""; M.menu = ""; paintMg(); }
-  async function mgBondSearch(docId, q, keep) {
+  async function mgBondSearch(docId, q, keep) {          // רק אג"ח של החברה עצמה (כולל שלא מאושרות)
     if (!keep) M.bondQ = String(q || "");
     const out = $("pd-mgbr-" + docId); if (!out) return;
     const d = S.byId.get(docId), b = bizById(M.biz); if (!d || !b) return;
-    const rows = await bondList(), have = new Set((d.bonds || []).map(x => x.id)), qq = String(q || "").trim().toLowerCase();
-    const own = r => digitsOf(r.chp) && digitsOf(r.chp) === digitsOf(b.chp_number);
-    let list = rows.filter(r => !have.has(r.id));
-    list = qq ? list.filter(r => [r.name, r.symbol, r.id, r.company].some(v => String(v).toLowerCase().includes(qq))) : list.filter(own);
-    list.sort((x, y) => (own(y) ? 1 : 0) - (own(x) ? 1 : 0) || String(x.name).localeCompare(String(y.name), "he"));
-    out.innerHTML = list.slice(0, 40).map(r => { const tk = bondOwners(r.id, docId).length;
-      return `<button class="pd-pick" onclick="PD._mgBondAdd('${docId}','${E(r.id)}')">${E(r.name)} <span class="pd-sub">${E(bondLabel(r))}${own(r) ? "" : " · " + E(r.company)}</span>${own(r) ? ' <span class="pd-tag">של החברה</span>' : ""}${tk ? ' <span class="pd-tag">יש לה כבר מסמך</span>' : ""}</button>`; }).join("")
-      || `<div class="pd-sub" style="padding:5px">${qq ? "לא נמצאו אג\"ח" : "אין אג\"ח רשומות לחברה הזו. הקלידו לחיפוש בכל האג\"ח."}</div>`;
+    const all = coBonds(b); if (all === null) { out.innerHTML = `<div class="pd-sub" style="padding:5px">טוען…</div>`; return; }
+    const have = new Set((d.bonds || []).map(x => x.id)), qq = String(q || "").trim().toLowerCase();
+    const list = all.filter(r => !have.has(r.id) && (!qq || [r.name, r.symbol, r.id, bondLabel(r)].some(v => String(v).toLowerCase().includes(qq))));
+    out.innerHTML = list.map(r => { const tk = bondOwners(r.id, docId).length;
+      return `<button class="pd-pick" onclick="PD._mgBondAdd('${docId}','${E(r.id)}')">${E(bondLabel(r))} <span class="pd-sub">${E(r.name)}</span>${tk ? ' <span class="pd-tag">יש לה כבר שטר</span>' : ""}</button>`; }).join("")
+      || `<div class="pd-sub" style="padding:5px">${all.length ? "לא נמצאו אג\"ח" : "אין לחברה אג\"ח בבורסה."}</div>`;
   }
   async function mgBondAdd(docId, id, role) {          // שיוך מסמך לאג"ח; role (private / general / both) = גם קביעת התפקיד
     const d = S.byId.get(docId); if (!d) return;
     const cur = bLink(d, id);
     if (cur && !role) return;
-    const r = cur || (await bondList()).find(x => x.id === id); if (!r) return;
+    const b = bizById(M.biz), r = cur || ((b && coBonds(b)) || []).find(x => x.id === id) || (await bondList()).find(x => x.id === id); if (!r) return;
     const want = role === "both" ? ["general", "private"] : role ? [...new Set([...bRoles(cur && cur.slot), role])].sort() : bRoles(cur && cur.slot);
     return mgBondSet(docId, r, want.join(","));
   }
@@ -3305,7 +3303,7 @@
         <div class="pd-sub">${sizeHtml(d.size)} ${dateHtml(d)}${others.length ? ` · משותף עם ${others.length} חברות` : ""}${d.note ? " · " + E(d.note.slice(0, 60)) : ""}</div>
         <div class="pd-btns">${linkBtns}${spBtn}</div>${sp !== undefined && sp.detail ? `<div class="pd-sub">פירוט: ${E(sp.detail)}</div>` : ""}
         <div class="pd-btns" style="align-items:center">${(d.bonds || []).map(x => `<span class="pd-chip" style="background:#3f6ea8" title="${E(x.company)}">${E(bondLabel(x))}${bRoles(x.slot).length ? " · " + bRoles(x.slot).map(t => SLOT_HE[t]).join(" + ") : " · טרם סווג"} <a href="#" style="color:#fff;text-decoration:none" onclick="PD._mgBondDel('${d.id}','${E(x.id)}');return false" title="ביטול השיוך לאג&quot;ח">✕</a></span>`).join("")}${subOn.map(x => `<span class="pd-chip" style="background:#6b4fa0" title="תת-שורה של החברה">${E(subLabel(x))}${slotsOf(d, x.id).length ? " · " + slotsOf(d, x.id).map(t => SLOT_HE[t]).join(" + ") : ""} <a href="#" style="color:#fff;text-decoration:none" onclick="PD._subDel('${d.id}','${x.id}');return false" title="ביטול השיוך לתת-השורה">✕</a></span>`).join("")}<button class="pd-mini ${M.bond === d.id ? "sel" : ""}" onclick="PD._mgBond('${d.id}')" title="שיוך המסמך לאג&quot;ח של החברה">+ שיוך לאג"ח</button></div>
-        ${M.bond === d.id ? `<div class="pd-mg-sh"><input class="pd-in" id="pd-mgb-${d.id}" value="${E(M.bondQ)}" placeholder="אג&quot;ח של החברה (או הקלידו לחיפוש בכל האג&quot;ח)" oninput="PD._mgBondSearch('${d.id}',this.value)" autocomplete="off"><div id="pd-mgbr-${d.id}" style="max-height:200px;overflow:auto"></div></div>` : ""}
+        ${M.bond === d.id ? `<div class="pd-mg-sh"><input class="pd-in" id="pd-mgb-${d.id}" value="${E(M.bondQ)}" placeholder="אג&quot;ח של החברה (הקלידו לסינון)" oninput="PD._mgBondSearch('${d.id}',this.value)" autocomplete="off"><div id="pd-mgbr-${d.id}" style="max-height:200px;overflow:auto"></div></div>` : ""}
         <details class="pd-menu" ${menuOpen ? "open" : ""} ontoggle="PD._menu('${d.id}',this.open)"><summary>⋯ עוד</summary>
           <label class="pd-mg-share"><input type="checkbox" ${shared ? "checked" : ""} onchange="PD._mgShare('${d.id}',this.checked)"> מסמך משותף (כמה חברות)</label>${shareBox}
           <div class="pd-btns" style="margin-top:6px"><button class="pd-link2" onclick="PD._mgMove('${d.id}')">העברה לחברה אחרת</button><button class="pd-link2" style="color:#c0392b" onclick="PD._askDelete('${d.id}')">מחיקה</button></div>${moveBox}</details>
@@ -3313,7 +3311,143 @@
       </div></div>`;
   }
   const bondKey = d => (d.bonds || []).map(x => bondLabel(x)).sort().join(" ו-");
+
+  // ───────── אג"ח של החברה (חלון ניהול השטרות): טבלה אחת לכל האג"ח של החברה בבורסה, גם שלא מאושרות ─────────
+  // מעל הטבלה: אישור האג"ח של החברה - אוטומטי לפי החברה (כל האג"ח) / בחירת אג"ח ספציפיות / לא מאושר.
+  // בכל שורה: האם האג"ח ברשימת האג"ח (באוטומטי - לפי החברה; בספציפי - סימון, נשמר ב-approved_bonds), והשטר שלה:
+  // צפייה / החלפה / העלאה (פרטי / כללי / משותף). אג"ח עם שטר משלה מופיעה באתר כתת-שורה של החברה (permit-links.js, bond_docs).
+  const BOND_PICK = 'בחירת אג"ח מסוימים', AGCH_AUTO = ["כן", "פרטי + כללי", "רק פרטי", "רק כללי"];
+  const AGCH_AUTO_HE = { "כן": "כמו החברה (לפי פרטי / כללי)", "פרטי + כללי": "פרטי + כללי", "רק פרטי": "רק פרטי", "רק כללי": "רק כללי" };
+  const BSC = [["both", "פרטי + כללי"], ["private", "רק פרטי"], ["general", "רק כללי"]];          // scope ב-approved_bonds
+  let mayaSec = null;          // maya_securities.json: ח.פ. -> האג"ח הסחירות של החברה (נבנה כל יום)
+  const coLive = new Map();          // ח.פ. -> אג"ח מהבורסה בזמן אמת (חברה שעוד לא בקובץ); null = בטעינה
+  function coBonds(b) {          // כל האג"ח של החברה: מהבורסה + שמשויכות לשטרות שלה + שנבחרו ידנית. null = עוד בטעינה
+    const k = digitsOf(b.chp_number); if (!k) return [];
+    if (!mayaSec) { mayaSec = fetch("/data/bonds_list/maya_securities.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { mayaSec = (j && j.companies) || {}; if (M.biz) paintMg(); }); return null; }
+    if (mayaSec instanceof Promise) return null;
+    const co = displayName(b), m = new Map();
+    const add = (id, name, symbol, src) => { id = String(id); if (!id || id === "undefined") return; const cur = m.get(id); if (!cur) m.set(id, { id, name: name || "", symbol: symbol || "", company: co, chp: String(b.chp_number || "").trim(), traded: src === "tase" }); else { if (src === "tase") cur.traded = true; if (!cur.name && name) cur.name = name; } };
+    let tase = mayaSec[k] || [];
+    if (!tase.length) {
+      if (!coLive.has(k)) { coLive.set(k, null); api("/company-bonds?chp=" + encodeURIComponent(String(b.chp_number).trim())).then(j => j && j.ok ? j.rows || [] : []).catch(() => []).then(r => { coLive.set(k, r); if (M.biz === b.id) paintMg(); }); }
+      tase = coLive.get(k) || [];
+    }
+    for (const x of tase) add(x.security_id, x.name, x.symbol, "tase");
+    for (const d of liveDocs(b.id)) for (const x of d.bonds || []) if (!x.chp || digitsOf(x.chp) === k) add(x.id, x.name, x.symbol);
+    for (const x of (S.appr && S.appr.get(k)) || []) add(x.id, x.name, x.symbol);
+    return [...m.values()].sort((x, y) => bondLabel(x).localeCompare(bondLabel(y), "he", { numeric: true }));
+  }
+  function autoLists(b) {          // אישור אוטומטי: באילו רשימות כל האג"ח של החברה
+    const a = String(b.agch_approved || "").trim(), v = String(b.visibility || "").trim();
+    if (a === "פרטי + כללי") return ["private", "general"];
+    if (a === "רק פרטי") return ["private"];
+    if (a === "רק כללי") return ["general"];
+    if (a === "כן") return v === "פרטי" ? ["private", "general"] : v === "רק פרטי" ? ["private"] : v === 'רק לאג"ח' ? [] : ["general"];
+    return [];
+  }
+  const listsHe = l => l.length === 2 ? "פרטי + כללי" : l.length ? "רק " + SLOT_HE[l[0]] : "";
+  async function bondAgch(v) {          // שינוי אישור האג"ח של החברה מהטבלה
+    const b = bizById(M.biz); if (!b) return;
+    if (v === "auto") v = AGCH_AUTO.includes(b.agch_approved) ? b.agch_approved : (b.visibility === 'רק לאג"ח' ? "פרטי + כללי" : "כן");
+    if (v === b.agch_approved) return;
+    try {
+      const before = { ...b };
+      await api("/businesses/" + b.id, "PUT", { ...b, agch_approved: v });
+      b.agch_approved = v; if (typeof logChange === "function") logChange("edit", before, { ...b });
+      S._fm = null; refresh(); paintMg();
+    } catch (e) { alert("שינוי אישור האג\"ח נכשל: " + e.message); }
+  }
+  async function bondPick(sid, scope) {          // בחירת אג"ח ספציפיות: סימון / ביטול של אג"ח ברשימה
+    const b = bizById(M.biz); if (!b) return;
+    const k = digitsOf(b.chp_number), x = (coBonds(b) || []).find(r => r.id === String(sid)); if (!x) return;
+    const cur = ((S.appr && S.appr.get(k)) || []).find(r => String(r.id) === String(sid));
+    const off = cur && cur.scope === scope;
+    try {
+      await api("/approved-bonds", "PUT", { chp: String(b.chp_number).trim(), items: off ? [] : [{ security_id: Number(sid), bond_name: x.name, symbol: x.symbol, scope }], remove: off ? [Number(sid)] : [] });
+      await apprReload(); refresh(); paintMg();
+    } catch (e) { alert("השמירה נכשלה: " + e.message); }
+  }
+  // שטר לאג"ח: העלאה (חדש) או החלפה (השטר הקודם יורד מהתפקיד הזה באג"ח, ונשאר כמסמך נוסף של החברה)
+  let bondUpT = null;
+  function bondUp(sid, key, replace) {
+    bondUpT = { sid: String(sid), key, replace: !!replace };
+    let inp = $("pd-bond-file");
+    if (!inp) { inp = document.createElement("input"); inp.type = "file"; inp.id = "pd-bond-file"; inp.accept = ".pdf,image/*"; inp.style.display = "none"; inp.onchange = () => bondUpGo(inp); document.body.appendChild(inp); }
+    inp.value = ""; inp.click();
+  }
+  async function bondUpGo(inp) {
+    const f = inp.files && inp.files[0], t = bondUpT, b = bizById(M.biz); if (!f || !t || !b) return;
+    const x = (coBonds(b) || []).find(r => r.id === t.sid); if (!x) return;
+    const slots = t.key === "both" ? ["general", "private"] : [t.key];
+    const msg = $("pd-bt-msg"); if (msg) msg.textContent = "מעלה את השטר…";
+    try {
+      for (const d of bondOwners(x.id)) {          // תפקיד שתפוס אצל שטר אחר: השטר הקודם יורד ממנו (בהחלפה - תמיד)
+        const l = bLink(d, x.id), left = bRoles(l.slot).filter(r => !slots.includes(r));
+        if (left.length === bRoles(l.slot).length) continue;
+        replaceDoc((await api("/permit-docs/" + d.id, "PUT", { bonds: left.length ? d.bonds.map(y => y.id === x.id ? { ...y, slot: left.join(",") } : y) : d.bonds.filter(y => y.id !== x.id) })).doc);
+      }
+      await uploadForBond(f, b.id, slots, { id: x.id, name: x.name, symbol: x.symbol, company: x.company, chp: x.chp });
+      if (msg) msg.textContent = "";
+    } catch (e) { alert("העלאת השטר נכשלה: " + e.message); }
+    paintMg();
+  }
+  function bondTableHtml(b) {
+    const rows = coBonds(b);
+    if (rows === null) return `<h4 style="margin:16px 0 8px">אג"ח של החברה</h4><div class="pd-sub">טוען את האג"ח של החברה…</div>`;
+    if (!rows.length) return "";
+    const a = String(b.agch_approved || "").trim(), mode = a === BOND_PICK ? "pick" : AGCH_AUTO.includes(a) ? "auto" : "no";
+    const auto = autoLists(b), k = digitsOf(b.chp_number), picks = new Map(((S.appr && S.appr.get(k)) || []).map(r => [String(r.id), r.scope]));
+    const shown = rows.filter(x => x.traded || bondOwners(x.id).length || mode === "pick");          // אג"ח שנבחרה ידנית ולא קיימת בבורסה (למשל "אג"ח מספר 2"): רק בבחירה ספציפית, שם אפשר לבטל אותה
+    const radio = (v, l) => `<label class="pd-bt-mode ${mode === v ? "on" : ""}"><input type="radio" name="pd-bt-mode" ${mode === v ? "checked" : ""} onchange="PD._btAgch('${v === "pick" ? BOND_PICK : v === "no" ? "לא" : "auto"}')"> ${l}</label>`;
+    const autoSel = mode === "auto" ? `<select class="pd-sel" style="font-size:12px" onchange="PD._btAgch(this.value)" title="אישור אוטומטי: לאילו רשימות">${AGCH_AUTO.map(v => `<option value="${E(v)}" ${a === v ? "selected" : ""}>${E(AGCH_AUTO_HE[v])}</option>`).join("")}</select>` : "";
+    const viewBtn = d => `<a href="#" class="pd-bt-doc" onclick="PD.openDoc('${d.id}','${b.id}');return false" title="צפייה בשטר">📄 ${E(d.original_name || d.id)}</a>`;
+    const listCell = x => {
+      if (mode === "auto") return auto.length ? `<span class="pd-bt-on">✓ ${listsHe(auto)}</span>` : `<span class="pd-sub">לא ברשימה</span>`;
+      if (mode === "no") return `<span class="pd-sub">לא ברשימה</span>`;
+      const sc = picks.get(x.id) || "";
+      return `<span class="pd-bt-sc">${BSC.map(([v, l]) => `<button class="pd-bt-b ${sc === v ? "on" : ""}" onclick="PD._btPick('${E(x.id)}','${v}')">${l}</button>`).join("")}</span>`;
+    };
+    const docCell = x => {
+      const ds = bondOwners(x.id), rl = d => bRoles(bLink(d, x.id).slot), hold = t => ds.filter(d => rl(d).includes(t));
+      const hp = hold("private"), hg = hold("general"), unc = ds.filter(d => !rl(d).length);
+      const up = (key, l, rep) => `<button class="pd-mini ${rep ? "" : "link"}" onclick="PD._btUp('${E(x.id)}','${key}',${rep ? 1 : 0})">${l}</button>`;
+      const dup = n => n > 1 ? `<span class="pd-sub" style="color:#c0392b;font-weight:600"> ⚠ ${n} שטרות - יש להשאיר אחד</span>` : "";
+      const drop = t => `ondragover="PD._dragOver(event)" ondragleave="PD._dragLeave(event)" ondrop="PD._drop(event,'bond:${E(x.id)}:${t}')"`;
+      let h;
+      if (hp.length === 1 && hg.length === 1 && hp[0] === hg[0]) h = `<div class="pd-bt-r" ${drop("both")}><span class="pd-bt-l">משותף</span>${viewBtn(hp[0])} ${up("both", "החלפה", true)}</div>`;
+      else if (!hp.length && !hg.length) h = `<div class="pd-bt-r" ${drop("general")}><span class="pd-bt-l">אין שטר</span><span class="pd-sub">העלאה:</span>${up("private", "⬆ פרטי")}${up("general", "⬆ כללי")}${up("both", "⬆ משותף")}</div>`;
+      else h = ["private", "general"].map(t => { const hs = hold(t);
+        return `<div class="pd-bt-r" ${drop(t)}><span class="pd-bt-l">${SLOT_HE[t]}</span>${hs.length ? hs.map(viewBtn).join(" ") + dup(hs.length) + " " + up(t, "החלפה", true) : up(t, "⬆ העלאת שטר " + SLOT_HE[t])}</div>`; }).join("");
+      const sb = (d, slot, l) => `<button class="pd-link2" onclick="PD._mgBondSet('${d.id}','${E(x.id)}','${slot}')">${l}</button>`;
+      if (unc.length) h += unc.map(d => `<div class="pd-bt-r need"><span class="pd-bt-l">⚠ טרם סווג</span>${viewBtn(d)} ${sb(d, "private", "פרטי")}${sb(d, "general", "כללי")}${sb(d, "general,private", "משותף")}<button class="pd-link2" style="color:#c0392b" onclick="PD._mgBondDel('${d.id}','${E(x.id)}')">ביטול שיוך</button></div>`).join("");
+      return h;
+    };
+    const withDoc = shown.filter(x => bondOwners(x.id).length).length;
+    return `<h4 style="margin:16px 0 6px">אג"ח של החברה <span class="pd-sub">(${shown.length} אג"ח · ${withDoc} עם שטר משלהן - מופיעות באתר כתתי-שורות)</span><span id="pd-bt-msg" class="pd-sub" style="margin-inline-start:8px"></span></h4>
+      <div class="pd-bt-head"><b>אישור האג"ח של החברה:</b>${radio("auto", "אוטומטי לפי החברה (כל האג\"ח)")}${autoSel}${radio("pick", "בחירת אג\"ח ספציפיות")}${radio("no", "לא מאושר")}</div>
+      <table class="pd-bt"><thead><tr><th>אג"ח</th><th>ברשימת האג"ח</th><th>שטר היתר עיסקא לאג"ח</th></tr></thead><tbody>
+      ${shown.map(x => `<tr><td><b>${E(bondLabel(x))}</b><div class="pd-sub">${E(x.name)} · נייר ${E(x.id)}</div>${x.traded ? "" : `<div class="pd-sub" style="color:#c0392b;font-weight:600">לא קיימת בבורסה${picks.has(x.id) ? " - לביטול: לחיצה על הסימון הפעיל" : ""}</div>`}</td><td>${listCell(x)}</td><td>${docCell(x)}</td></tr>`).join("")}
+      </tbody></table>`;
+  }
+  // חלון "ניהול שטרות אג"ח" (מעמודת אישור האג"ח בטבלת העדכון): רק האג"ח של החברה והשטרות שלהן - בלי השטרות של החברה ושל תתי-השורות
+  function openBondsManage(bizId) {
+    if (!bizById(bizId)) return;
+    { const m = mainOf(bizById(bizId)); if (m) bizId = m.id; }
+    M.biz = bizId;
+    overlay("pd-bm", `<div id="pd-bm-root" style="display:flex;flex-direction:column;height:100%;min-height:0"></div>`, true);
+    paintBm();
+    if (!S.loaded && !S.loading) load();
+  }
+  function paintBm() {
+    const root = $("pd-bm-root"); if (!root) return;
+    const b = bizById(M.biz); if (!b) { close("pd-bm"); return; }
+    const keep = (root.querySelector(".pd-body") || {}).scrollTop || 0, t = bondTableHtml(b);
+    root.innerHTML = `<div class="pd-head"><b>ניהול שטרות אג"ח · ${displayName(b, true)}</b><button class="pd-x" onclick="PD._close('pd-bm')">✕</button></div>
+      <div class="pd-body">${t || `<div class="pd-sub" style="padding:10px">לא נמצאו אג"ח לחברה בבורסה.</div>`}</div>`;
+    const body = root.querySelector(".pd-body"); if (body) body.scrollTop = keep;
+  }
   function paintMg() {
+    if ($("pd-bm-root")) paintBm();          // חלון שטרות האג"ח פתוח: מתעדכן יחד
     const root = $("pd-mg"); if (!root) return;
     const b = bizById(M.biz); if (!b) { close("pd-manage"); return; }
     const need = needOf(b), keep = (root.querySelector(".pd-body") || {}).scrollTop || 0;
@@ -3321,28 +3455,7 @@
       return `<div class="pd-mg-slot ${need[t] ? "" : "off"}" ondragover="PD._dragOver(event)" ondragleave="PD._dragLeave(event)" ondrop="PD._drop(event,'${t}')"><h4>הת"ע ${SLOT_HE[t]}${need[t] ? "" : ' <span class="pd-sub">(לא נדרש לפי הרישום)</span>'}</h4>${d ? mgCard(d, b)
         : `<div class="pd-mg-empty ${need[t] ? "need" : ""}">${need[t] ? "⚠ אין מסמך מקושר" : "אין מסמך מקושר"}<div class="pd-sub">לקישור: בחרו מסמך מלמטה ולחצו "הת"ע ${SLOT_HE[t]}"</div></div>`}</div>`; };
     const allEx = extrasOf(b.id), bd = allEx.filter(d => (d.bonds || []).length).sort((x, y) => bondKey(x).localeCompare(bondKey(y), "he")), ex = allEx.filter(d => !(d.bonds || []).length);
-    // תיבות אג"ח (קטנות, בצד שמאל): אג"ח של החברה לפי ח.פ. + אג"ח שמשויכות למסמכי החברה. בכל תיבה מסמך אחד
-    if (!bondRows) bondList().then(() => { if (M.biz === b.id) paintMg(); });
-    const bmap = new Map((bondRows || []).filter(r => digitsOf(r.chp) && digitsOf(r.chp) === digitsOf(b.chp_number)).map(r => [r.id, r]));
-    for (const d of bd) for (const x of d.bonds) if (!bmap.has(x.id)) bmap.set(x.id, x);
-    const bonds = [...bmap.values()].sort((x, y) => bondLabel(x).localeCompare(bondLabel(y), "he"));
-    if (!bondScope) bondScopes().then(() => { if (M.biz === b.id) paintMg(); });
-    const bmini = (d, x, acts) => `<div class="pd-mg-bdoc"><div class="pd-mg-bth" onclick="PD.openDoc('${d.id}','${b.id}')" title="פתיחה בגדול"><img data-thumb="${d.id}" alt="" ${thumbUrls.get(d.id) ? `src="${thumbUrls.get(d.id)}"` : ""}><span class="pd-mg-ld" ${thumbUrls.get(d.id) ? 'style="display:none"' : ""}>…</span></div>
-      <div style="min-width:0"><div class="pd-name" style="cursor:pointer;text-decoration:underline;font-size:12px;overflow-wrap:anywhere" onclick="PD.openDoc('${d.id}','${b.id}')">${E(d.original_name || d.id)}</div><div class="pd-btns" style="gap:2px 8px">${acts}<button class="pd-link2" style="color:#c0392b" onclick="PD._mgBondDel('${d.id}','${E(x.id)}')">ביטול שיוך</button></div></div></div>`;
-    const sb = (d, x, slot, l) => `<button class="pd-link2" onclick="PD._mgBondSet('${d.id}','${E(x.id)}','${slot}')">${l}</button>`;
-    const bslot = x => {
-      const ds = bondOwners(x.id), rl = d => bRoles(bLink(d, x.id).slot), sc = bondScope ? bondScope.get(x.id) || {} : { private: true, general: true };
-      const hold = t => ds.filter(d => rl(d).includes(t)), hp = hold("private"), hg = hold("general"), unc = ds.filter(d => !rl(d).length);
-      const dup = n => n > 1 ? `<div class="pd-sub" style="color:#c0392b;font-weight:600">⚠ ${n} מסמכים - יש להשאיר אחד</div>` : "";
-      const row = (t, label, hs, acts) => `<div class="pd-mg-brow ${hs.length > 1 ? "dup" : ""} ${!hs.length && t !== "both" && !sc[t] ? "off" : ""}" ondragover="PD._dragOver(event)" ondragleave="PD._dragLeave(event)" ondrop="PD._drop(event,'bond:${E(x.id)}:${t}')"><span class="pd-mg-brl">${label}</span>
-        ${hs.length ? hs.map(d => bmini(d, x, acts(d))).join("") + dup(hs.length) : `<div class="pd-mg-bempty">${t !== "both" && !sc[t] ? "לא נדרש · " : ""}אין מסמך · גררו לכאן</div>`}</div>`;
-      const shared = hp.length === 1 && hg.length === 1 && hp[0] === hg[0];
-      const rows = shared ? row("both", "פרטי + כללי (משותף)", hp, d => sb(d, x, "private", "רק פרטי") + sb(d, x, "general", "רק כללי"))
-        : row("private", "פרטי", hp, d => rl(d).length === 2 ? "" : sb(d, x, "general,private", "גם כללי (משותף)")) + row("general", "כללי", hg, d => rl(d).length === 2 ? "" : sb(d, x, "general,private", "גם פרטי (משותף)"));
-      const uncRow = unc.length ? `<div class="pd-mg-brow need"><span class="pd-mg-brl">⚠ טרם סווג (פרטי / כללי)</span>${unc.map(d => bmini(d, x, sb(d, x, "private", "פרטי") + sb(d, x, "general", "כללי") + sb(d, x, "general,private", "משותף"))).join("")}</div>` : "";
-      const gone = bondRows && bondRows.length && !bondRows.some(r => r.id === x.id), noAppr = !gone && bondScope && !sc.private && !sc.general;          // לפי רשימת האג"ח העדכנית
-      return `<div class="pd-mg-bslot ${hp.length > 1 || hg.length > 1 ? "dup" : ""} ${gone || noAppr ? "gone" : ""}"><h5>${E(bondLabel(x))} <span class="pd-sub">${E(x.symbol || x.id)}</span>${gone ? '<div class="pd-sub" style="color:#8a5a00;font-weight:600">לא קיימת עוד ברשימת האג&quot;ח (נפדתה / נמחקה)</div>' : noAppr ? '<div class="pd-sub" style="color:#8a5a00;font-weight:600">לא מאושרת ברשימות</div>' : ""}</h5>${rows}${uncRow}</div>`; };
-    const bcol = bonds.length ? `<h4 style="margin:16px 0 8px">שטרות אג"ח (${bonds.filter(x => bondOwners(x.id).length).length}/${bonds.length})</h4><div class="pd-mg-bgrid">${bonds.map(bslot).join("")}</div>` : "";
+    const bcol = bondTableHtml(b);          // אג"ח של החברה: טבלה (במקום תיבות השטרות לכל אג"ח)
     const fam = sameChpRows(b), pool = liveDocs(b.id).filter(d => !(d.subs || []).length && !slotsOf(d, b.id).length);          // לבחירה בתת-שורה: מסמכים נוספים של החברה
     const subBox = x => { const need2 = needOf(x);
       const cell = t => { const d = slotDoc(x.id, t);
@@ -3563,6 +3676,14 @@
   .pd-mg-sh{background:#f7f7f5;border-radius:6px;padding:5px}
   .pd-mini{border:1px solid #cfcac0;background:#fff;border-radius:6px;padding:3px 8px;font-size:12px;cursor:pointer}.pd-mini.sel{background:#1a3a5c;color:#fff;border-color:#1a3a5c}
   .pd-mini.link.sel{background:#7a3b8f;border-color:#7a3b8f}.pd-mini.danger{color:#c0392b;border-color:#e6a39b}
+  .pd-bt-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#f4f8fb;border:1px solid #d8e2ea;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:13px}
+  .pd-bt-mode{display:inline-flex;gap:4px;align-items:center;cursor:pointer;padding:2px 8px;border-radius:6px}.pd-bt-mode.on{background:#e3eef8;font-weight:700}
+  .pd-bt{width:100%;border-collapse:collapse;font-size:13px}.pd-bt th{background:#1a3a5c;color:#fff;text-align:right;padding:6px 8px;font-weight:600}
+  .pd-bt td{border-bottom:1px solid #e3e8ee;padding:6px 8px;vertical-align:top}.pd-bt tr:nth-child(even) td{background:#fafcfd}
+  .pd-bt-r{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:2px 0}.pd-bt-r.need{background:#fff6e5;border-radius:5px;padding:2px 5px}
+  .pd-bt-l{font-size:12px;color:#6b7c8a;min-width:44px}.pd-bt-doc{font-size:12.5px;overflow-wrap:anywhere}
+  .pd-bt-on{color:#1e8449;font-weight:600}.pd-bt-sc{display:inline-flex;gap:3px;flex-wrap:wrap}
+  .pd-bt-b{font:inherit;font-size:12px;padding:2px 8px;border:1px solid #cfd8e0;border-radius:5px;background:#fff;cursor:pointer}.pd-bt-b.on{border-color:#2aada1;background:#e9f6f5;color:#1e8f85;font-weight:700}
   .pd-mg-bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;align-items:start}
   #pd-mg .pd-mg-grid{grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}#pd-mg .pd-mg-l{width:105px}#pd-mg .pd-mg-th{height:140px}#pd-mg .pd-mg-card{padding:6px;gap:8px}#pd-mg .pd-mg-r{gap:4px}
   .pd-mg-bslot.sub{border-color:#b7a6d8;background:#f7f4fc}.pd-mg-bslot{border:2px solid #9db7d8;border-radius:8px;padding:5px 7px;background:#f4f8fd}.pd-mg-bslot.gone{border-style:dashed;border-color:#c9b27a;background:#fbf8f0}.pd-mg-bslot.dup{border-color:#e6a39b;background:#fdf4f3}.pd-mg-bslot h5{margin:0 0 4px;font-size:12.5px;color:#1a3a5c}
@@ -3624,7 +3745,7 @@
       Q.filter = v; clearTimeout(Q._ft);
       Q._ft = setTimeout(() => { const k = unassignedList().findIndex(x => x.id === Q.curId); Q.i = k >= 0 ? k : 0; if (k < 0) Q.curId = ""; uqShow(); }, 300);
     }, _unOk: uqOk, _unUnstage: i => { (Q.pend[Q.curId] || []).splice(i, 1); uqShow(true); }, _unView: v => { Q.view = v; Q.resume = readPos(v); Q.i = 0; Q.curId = ""; uqShow(); },
-    _unExtAdd: uqExtAdd, _unExtDetach: uqExtDetach, _unDetach: uqDetach, _unRestore: uqRestore, _unManage: id => { const d = unassignedList()[Q.i]; if (d) openAssign(d.id, [id], d.doc_type, true); }, _unPicker: uqPicker, _upBond: (id, on) => { const c = U.cur; if (!c || !c.bondSel) return; on ? c.bondSel.add(id) : c.bondSel.delete(id); }, _upNewCo: upNewCo, uploadForBiz, uploadForBond, _upExtCo: upExtCo, openCompanyDash, _postExt: (docId, hp, extId) => { if ($("pd-cd") && CD.curBiz) stage({ t: "ext", docId, hp, extId }); else if ($("pd-un") && Q.curId === docId) uqStage({ t: "ext", docId, hp, extId }); else postExtApply(docId, hp, extId).then(() => refresh()).catch(() => {}); }, _cdType: (docId, dtype) => stage({ t: "type", docId, dtype }), _cdVis: (bid, value) => stage({ t: "vis", bid, value }), _spEdit: (d, b) => spEdit(d, b, false), _spSave: spSave, _spDel: spDel, _cdSpecial: (docId, bid) => spEdit(docId, bid, true), _cdOk: cdOk, _cdUnrev: m => cdUnrev(m === true), _cdUnstage: i => { (CD.pend[cdKey()] || []).splice(i, 1); cdShow(); }, _cdExtras: (docId, bid) => stage({ t: "extras", docId, bid }), _postAdd: postAdd, _top: topGo, _cdMode: m => { CD.mode = m; CD.curBiz = ""; CD.i = 0; CD.resume = (() => { try { return JSON.parse(localStorage.getItem(cdPosKey()) || "null"); } catch { return null; } })(); cdShow(); }, _cdGo: cdGo, _cdSkip: () => { if (CD.curBiz) CD.skipped.add(CD.curBiz); CD.curBiz = ""; cdShow(); }, _cdFilter: v => { CD.filter = v; clearTimeout(CD._ft); CD._ft = setTimeout(() => { CD.curBiz = ""; CD.i = 0; cdShow(); }, 300); }, _cdSel: id => { CD.selDoc = id; cdShow(); }, _cdAct: (docId, bid, act) => stage({ t: "act", docId, bid, act }), _cdDetach: (docId, bid) => { const d = S.byId.get(docId); stage({ t: d && (d.business_ids || []).includes(bid) ? "detach" : "reject", docId, bid }); }, _legacy: legacyConvert, _subNew: on => { M.subNew = on; paintMg(); if (on) setTimeout(() => { const i = $("pd-sub-new"); if (i) i.focus(); }, 0); }, _subCreate: subCreate, _subLink: subLink, _subToMain: subToMain, _subDel: subDel, _subVis: subVis, _mgBond: mgBond, _mgBondSearch: mgBondSearch, _mgBondSet: async (docId, sid, slot) => { const d = S.byId.get(docId), x = d && bLink(d, sid); if (x) await mgBondSet(docId, x, slot); }, _mgBondAdd: mgBondAdd, _mgBondDel: mgBondDel, _unBondDel: bondDel, _unAct: uqAct, _unSetType: uqSetType, _cf: cfChoose,
+    _unExtAdd: uqExtAdd, _unExtDetach: uqExtDetach, _unDetach: uqDetach, _unRestore: uqRestore, _unManage: id => { const d = unassignedList()[Q.i]; if (d) openAssign(d.id, [id], d.doc_type, true); }, _unPicker: uqPicker, _upBond: (id, on) => { const c = U.cur; if (!c || !c.bondSel) return; on ? c.bondSel.add(id) : c.bondSel.delete(id); }, _upNewCo: upNewCo, uploadForBiz, uploadForBond, _upExtCo: upExtCo, openCompanyDash, _postExt: (docId, hp, extId) => { if ($("pd-cd") && CD.curBiz) stage({ t: "ext", docId, hp, extId }); else if ($("pd-un") && Q.curId === docId) uqStage({ t: "ext", docId, hp, extId }); else postExtApply(docId, hp, extId).then(() => refresh()).catch(() => {}); }, _cdType: (docId, dtype) => stage({ t: "type", docId, dtype }), _cdVis: (bid, value) => stage({ t: "vis", bid, value }), _spEdit: (d, b) => spEdit(d, b, false), _spSave: spSave, _spDel: spDel, _cdSpecial: (docId, bid) => spEdit(docId, bid, true), _cdOk: cdOk, _cdUnrev: m => cdUnrev(m === true), _cdUnstage: i => { (CD.pend[cdKey()] || []).splice(i, 1); cdShow(); }, _cdExtras: (docId, bid) => stage({ t: "extras", docId, bid }), _postAdd: postAdd, _top: topGo, _cdMode: m => { CD.mode = m; CD.curBiz = ""; CD.i = 0; CD.resume = (() => { try { return JSON.parse(localStorage.getItem(cdPosKey()) || "null"); } catch { return null; } })(); cdShow(); }, _cdGo: cdGo, _cdSkip: () => { if (CD.curBiz) CD.skipped.add(CD.curBiz); CD.curBiz = ""; cdShow(); }, _cdFilter: v => { CD.filter = v; clearTimeout(CD._ft); CD._ft = setTimeout(() => { CD.curBiz = ""; CD.i = 0; cdShow(); }, 300); }, _cdSel: id => { CD.selDoc = id; cdShow(); }, _cdAct: (docId, bid, act) => stage({ t: "act", docId, bid, act }), _cdDetach: (docId, bid) => { const d = S.byId.get(docId); stage({ t: d && (d.business_ids || []).includes(bid) ? "detach" : "reject", docId, bid }); }, _legacy: legacyConvert, _subNew: on => { M.subNew = on; paintMg(); if (on) setTimeout(() => { const i = $("pd-sub-new"); if (i) i.focus(); }, 0); }, _subCreate: subCreate, _subLink: subLink, _subToMain: subToMain, _subDel: subDel, _subVis: subVis, _mgBond: mgBond, _mgBondSearch: mgBondSearch, _mgBondSet: async (docId, sid, slot) => { const d = S.byId.get(docId), x = d && bLink(d, sid); if (x) await mgBondSet(docId, x, slot); }, _mgBondAdd: mgBondAdd, _btAgch: bondAgch, openBondsManage, _btPick: bondPick, _btUp: bondUp, _mgBondDel: mgBondDel, _unBondDel: bondDel, _unAct: uqAct, _unSetType: uqSetType, _cf: cfChoose,
     _home: goHome, goHome, _openExt: openExt, openExt, _extStatus: extStatus, _extDel: extDel, _dragStart: dragStart, _dragEnd: dragEnd, _dragOver: dragOver, _dragLeave: dragLeave, _drop: dropOn,
     _undo: undoLast, _recent: openRecent, _unassignAll: unassignAll, _asAdd: asAdd, _asDrop: asDrop,
     _unPick: uqPick, _unShared: uqShared, _unAssign: uqAssign, _asType: asType, _asSlot: asSlot, _asDo: asDo, _asNext: asNext,
