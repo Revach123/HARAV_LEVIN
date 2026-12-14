@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "upcoming": [
   {
    "id": 10473,
@@ -482,29 +482,6 @@
    "chp_number": ""
   },
   {
-   "chp_number": "520042847",
-   "company_name": "אלון רבוע כחול",
-   "draft_no": null,
-   "draft_title": null,
-   "id": 10371,
-   "is_new_company": false,
-   "link_presentation": null,
-   "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1775683",
-   "maya_report_id": 1775683,
-   "new_company_type": null,
-   "securities": [
-    {
-     "maalot_rating": null,
-     "midroog_rating": null,
-     "name": "",
-     "security_type": "אג\"ח"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-12-10"
-  },
-  {
    "chp_number": "516117181",
    "company_name": "ריט אזורים ליוי",
    "draft_no": 1,
@@ -553,33 +530,6 @@
     }
    ],
    "chp_number": "516901774"
-  },
-  {
-   "begins_at": "2026-12-10T09:00:00",
-   "chp_number": "511930125",
-   "ends_at": "2026-12-10T15:30:00",
-   "interest": 4.45,
-   "is_new_company": false,
-   "is_variable_interest": false,
-   "issuer_id": 2066,
-   "issuer_name": "סלקום",
-   "link_offer_report": "https://maya.tase.co.il/he/reports/1787927",
-   "offer_number": 1189182,
-   "offer_type": "ריבית",
-   "offering_type": "הצעה אחידה",
-   "price_per_unit": 1000,
-   "securities": [
-    {
-     "linkage_type": "ללא",
-     "maalot_rating": "ilAA-",
-     "midroog_rating": null,
-     "security_id": null,
-     "security_name": "אגח יד",
-     "security_type": "אג\"ח קונצרני"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-12-10"
   }
  ],
  "companies": [
@@ -595,13 +545,6 @@
    "name": "אשטרום קבוצה",
    "statuses": [
     "הנפקה עתידית"
-   ]
-  },
-  {
-   "chp_number": "511930125",
-   "name": "סלקום",
-   "statuses": [
-    "בהנפקה"
    ]
   },
   {
