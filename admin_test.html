@@ -1276,8 +1276,19 @@ function pcTipShow(el) {
 }
 function pcTipHide() { const t = document.getElementById("pc-tip"); if (t) t.style.display = "none"; }
 document.addEventListener("scroll", pcTipHide, true);   // גלילה / רינדור מחדש - בלי tooltip תקוע
+/* כמו השרת (functions/api/_shared/pcat.js + assoc-pcat.js): בלי קטגוריה שנבחרה - עמותה ל"עמותות", כל השאר ל"שונות".
+   כך גם בטבלה רואים מיד את ברירת המחדל, בלי לרענן את העמוד */
+function pcatNormalize(list, biz) {
+  let cur = [...new Set(list.map(x => x.trim()).filter(x => x && x !== "שונות"))];
+  const name = `${biz.permit_name || ""} ${biz.registrar_name || ""}`;
+  const assoc = /^58\d{7}$/.test(String(biz.chp_number || "").replace(/\D/g, "")) || biz.entity_type === "association"
+    || /עמותה/.test(String(biz.biz_type || "")) || /\(\s*ע["״']?ר\s*\)/.test(name) || /עמותה/.test(String(biz.notes || ""));
+  if (!cur.some(x => x !== PCAT_BONDS) && assoc) cur = ["עמותות", ...cur];
+  return cur.length ? cur : ["שונות"];
+}
 async function rowPcatSave(id, list) {
-  await inlineUpdateMany(id, { permits_category: list.join(PCAT_SEP) });
+  const biz = businesses.find(b => b.id === id);
+  await inlineUpdateMany(id, { permits_category: (biz ? pcatNormalize(list, biz) : list).join(PCAT_SEP) });
   render();
 }
 async function rowPcatAdd(id, sel) {
