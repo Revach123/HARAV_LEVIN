@@ -1,5 +1,34 @@
 {
  "items": {
+  "O1194646": {
+   "data": {
+    "begins_at": "2026-12-14T10:00:00",
+    "chp_number": "516537560",
+    "ends_at": "2026-12-14T17:00:00",
+    "interest": 5.96,
+    "is_new_company": false,
+    "is_variable_interest": false,
+    "issuer_id": 2413,
+    "issuer_name": "זפירוס",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1788423",
+    "offer_number": 1194646,
+    "offer_type": "מחיר",
+    "offering_type": "הצעה אחידה",
+    "price_per_unit": 1031,
+    "securities": [
+     {
+      "linkage_type": "ללא",
+      "maalot_rating": null,
+      "midroog_rating": "A3.il",
+      "security_id": 1222231,
+      "security_name": "זפירוס    אגח א",
+      "security_type": "אג\"ח קונצרני"
+     }
+    ]
+   },
+   "kind": "open",
+   "last_seen": "2026-12-14"
+  },
   "O1227743": {
    "data": {
     "begins_at": "2026-12-14T09:00:00",
@@ -23,6 +52,64 @@
       "security_id": null,
       "security_name": "אגח ו",
       "security_type": "אג\"ח מובנות"
+     }
+    ]
+   },
+   "kind": "open",
+   "last_seen": "2026-12-14"
+  },
+  "O1241785": {
+   "data": {
+    "begins_at": "2026-12-14T08:30:00",
+    "chp_number": "520037789",
+    "ends_at": "2026-12-14T15:30:00",
+    "interest": 0.25,
+    "is_new_company": false,
+    "is_variable_interest": false,
+    "issuer_id": 323,
+    "issuer_name": "מליסרון",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1788419",
+    "offer_number": 1241785,
+    "offer_type": "מחיר",
+    "offering_type": "הצעה אחידה",
+    "price_per_unit": 1088.5,
+    "securities": [
+     {
+      "linkage_type": "מדד",
+      "maalot_rating": "ilAA",
+      "midroog_rating": null,
+      "security_id": 3230422,
+      "security_name": "מליסרון   אגח כ",
+      "security_type": "אג\"ח קונצרני"
+     }
+    ]
+   },
+   "kind": "open",
+   "last_seen": "2026-12-14"
+  },
+  "O1241793": {
+   "data": {
+    "begins_at": "2026-12-14T08:30:00",
+    "chp_number": "520037789",
+    "ends_at": "2026-12-14T15:30:00",
+    "interest": 2.95,
+    "is_new_company": false,
+    "is_variable_interest": false,
+    "issuer_id": 323,
+    "issuer_name": "מליסרון",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1788419",
+    "offer_number": 1241793,
+    "offer_type": "מחיר",
+    "offering_type": "הצעה אחידה",
+    "price_per_unit": 1020,
+    "securities": [
+     {
+      "linkage_type": "מדד",
+      "maalot_rating": "ilAA",
+      "midroog_rating": null,
+      "security_id": 1233238,
+      "security_name": "מליסרון  אגח כב",
+      "security_type": "אג\"ח קונצרני"
      }
     ]
    },
@@ -609,6 +696,56 @@
     "link_prospectus": "https://maya.tase.co.il/he/reports/1785864",
     "link_trust_indenture": "https://maya.tase.co.il/he/reports/1639787",
     "maya_report_id": 1788285,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": "ilBBB+",
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-14"
+  },
+  "U10489": {
+   "data": {
+    "chp_number": "520037789",
+    "company_name": "מליסרון",
+    "draft_no": null,
+    "draft_title": null,
+    "id": 10489,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": null,
+    "link_trust_indenture": null,
+    "maya_report_id": 1788419,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-14"
+  },
+  "U10490": {
+   "data": {
+    "chp_number": "516117181",
+    "company_name": "ריט אזורים ליוי",
+    "draft_no": 1,
+    "draft_title": "טיוטת דו\"ח הצעת מדף",
+    "id": 10490,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": "https://maya.tase.co.il/he/reports/1788459",
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1788459",
+    "maya_report_id": 1788459,
     "new_company_type": null,
     "securities": [
      {

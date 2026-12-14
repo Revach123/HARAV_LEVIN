@@ -2,6 +2,27 @@
  "updated": "2026-12-14",
  "upcoming": [
   {
+   "id": 10489,
+   "maya_report_id": 1788419,
+   "company_name": "מליסרון",
+   "is_new_company": false,
+   "new_company_type": null,
+   "draft_no": null,
+   "draft_title": null,
+   "link_prospectus": null,
+   "link_trust_indenture": null,
+   "link_presentation": null,
+   "securities": [
+    {
+     "security_type": "אג\"ח",
+     "name": "",
+     "maalot_rating": null,
+     "midroog_rating": null
+    }
+   ],
+   "chp_number": "520037789"
+  },
+  {
    "id": 10473,
    "maya_report_id": 1786703,
    "company_name": "אאורה",
@@ -134,16 +155,16 @@
    "chp_number": "1811308"
   },
   {
-   "id": 10486,
-   "maya_report_id": 1788285,
+   "id": 10490,
+   "maya_report_id": 1788459,
    "company_name": "ריט אזורים ליוי",
    "is_new_company": false,
    "new_company_type": null,
    "draft_no": 1,
    "draft_title": "טיוטת דו\"ח הצעת מדף",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1785864",
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1639787",
-   "link_presentation": "https://maya.tase.co.il/he/reports/1632300",
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1788459",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1788459",
+   "link_presentation": null,
    "securities": [
     {
      "security_type": "אג\"ח",
@@ -503,6 +524,29 @@
    ],
    "carried": true,
    "last_seen": "2026-12-12"
+  },
+  {
+   "chp_number": "516117181",
+   "company_name": "ריט אזורים ליוי",
+   "draft_no": 1,
+   "draft_title": "טיוטת דו\"ח הצעת מדף",
+   "id": 10486,
+   "is_new_company": false,
+   "link_presentation": "https://maya.tase.co.il/he/reports/1632300",
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1785864",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1639787",
+   "maya_report_id": 1788285,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": "ilBBB+",
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-14"
   }
  ],
  "open": [
@@ -530,6 +574,81 @@
     }
    ],
    "chp_number": "516901774"
+  },
+  {
+   "offer_number": 1241785,
+   "issuer_id": 323,
+   "issuer_name": "מליסרון",
+   "is_new_company": false,
+   "begins_at": "2026-12-14T08:30:00",
+   "ends_at": "2026-12-14T15:30:00",
+   "offer_type": "מחיר",
+   "offering_type": "הצעה אחידה",
+   "interest": 0.25,
+   "is_variable_interest": false,
+   "price_per_unit": 1088.5,
+   "link_offer_report": "https://maya.tase.co.il/he/reports/1788419",
+   "securities": [
+    {
+     "security_id": 3230422,
+     "security_name": "מליסרון   אגח כ",
+     "security_type": "אג\"ח קונצרני",
+     "linkage_type": "מדד",
+     "maalot_rating": "ilAA",
+     "midroog_rating": null
+    }
+   ],
+   "chp_number": "520037789"
+  },
+  {
+   "offer_number": 1241793,
+   "issuer_id": 323,
+   "issuer_name": "מליסרון",
+   "is_new_company": false,
+   "begins_at": "2026-12-14T08:30:00",
+   "ends_at": "2026-12-14T15:30:00",
+   "offer_type": "מחיר",
+   "offering_type": "הצעה אחידה",
+   "interest": 2.95,
+   "is_variable_interest": false,
+   "price_per_unit": 1020,
+   "link_offer_report": "https://maya.tase.co.il/he/reports/1788419",
+   "securities": [
+    {
+     "security_id": 1233238,
+     "security_name": "מליסרון  אגח כב",
+     "security_type": "אג\"ח קונצרני",
+     "linkage_type": "מדד",
+     "maalot_rating": "ilAA",
+     "midroog_rating": null
+    }
+   ],
+   "chp_number": "520037789"
+  },
+  {
+   "offer_number": 1194646,
+   "issuer_id": 2413,
+   "issuer_name": "זפירוס",
+   "is_new_company": false,
+   "begins_at": "2026-12-14T10:00:00",
+   "ends_at": "2026-12-14T17:00:00",
+   "offer_type": "מחיר",
+   "offering_type": "הצעה אחידה",
+   "interest": 5.96,
+   "is_variable_interest": false,
+   "price_per_unit": 1031,
+   "link_offer_report": "https://maya.tase.co.il/he/reports/1788423",
+   "securities": [
+    {
+     "security_id": 1222231,
+     "security_name": "זפירוס    אגח א",
+     "security_type": "אג\"ח קונצרני",
+     "linkage_type": "ללא",
+     "maalot_rating": null,
+     "midroog_rating": "A3.il"
+    }
+   ],
+   "chp_number": "516537560"
   }
  ],
  "companies": [
@@ -604,6 +723,13 @@
    ]
   },
   {
+   "chp_number": "516537560",
+   "name": "זפירוס",
+   "statuses": [
+    "בהנפקה"
+   ]
+  },
+  {
    "chp_number": "516901774",
    "name": "פאי פלוס",
    "statuses": [
@@ -643,6 +769,14 @@
    "name": "אלקטרה",
    "statuses": [
     "הנפקה עתידית"
+   ]
+  },
+  {
+   "chp_number": "520037789",
+   "name": "מליסרון",
+   "statuses": [
+    "הנפקה עתידית",
+    "בהנפקה"
    ]
   },
   {
