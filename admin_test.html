@@ -242,6 +242,17 @@
     .table-wrap { overflow: visible; }
     thead th, thead th.sortable { position: sticky; top: 56px; z-index: 6; box-shadow: 0 1px 0 var(--border); }
   }
+  /* מסך מחשב צר (מחשב נייד): העמודות הרחבות מצטמצמות כדי שעמודות הצד השמאלי (מסמכים, קטגוריות, פעולות) לא ייחתכו מחוץ למסך */
+  @media (max-width: 1580px) {
+    col.c-name2   { width: 215px; }
+    col.c-details { width: 200px; }
+    col.c-notes   { width: 180px; }
+  }
+  /* צר עוד יותר: הטבלה נגללת לרוחב בתוך המסגרת (במקום לברוח שמאלה מחוץ לעמוד) */
+  @media (min-width: 900px) and (max-width: 1419px) {
+    .table-wrap { overflow-x: auto; }
+    thead th, thead th.sortable { position: static; }
+  }
   thead th:first-child { border-radius: 10px 0 0 0; }
   thead th:last-child  { border-radius: 0 10px 0 0; }
   tbody tr { transition: background .1s; }
@@ -1465,9 +1476,9 @@ function admRowsHtml(items, grp0) {
                   b.tase_has_agch === "יש" ? `<span style="color:var(--green);font-weight:500;">✓ יש</span>` :
                   b.tase_has_agch === "אין" ? `<span style="color:var(--light);font-size:12px;">אין</span>` : "—"
                 }${!b0._isSub && window.BD ? BD.btn(b) : ""}</td>
-                <td class="agch-col" style="text-align:center;vertical-align:top;padding-top:6px;">
+                <td class="agch-col" style="text-align:center;vertical-align:top;padding:6px 6px 0;">
                   <select onchange="agchChange('${b.id}', this)"
-                    style="padding:4px 6px;border:1px solid var(--border);border-radius:5px;font-size:12px;background:var(--bg);color:var(--text);cursor:pointer;direction:rtl;">
+                    style="max-width:100%;padding:4px 6px;border:1px solid var(--border);border-radius:5px;font-size:12px;background:var(--bg);color:var(--text);cursor:pointer;direction:rtl;">
                     <option value=""   ${!b.agch_approved?"selected":""}>—</option>
                     <option value="כן" ${b.agch_approved==="כן"?"selected":""} ${b.visibility===BONDS_ONLY?"disabled":""} title="אג&quot;ח לאותן רשימות של היתר החברה">כמו החברה</option>
                     <option value="${AGCH_BOTH}" ${b.agch_approved===AGCH_BOTH?"selected":""}>פרטי + כללי</option>
