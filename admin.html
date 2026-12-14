@@ -844,6 +844,10 @@
   tr.sub-row td.biz-name { padding-inline-start:26px; }
   /* תת-שורות אג"ח: צרות, ופס צבע שלא מגיע לקצוות הטבלה (מתחיל בהזחה מימין ונגמר אחרי עמודת הת"ע כללי) */
   .admin-tbl tbody tr:nth-child(even) { background: transparent; }
+  /* אזור האג"ח: עמודות "אג"ח בורסה" ו"אישור אג"ח" ברקע כחול חלש (כמו פס תת-שורות האג"ח); בשורות של חברה עם אג"ח - חזק יותר */
+  .admin-tbl th.agch-col { background: #e8eef6; }
+  .admin-tbl td.agch-col { background: rgba(63, 110, 168, .055); }
+  .admin-tbl tr.has-agch td.agch-col { background: rgba(63, 110, 168, .15); }
   .admin-tbl tbody tr.alt, .admin-tbl tbody tr.bond-sub.alt:hover { background: var(--row-alt); }
   .admin-tbl tbody tr.bond-sub:not(.alt):hover { background: transparent; }
   /* חברה + תת-שורות אג"ח: בלי קו ביניהן; פס כחול בצד ימין מהחברה עד האג"ח האחרונה, שמתעקל פנימה בתחתית */
@@ -1380,8 +1384,8 @@ function renderAdminTable() {
             <th>אזור</th>
             <th>הערות (עריכה ישירה) · היכן להציג</th>
             <th style="text-align:center;">פרטי/כללי</th>
-            <th style="text-align:center;">אג"ח בורסה</th>
-            <th style="text-align:center;">אישור אג"ח</th>
+            <th class="agch-col" style="text-align:center;">אג"ח בורסה</th>
+            <th class="agch-col" style="text-align:center;">אישור אג"ח</th>
             <th style="text-align:center;">הת"ע פרטי</th>
             <th style="text-align:center;">הת"ע כללי</th>
             <th style="text-align:center;">מסמכים נוספים לבדיקה</th>
@@ -1430,7 +1434,7 @@ function admRowsHtml(items, grp0) {
             const b = pendingNotes[b0.id] !== undefined ? { ...b0, notes: pendingNotes[b0.id], notes_scope: "" } : b0;
             const bsubs = (window.PD && PD.bondDocs) ? PD.bondDocs(b.id) : [], alt = gi % 2 ? " alt" : "";          // חברה עם תת-שורות אג"ח: קבוצה אחת (אותו רקע, מסגרת ופס צבע בצד)
             return `
-              <tr class="${b0._isSub ? "sub-row" : ""}${alt}${bsubs.length ? " has-bonds" : ""}">
+              <tr class="${b0._isSub ? "sub-row" : ""}${alt}${bsubs.length ? " has-bonds" : ""}${b.tase_has_agch === "יש" || b.has_agch_any === "יש" ? " has-agch" : ""}">
                 <td class="biz-cell"><div class="kv"><span class="k"></span><span class="v biz-name">${b0._isSub ? "↳ " : ""}${(b.chp_number || "").toString().trim() ? escHtml(((b0._isSub ? b.permit_name : "") || b.registrar_name || b.permit_name || "").trim() || "—") : `<input type="text" value="${escHtml((b.permit_name || b.registrar_name || "").trim())}" title="עסק בלי ח.פ.: אפשר לעדכן את השם" onchange="nameInline('${b.id}', this.value)" style="width:100%;box-sizing:border-box;padding:4px 6px;border:1px solid var(--border);border-radius:5px;font-size:13px;background:var(--bg);color:var(--text);">`}</span>${hebBox(b0)}${(b.chp_number || "").toString().trim() ? `${samePermitName(b) ? `<span class="k"></span><span class="v pn-same"><span class="pn-txt">שם זהה בהיתר עסקה</span> <button type="button" class="pn-edit" onclick="pnEdit(this)" title="עריכת השם בהיתר עסקה">✏️</button><input type="text" style="display:none" value="${escHtml((b.permit_name || b.registrar_name || "").trim())}" title="שם בהיתר עסקה" onchange="permitNameSave('${b.id}', this.value)" data-s="width:100%;box-sizing:border-box;padding:4px 6px;border:1px solid var(--border);border-radius:5px;font-size:13px;background:var(--bg);color:var(--text);"></span>` : `<span class="k">שם בהיתר עסקה</span><span class="v">${(b.chp_number || "").toString().trim() ? `<input type="text" value="${escHtml((b.permit_name || b.registrar_name || "").trim())}" title="שם בהיתר עסקה" onchange="permitNameSave('${b.id}', this.value)" style="width:100%;box-sizing:border-box;padding:4px 6px;border:1px solid var(--border);border-radius:5px;font-size:13px;background:var(--bg);color:var(--text);">` : '<span style="color:var(--light)">—</span>'}</span>`}` : ""}</div>${!b0._isSub && (b.chp_number || "").toString().trim() ? subAddWidget(b.id) : ""}</td>
                 <td class="det-cell"><div class="kv"><span class="k">${chpLbl(b.chp_number, b.biz_type)}</span><span class="v" style="direction:ltr;text-align:right;">${(b.chp_number || "").toString().trim() || b0._isSub ? (escHtml(chpShown(b.chp_number))||"—") : `<button type="button" class="btn-ghost" style="padding:1px 8px;font-size:12px;direction:rtl" onclick="addChp('${b.id}')">➕ הוספת ח.פ.</button>`}</span>
                   <span class="k">סוג עסק</span><span class="v">${escHtml(b.biz_type)||"—"}${b.registry_status && !/^פעיל/.test(b.registry_status) ? ` <span style="${/^(מחוסל|חיסול|מחוק|נגרע)/.test(b.registry_status)?"color:var(--red);font-weight:500;":/^בפרוק/.test(b.registry_status)?"color:#b85c00;font-weight:500;":"color:var(--muted);"}">(${escHtml(b.registry_status)})</span>` : ""}</span>
@@ -1456,11 +1460,11 @@ function admRowsHtml(items, grp0) {
                     <option value="${BONDS_ONLY}" ${b.visibility===BONDS_ONLY?"selected":""} title="אין היתר לחברה עצמה - רק לאג&quot;ח שלה: לא ברשימת החברות באתר">רק לאג"ח</option>
                   </select>
                 </td>
-                <td style="text-align:center;font-size:13px;">${
+                <td class="agch-col" style="text-align:center;font-size:13px;">${
                   b.tase_has_agch === "יש" ? `<span style="color:var(--green);font-weight:500;">✓ יש</span>` :
                   b.tase_has_agch === "אין" ? `<span style="color:var(--light);font-size:12px;">אין</span>` : "—"
                 }</td>
-                <td style="text-align:center;vertical-align:top;padding-top:6px;">
+                <td class="agch-col" style="text-align:center;vertical-align:top;padding-top:6px;">
                   <select onchange="agchChange('${b.id}', this)"
                     style="padding:4px 6px;border:1px solid var(--border);border-radius:5px;font-size:12px;background:var(--bg);color:var(--text);cursor:pointer;direction:rtl;">
                     <option value=""   ${!b.agch_approved?"selected":""}>—</option>
