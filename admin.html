@@ -1460,7 +1460,7 @@ function admRowsHtml(items, grp0) {
                   b.tase_has_agch === "יש" ? `<span style="color:var(--green);font-weight:500;">✓ יש</span>` :
                   b.tase_has_agch === "אין" ? `<span style="color:var(--light);font-size:12px;">אין</span>` : "—"
                 }</td>
-                <td style="text-align:center;">
+                <td style="text-align:center;vertical-align:top;padding-top:6px;">
                   <select onchange="agchChange('${b.id}', this)"
                     style="padding:4px 6px;border:1px solid var(--border);border-radius:5px;font-size:12px;background:var(--bg);color:var(--text);cursor:pointer;direction:rtl;">
                     <option value=""   ${!b.agch_approved?"selected":""}>—</option>
@@ -1471,7 +1471,7 @@ function admRowsHtml(items, grp0) {
                     <option value="לא" ${b.agch_approved==="לא"?"selected":""}>לא</option>
                     <option value="בחירת אג&quot;ח מסוימים" ${b.agch_approved===BOND_PICK?"selected":""}>אג"ח מסוימים</option>
                   </select>${!b0._isSub && window.PD && PD.openBondsManage && (b.chp_number || "").toString().trim() && (b.tase_has_agch === "יש" || b.has_agch_any === "יש" || b.agch_approved === BOND_PICK || bsubs.length)
-                    ? `<div style="margin-top:4px"><button type="button" class="btn-ghost" style="padding:2px 8px;font-size:12px" onclick="PD.openBondsManage('${b.id}')" title="רק האג&quot;ח של החברה והשטרות שלהן">📄 ניהול שטרות אג"ח</button></div>` : ""}${b.agch_approved === BOND_PICK ? (() => {
+                    ? `<div style="margin-top:4px"><button type="button" class="btn-ghost" style="padding:2px 6px;font-size:11.5px;line-height:1.2;white-space:normal;display:inline-flex;align-items:center;gap:4px;text-align:center" onclick="PD.openBondsManage('${b.id}')" title="רק האג&quot;ח של החברה והשטרות שלהן"><span>📄</span><span>ניהול שטרות<br>אג"ח</span></button></div>` : ""}${b.agch_approved === BOND_PICK ? (() => {
                     const sel = (window.PD && PD.apprOf) ? PD.apprOf(b.chp_number) : [];
                     const sc = { private: " (רק פרטי)", general: " (רק כללי)" };
                     return `<div style="margin-top:4px"><button type="button" class="btn-ghost" style="padding:2px 8px;font-size:12px" onclick="openBondPicker('${b.id}')">לבחירת אג"ח</button></div>`
