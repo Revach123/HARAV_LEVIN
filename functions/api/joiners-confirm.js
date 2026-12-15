@@ -54,7 +54,7 @@ async function sendNedarimRange(request, env) {
   const origin = new URL(request.url).origin; let ok = 0, failed = 0;
   for (const { r, p, email } of todo.slice(0, BATCH)) {
     const d = String(r.submitted_at || "").slice(0, 10).split("-").reverse().join("/");
-    const sentOk = await sendConfirmation(env, email, { first: p.first || "", last: p.last || "", id: p.id || "", date: d, all: !!p.all, companies: String(p.companies || "").split(",").map(x => x.trim()).filter(Boolean), origin, intro: `מצורף אישור על הצטרפותך מתאריך ${d}.` });
+    const sentOk = await sendConfirmation(env, email, { first: p.first || "", last: p.last || "", id: p.id || "", idType: p.id_type, date: d, all: !!p.all, companies: String(p.companies || "").split(",").map(x => x.trim()).filter(Boolean), origin, intro: `מצורף אישור על הצטרפותך מתאריך ${d}.` });
     if (sentOk) { await env.DB.prepare("INSERT OR REPLACE INTO joiner_mail (id, sent_at) VALUES (?, datetime('now'))").bind(r.id).run(); ok++; } else failed++;
   }
   return out({ ok: true, sent: ok, failed, remaining: Math.max(0, todo.length - ok - failed), to_send_before: todo.length });
@@ -86,7 +86,7 @@ export async function onRequestPost({ request, env }) {
     if (!validEmail(email)) { results.push({ id, status: "no_email" }); continue; }
     const d = String(r.submitted_at || "").slice(0, 10).split("-").reverse().join("/");
     const companies = String(p.companies || "").split(",").map(x => x.trim()).filter(Boolean);
-    const ok = await sendConfirmation(env, email, { first: p.first || "", last: p.last || "", id: p.id || "", date: d, all: !!p.all, companies, origin,
+    const ok = await sendConfirmation(env, email, { first: p.first || "", last: p.last || "", id: p.id || "", idType: p.id_type, date: d, all: !!p.all, companies, origin,
       intro: `מצורף אישור על הצטרפותך מתאריך ${d}.` });
     if (ok) await env.DB.prepare("INSERT OR REPLACE INTO joiner_mail (id, sent_at) VALUES (?, datetime('now'))").bind(id).run();
     results.push({ id, status: ok ? "sent" : "failed" });

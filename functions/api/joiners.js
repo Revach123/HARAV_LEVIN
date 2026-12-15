@@ -2,7 +2,7 @@ import { checkAdmin } from "./_shared/auth.js";
 import { removeRow } from "./joiner-self.js";
 import { noAuth } from "./_shared/permit-docs.js";
 import { importKey, decryptPii, importKeyForWrite, encryptPii, identHash } from "./_shared/joiners-crypto.js";
-import { normalizeId, normalizePhone, validEmail, clean, originOk, readJson, jerusalemNow, newRowId } from "./_shared/join-common.js";
+import { normalizeId, normalizePassport, identKey, normalizePhone, normalizePhoneIntl, validEmail, clean, originOk, readJson, jerusalemNow, newRowId } from "./_shared/join-common.js";
 // רשימת המצטרפים - מנהל בלבד, קריאה בלבד. הפרטים האישיים מוצפנים ב-D1 (AES-256-GCM) ומפוענחים כאן בלבד; לעולם לא נרשמים ללוג.
 // GET /api/joiners?offset=0&limit=400      → { total, cancels, rows: [{ id, submitted_at, cancelled_at, file_sha256, ident_hash, first, last, phone, email, id_number, ip, companies, all, extra }] }
 // GET /api/joiners?file=<sha256>           → קובץ אישור ההצטרפות (PDF) מהדלי הפרטי (רק קובץ שרשום ב-joiner_files)
@@ -13,7 +13,7 @@ import { normalizeId, normalizePhone, validEmail, clean, originOk, readJson, jer
 const H = { "Cache-Control": "no-store" };
 const out = (obj, status = 200) => Response.json(obj, { status, headers: H });
 const toRow = (r, p) => ({ id: r.id, submitted_at: r.submitted_at, cancelled_at: r.cancelled_at, file_sha256: r.file_sha256, ident_hash: r.ident_hash,
-  first: p.first || "", last: p.last || "", phone: p.phone || "", email: p.email || "", id_number: p.id || "", ip: p.ip || "", companies: p.companies || "", all: p.all || "", extra: p.extra || "", src: p.src || "",
+  first: p.first || "", last: p.last || "", phone: p.phone || "", email: p.email || "", id_number: p.id || "", id_type: p.id_type || "", ip: p.ip || "", companies: p.companies || "", all: p.all || "", extra: p.extra || "", src: p.src || "",
   undecryptable: !p.first && !p.last && !p.email && !p.phone ? 1 : 0 });
 // אינדקס לדפדוף רשימת המצטרפים (ר' onRequestGet). נוצר פעם אחת לכל isolate; IF NOT EXISTS - זול כשכבר קיים.
 let listIndexP = null;
@@ -173,8 +173,9 @@ function checkFields(b, old) {
   const changed = (k, cur) => k in b && String(b[k] ?? "") !== String(cur ?? "");
   if (changed("first", old.first)) { v.first = clean(b.first, 40); if (v.first.length < 2) errors.first = "נא למלא שם פרטי"; }
   if (changed("last", old.last)) { v.last = clean(b.last, 40); if (v.last.length < 2) errors.last = "נא למלא שם משפחה"; }
-  if (changed("id_number", old.id)) { const raw = clean(b.id_number, 20); v.id = raw ? normalizeId(raw) : ""; if (raw && !v.id) errors.id_number = "מספר תעודת הזהות אינו תקין"; }
-  if (changed("phone", old.phone)) { const raw = clean(b.phone, 30); v.phone = raw ? normalizePhone(raw) : ""; if (raw && !v.phone) errors.phone = "מספר הטלפון אינו תקין"; }
+  const pass = old.id_type === "passport";          // מצטרף שנרשם עם דרכון (תושב חו"ל): מספר דרכון וטלפון בינלאומי
+  if (changed("id_number", old.id)) { const raw = clean(b.id_number, 20); v.id = raw ? (pass ? normalizePassport(raw) : normalizeId(raw)) : ""; if (raw && !v.id) errors.id_number = pass ? "מספר הדרכון אינו תקין" : "מספר תעודת הזהות אינו תקין"; }
+  if (changed("phone", old.phone)) { const raw = clean(b.phone, 30); v.phone = raw ? (pass ? normalizePhoneIntl : normalizePhone)(raw) : ""; if (raw && !v.phone) errors.phone = "מספר הטלפון אינו תקין"; }
   if (changed("email", old.email)) { v.email = clean(b.email, 120); if (v.email && !validEmail(v.email)) errors.email = "כתובת הדוא\"ל אינה תקינה (אנגלית בלבד)"; }
   if (changed("companies", old.companies)) v.companies = clean(b.companies, 4000);
   if (changed("all", old.all)) v.all = b.all === true || b.all === "כן" ? "כן" : "";
@@ -399,7 +400,7 @@ export async function onRequestPut({ request, env }) {
     }
     if (Object.keys(errors).length) return out({ ok: false, errors }, 422);
     const p = { ...old, ...v };
-    const ih = "id" in v ? await identHash(env, v.id) : r.ident_hash;
+    const ih = "id" in v ? await identHash(env, identKey(v.id, old.id_type)) : r.ident_hash;
     await env.DB.prepare("UPDATE joiners SET pii = ?, ident_hash = ?, cancelled_at = ? WHERE id = ?").bind(await encryptPii(wkey, r.id, p), ih, cancelled, r.id).run();
     return out({ ok: true, row: toRow({ ...r, cancelled_at: cancelled, ident_hash: ih }, p) });
   } catch { return out({ error: "שגיאה בשמירה" }, 500); }

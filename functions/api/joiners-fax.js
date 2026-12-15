@@ -31,7 +31,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   }
   const d = String(r.submitted_at || "").slice(0, 10).split("-").reverse().join("/");
   const companies = String(p.companies || "").split(",").map(s => s.trim()).filter(Boolean);
-  const ok = await queueFaxConfirmation(env, waitUntil, "adm", fax, { first: p.first || "", last: p.last || "", id: p.id || "", date: d, all: !!p.all, companies,
+  const ok = await queueFaxConfirmation(env, waitUntil, "adm", fax, { first: p.first || "", last: p.last || "", id: p.id || "", idType: p.id_type, date: d, all: !!p.all, companies,
     origin: new URL(request.url).origin, intro: `מצורף אישור על הצטרפותך מתאריך ${d}.` }, r.id);
   return ok ? out({ ok: true, status: "pending" }) : out({ error: "הרישום לתור הפקסים נכשל" }, 500);
 }
