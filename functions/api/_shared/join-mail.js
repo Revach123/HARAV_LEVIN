@@ -8,8 +8,9 @@ import { DEFAULT_LONG, getAgreement, plain } from "./agreement.js";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // intro = משפט פתיחה (בשליחה חוזרת מהניהול). בלי בחירה ידועה (לא "כל החברות" ולא רשימה, למשל הרשמה מנדרים פלוס) - שורות הבחירה מושמטות
-export function buildConfirmation({ first, last, id, date, all, companies, origin, intro, agreement, agreementTitle }) {
-  const name = `${first} ${last}`.trim();
+// idType = "passport" (תושב חו"ל שנרשם עם דרכון) -> "דרכון" במקום "ת.ז."
+export function buildConfirmation({ first, last, id, idType, date, all, companies, origin, intro, agreement, agreementTitle }) {
+  const name = `${first} ${last}`.trim(), idLbl = idType === "passport" ? "דרכון" : "ת.ז.";
   companies = companies || [];
   const known = !!all || companies.length > 0;
   const choice = all ? "לבחירת כל החברות שנרשמו וירשמו בהמשך" : "לבחירה מתוך רשימה: " + companies.join(", ");
@@ -24,7 +25,7 @@ ${intro ? `<p style="margin:0 0 12px;font-size:15px;font-weight:bold;text-align:
 <div style="text-align:center;border-bottom:2px solid #1b6b52;padding-bottom:14px;margin-bottom:18px">
 <img src="${esc(origin)}/logo.png" alt="מכון היתר עיסקא למהדרין" height="80" style="height:80px;width:auto">
 <h1 style="margin:10px 0 0;font-size:24px;color:#1b6b52">אישור רישום למכון היתר עיסקא למהדרין</h1></div>
-<p style="margin:0 0 10px;font-size:17px;line-height:1.7">שלום ${esc(name)} ת.ז. ${esc(id)},</p>
+<p style="margin:0 0 10px;font-size:17px;line-height:1.7">שלום ${esc(name)} ${idLbl} ${esc(id)},</p>
 <p style="margin:0 0 10px;font-size:16px;line-height:1.7">הרינו לאשר בזאת שהתקבל הרישום למכון היתר עיסקא למהדרין. פרטי ההצטרפות נשמרו במכון.</p>
 <p style="margin:0 0 6px;font-size:16px"><b>תאריך:</b> ${esc(date)}</p>
 ${known ? `<p style="margin:0 0 6px;font-size:15px"><b>התקשרות:</b> ${esc(pick)}</p>` : ""}
@@ -36,7 +37,7 @@ ${agr.map(p).join("")}${known ? `<p style="margin:8px 0 0;font-size:14px;line-he
 </div></div>
 <p style="text-align:center;font-size:12px;color:#6b7b7b;margin:14px 0 0">מייל זה נשלח אוטומטית. אין צורך להשיב עליו.</p>
 </div></body></html>`;
-  const text = [...(intro ? [intro, ""] : []), "אישור רישום למכון היתר עיסקא למהדרין", "", `שלום ${name} ת.ז. ${id},`, "הרינו לאשר בזאת שהתקבל הרישום למכון היתר עיסקא למהדרין. פרטי ההצטרפות נשמרו במכון.", `תאריך: ${date}`, ...(known ? [`התקשרות: ${pick}`] : []), "", agreementTitle || "שטר רישום להיתר עיסקא פרטי", ...agr.map(plain), ...(known ? ["התקשרותי על פי השטר: " + choice] : []), "", "מכון היתר עיסקא למהדרין", 'דוא"ל: SL5742214@gmail.com · טלפון: 052-7117041'].join("\n");
+  const text = [...(intro ? [intro, ""] : []), "אישור רישום למכון היתר עיסקא למהדרין", "", `שלום ${name} ${idLbl} ${id},`, "הרינו לאשר בזאת שהתקבל הרישום למכון היתר עיסקא למהדרין. פרטי ההצטרפות נשמרו במכון.", `תאריך: ${date}`, ...(known ? [`התקשרות: ${pick}`] : []), "", agreementTitle || "שטר רישום להיתר עיסקא פרטי", ...agr.map(plain), ...(known ? ["התקשרותי על פי השטר: " + choice] : []), "", "מכון היתר עיסקא למהדרין", 'דוא"ל: SL5742214@gmail.com · טלפון: 052-7117041'].join("\n");
   return { html, text };
 }
 
@@ -82,7 +83,7 @@ export async function sendConfirmation(env, to, data) {
 // התראה לבעל האתר על בקשת ביטול הצטרפות חדשה
 export const CANCEL_NOTIFY_TO = "sl5742214@gmail.com";
 export async function sendCancelNotice(env, d) {
-  const rows = [["שם", d.name], ["טלפון", d.phone], ["דוא\"ל", d.email], ["ת.ז.", d.id], ["תאריך הבקשה", d.when], ["הותאם מצטרף ונסמן כמבוטל", d.matched ? "כן" : "לא (יש להתאים ידנית)"]].filter(r => r[1]);
+  const rows = [["שם", d.name], ["טלפון", d.phone], ["דוא\"ל", d.email], ["ת.ז. / דרכון", d.id], ["תאריך הבקשה", d.when], ["הותאם מצטרף ונסמן כמבוטל", d.matched ? "כן" : "לא (יש להתאים ידנית)"]].filter(r => r[1]);
   const html = `<div dir="rtl" style="font-family:Arial,Helvetica,sans-serif;font-size:16px;color:#1f2d2d"><h2 style="color:#b3261e;margin:0 0 10px">בקשת ביטול הצטרפות</h2><table style="border-collapse:collapse">`
     + rows.map(([k, v]) => `<tr><td style="padding:4px 14px 4px 0;color:#555">${esc(k)}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join("") + `</table></div>`;
   const text = "בקשת ביטול הצטרפות\n" + rows.map(([k, v]) => `${k}: ${v}`).join("\n");

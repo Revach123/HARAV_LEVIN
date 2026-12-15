@@ -2746,7 +2746,7 @@
     { k: "date", h: "תאריך", nar: 1, ltr: 1, v: r => jDate(r.submitted_at) },
     { k: "first", h: "שם פרטי", v: r => r.first },
     { k: "last", h: "שם משפחה", v: r => r.last },
-    { k: "id", h: "ת.ז.", nar: 1, ltr: 1, v: r => r.id_number },
+    { k: "id", h: "ת.ז.", nar: 1, ltr: 1, v: r => r.id_number + (r.id_type === "passport" ? " (דרכון)" : "") },
     { k: "phone", h: "טלפון", nar: 1, ltr: 1, v: r => `${r.phone} ${jX(r).phone2}`.trim() },          // הטלפון הנוסף מוצג מתחת לעיקרי (ומסונן יחד איתו)
     { k: "fax", h: "פקס", nar: 1, ltr: 1, v: r => jX(r).fax },
     { k: "email", h: 'דוא"ל', ltr: 1, v: r => r.email },

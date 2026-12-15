@@ -17,6 +17,25 @@ export function normalizePhone(v) {
   if (d.startsWith("972")) d = "0" + d.slice(3);
   return /^0\d{8,9}$/.test(d) ? d : "";
 }
+
+// ── תושבי חו"ל: דרכון במקום ת.ז. ──
+// מספר דרכון: אותיות לועזיות וספרות (5-15, לפחות ספרה אחת), בלי רווחים / מקפים; מוחזר באותיות גדולות, או "" אם לא תקין
+export function normalizePassport(v) {
+  const s = String(v || "").toUpperCase().replace(/[\s\-./]/g, "");
+  return /^[A-Z0-9]{5,15}$/.test(s) && /\d/.test(s) ? s : "";
+}
+// מפתח לאיתור כפילויות (ident_hash): לדרכון קידומת "P:", כדי שמספר דרכון לא יתנגש בת.ז. עם אותן ספרות
+export const identKey = (id, idType) => (id ? (idType === "passport" ? "P:" + id : id) : "");
+// טלפון לבעל דרכון: ישראלי (כמו normalizePhone), או בינלאומי שמתחיל ב-+ או 00 (8-15 ספרות) -> "+ספרות"
+export function normalizePhoneIntl(v) {
+  const il = normalizePhone(v);
+  if (il) return il;
+  const s = String(v || "").trim();
+  if (!/^(\+|00)/.test(s)) return "";
+  const d = s.replace(/\D/g, "").replace(/^00/, "");
+  if (d.startsWith("972")) return normalizePhone(d);
+  return d.length >= 8 && d.length <= 15 ? "+" + d : "";
+}
 // אותיות לועזיות בלבד (תווי ASCII ללא רווחים)
 export const validEmail = v => v.length <= 120 && /^[\x21-\x7e]+@[\x21-\x7e]+\.[\x21-\x7e]{2,}$/.test(v) && !/[<>"']/.test(v);
 // טקסט חופשי: מסיר תווי בקרה, מקצץ רווחים ומגביל אורך

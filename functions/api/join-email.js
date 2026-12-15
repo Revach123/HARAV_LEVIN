@@ -17,7 +17,7 @@
 import { sendMail, sendConfirmation, saveConfirmationFile, CANCEL_NOTIFY_TO } from './_shared/join-mail.js';
 import { DEFAULT_LONG, getAgreement, plain } from './_shared/agreement.js';
 import { importKeyForWrite, encryptPii, identHash } from './_shared/joiners-crypto.js';
-import { normalizeId, normalizePhone, validEmail, clean, jerusalemNow, newRowId } from './_shared/join-common.js';
+import { normalizeId, normalizePassport, identKey, normalizePhone, normalizePhoneIntl, validEmail, clean, jerusalemNow, newRowId } from './_shared/join-common.js';
 import { onRequestGet as listsGet } from './lists.js';
 import { buildAmp, makeToken } from './_shared/join-amp.js';
 
@@ -29,7 +29,9 @@ export const FIELDS = [
   ['first', 'שם פרטי', '', true],
   ['last', 'שם משפחה', '', true],
   ['id', 'תעודת זהות', '9 ספרות', true],
-  ['phone', 'טלפון', 'למשל 0501234567', true],
+  ['passport', 'דרכון', 'לתושבי חו"ל בלבד, במקום תעודת זהות', false],
+  ['country', 'מדינה', 'לבעלי דרכון: המדינה שהנפיקה אותו', false],
+  ['phone', 'טלפון', 'למשל 0501234567; בחו"ל עם קידומת המדינה, למשל +1 212 555 1234', true],
   ['phone2', 'טלפון נוסף', 'לא חובה', false],
   ['city', 'עיר', '', true],
   ['street', 'רחוב', '', true],
@@ -153,15 +155,21 @@ export function pickCompanies(value, names) {
 export function checkForm(f, names) {
   const errors = [], v = {};
   v.first = clean(f.first, 40); v.last = clean(f.last, 40);
-  v.id = normalizeId(f.id || ''); v.phone = normalizePhone(f.phone || ''); v.phone2 = f.phone2 ? normalizePhone(f.phone2) : '';
+  // תושב חו"ל: שורת "דרכון" מלאה ושורת "תעודת זהות" ריקה -> דרכון + מדינה, וטלפון גם בינלאומי (+...)
+  const passport = !clean(f.id, 20) && !!clean(f.passport, 30), normPhone = passport ? normalizePhoneIntl : normalizePhone;
+  v.idType = passport ? 'passport' : 'id'; v.country = passport ? clean(f.country, 60) : '';
+  v.id = passport ? normalizePassport(f.passport) : normalizeId(f.id || ''); v.phone = normPhone(f.phone || ''); v.phone2 = f.phone2 ? normPhone(f.phone2) : '';
   v.city = clean(f.city, 60); v.street = clean(f.street, 80); v.house = clean(f.house, 12); v.fax = clean(f.fax, 30);
   const pc = pickCompanies(f.companies || '', names);
   v.all = pc.all; v.companies = pc.companies;
   v.approve = clean(f.approve, 60);
   if (v.first.length < 2) errors.push('שם פרטי');
   if (v.last.length < 2) errors.push('שם משפחה');
-  if (!v.id) errors.push(f.id ? 'תעודת זהות - המספר אינו תקין (9 ספרות)' : 'תעודת זהות');
-  if (!v.phone) errors.push(f.phone ? 'טלפון - המספר אינו תקין' : 'טלפון');
+  if (passport) {
+    if (!v.id) errors.push('דרכון - המספר אינו תקין (אותיות באנגלית וספרות)');
+    if (v.country.length < 2) errors.push('מדינה - המדינה שהנפיקה את הדרכון');
+  } else if (!v.id) errors.push(f.id ? 'תעודת זהות - המספר אינו תקין (9 ספרות)' : 'תעודת זהות (תושבי חו"ל: מספר דרכון בשורת "דרכון")');
+  if (!v.phone) errors.push(f.phone ? (passport ? 'טלפון - המספר אינו תקין (בחו"ל: עם קידומת המדינה, למשל +1 212 555 1234)' : 'טלפון - המספר אינו תקין') : 'טלפון');
   if (f.phone2 && !v.phone2) errors.push('טלפון נוסף - המספר אינו תקין');
   if (v.city.length < 2) errors.push('עיר');
   if (v.street.length < 2) errors.push('רחוב');
@@ -295,7 +303,7 @@ export async function onRequestPost({ request, env }) {
 
 export async function save(env, v, email, messageId, origin, channel = 'מייל') {
   const key = await importKeyForWrite(env);
-  const ih = await identHash(env, v.id);
+  const ih = await identHash(env, identKey(v.id, v.idType));
   const recent = await env.DB.prepare('SELECT id FROM joiners WHERE ident_hash = ? AND submitted_at >= ? LIMIT 1')
     .bind(ih, jerusalemNow(new Date(Date.now() - 3 * 60000))).first();
   if (recent) return;
@@ -303,6 +311,7 @@ export async function save(env, v, email, messageId, origin, channel = 'מייל
   const address = [v.street, v.house].filter(Boolean).join(' ');          // רחוב ומספר בית; העיר בשדה נפרד (כמו בטופס באתר), ובניהול מוצגת בשורה נוספת
   const extra = {
     'ערוץ': channel,
+    ...(v.idType === 'passport' ? { 'סוג מזהה': 'דרכון (תושב חו"ל)', 'מדינה': v.country } : {}),
     ...(v.phone2 ? { 'טלפון נוסף': v.phone2 } : {}),
     ...(v.fax ? { 'פקס': v.fax } : {}),
     'כתובת': address, 'עיר': v.city, 'רחוב': v.street, ...(v.house ? { 'מספר בית': v.house } : {}),
@@ -311,11 +320,11 @@ export async function save(env, v, email, messageId, origin, channel = 'מייל
     ...(messageId ? { 'מזהה הודעה': clean(messageId, 200) } : {}),
   };
   const payload = {
-    first: v.first, last: v.last, phone: v.phone, email, id: v.id, ip: '',
+    first: v.first, last: v.last, phone: v.phone, email, id: v.id, ...(v.idType === 'passport' ? { id_type: 'passport', country: v.country } : {}), ip: '',
     companies: v.companies.join(', '), all: v.all ? 'כן' : '',
     pdf: '', extra: JSON.stringify(extra), src: 'email',
   };
-  const conf = { first: v.first, last: v.last, id: v.id, date: now.slice(0, 10).split('-').reverse().join('/'), all: v.all, companies: v.companies, origin };
+  const conf = { first: v.first, last: v.last, id: v.id, idType: v.idType === 'passport' ? 'passport' : '', date: now.slice(0, 10).split('-').reverse().join('/'), all: v.all, companies: v.companies, origin };
   const sha = await saveConfirmationFile(env, conf);
   await env.DB.prepare("INSERT INTO joiners (id, submitted_at, cancelled_at, file_sha256, ident_hash, pii) VALUES (?, ?, '', ?, ?, ?)")
     .bind(rid, now, sha, ih, await encryptPii(key, rid, payload)).run();

@@ -1,11 +1,11 @@
 // functions/api/join-cancel.js
 // קליטת "טופס ביטול" מהאתר (join.html#cancel) לטבלה joiner_cancels (migrations/0017).
 //   POST /api/join-cancel   גוף: { name, phone, email, id (אופציונלי), form_date, t, website (honeypot) }
-// ת.ז. אופציונלית: אם נמסרה, ומתאימה למצטרף קיים, הוא מסומן אוטומטית כמבוטל (cancelled_at). בלי ת.ז. הבקשה נשמרת והמנהל מתאים ידנית.
+// ת.ז. או דרכון (תושבי חו"ל), אופציונלי: אם נמסר, ומתאימה למצטרף קיים, הוא מסומן אוטומטית כמבוטל (cancelled_at). בלי ת.ז. הבקשה נשמרת והמנהל מתאים ידנית.
 // התשובה זהה בכל המקרים (לא חושפת אם מישהו רשום).
 import { importKeyForWrite, encryptPii, identHash } from "./_shared/joiners-crypto.js";
 import { sendCancelNotice } from "./_shared/join-mail.js";
-import { reply, normalizeId, normalizePhone, validEmail, clean, originOk, readJson, jerusalemNow, newRowId } from "./_shared/join-common.js";
+import { reply, normalizeId, normalizePassport, identKey, normalizePhone, normalizePhoneIntl, validEmail, clean, originOk, readJson, jerusalemNow, newRowId } from "./_shared/join-common.js";
 
 export async function onRequestPost({ request, env, waitUntil }) {
   if (!originOk(request)) return reply({ ok: false, error: "הבקשה לא התקבלה" }, 403);
@@ -13,14 +13,16 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (!b) return reply({ ok: false, error: "הבקשה לא תקינה" }, 400);
   if (clean(b.website, 50) || (Number(b.t) || 0) < 3000) return reply({ ok: true });
 
-  const name = clean(b.name, 80), phone = normalizePhone(b.phone), email = clean(b.email, 120);
-  const rawId = clean(b.id, 20), id = rawId ? normalizeId(rawId) : "";
+  const name = clean(b.name, 80), phone = normalizePhoneIntl(b.phone), email = clean(b.email, 120);
+  // ת.ז. תקינה, אחרת מספר דרכון. מספר שתקין בשתי הצורות (ספרות בלבד) נבדק מול שתיהן
+  const rawId = clean(b.id, 20), idIl = rawId ? normalizeId(rawId) : "", idPass = rawId ? normalizePassport(rawId) : "";
+  const id = idIl || idPass;
   const errors = {};
   if (name.length < 2) errors.name = "נא למלא שם";
   if (!phone && !email) errors.phone = "נא למלא טלפון או דוא\"ל";
   if (clean(b.phone, 30) && !phone) errors.phone = "מספר הטלפון אינו תקין";
   if (email && !validEmail(email)) errors.email = "כתובת הדוא\"ל אינה תקינה";
-  if (rawId && !id) errors.id = "מספר תעודת הזהות אינו תקין";
+  if (rawId && !id) errors.id = "מספר תעודת הזהות / הדרכון אינו תקין";
   if (Object.keys(errors).length) return reply({ ok: false, errors }, 422);
 
   let key;
@@ -28,8 +30,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
   try {
     const rid = newRowId(), now = jerusalemNow();
     let matched = "";
-    if (id) {
-      const ih = await identHash(env, id);
+    for (const k of [identKey(idIl, "id"), identKey(idPass, "passport")].filter(Boolean)) {
+      const ih = await identHash(env, k);
       const r = await env.DB.prepare("UPDATE joiners SET cancelled_at = ? WHERE ident_hash = ? AND cancelled_at = ''").bind(now, ih).run();
       if (r && r.meta && r.meta.changes > 0) matched = "כן";
     }

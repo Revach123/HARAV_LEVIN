@@ -35,7 +35,7 @@ export async function onRequestPost({ request, env }) {
     const ref = await listByCode(env, origin, g('list'));
     const picked = fd.getAll('c').map((x) => ref.names[Number(x) - 1]).filter(Boolean);
     const f = {
-      first: g('first'), last: g('last'), id: g('id'), phone: g('phone'), phone2: g('phone2'),
+      first: g('first'), last: g('last'), id: g('id'), passport: g('passport'), country: g('country'), phone: g('phone'), phone2: g('phone2'),
       city: g('city'), street: g('street'), house: g('house'), fax: g('fax'),
       approve: g('approve') ? 'מאשר' : '',
     };

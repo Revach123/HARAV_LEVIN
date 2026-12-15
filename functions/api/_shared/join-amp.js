@@ -88,8 +88,9 @@ ${state}
 <input type="hidden" name="token" value="${esc(token)}">
 <input type="hidden" name="list" value="${esc(code)}">
 <div class="two">${field('first', 'שם פרטי', { min: 2, max: 40 })}${field('last', 'שם משפחה', { min: 2, max: 40 })}</div>
-${field('id', 'תעודת זהות', { hint: '9 ספרות', pattern: '[0-9]{5,9}', max: 9, mode: 'numeric', msg: 'מספר תעודת זהות - ספרות בלבד' })}
-<div class="two">${field('phone', 'טלפון', { pattern: '0[0-9\\-\\s]{8,11}', max: 14, mode: 'tel', msg: 'מספר טלפון ישראלי, למשל 0501234567' })}${field('phone2', 'טלפון נוסף', { hint: 'לא חובה', req: false, pattern: '0[0-9\\-\\s]{8,11}', max: 14, mode: 'tel', msg: 'מספר טלפון ישראלי' })}</div>
+${field('id', 'תעודת זהות', { hint: '9 ספרות; תושבי חו"ל - דרכון בשדות שלמטה', req: false, pattern: '[0-9]{5,9}', max: 9, mode: 'numeric', msg: 'מספר תעודת זהות - ספרות בלבד' })}
+<div class="two">${field('passport', 'דרכון', { hint: 'לתושבי חו"ל בלבד', req: false, pattern: '[A-Za-z0-9\\-\\s]{5,20}', max: 20, msg: 'אותיות באנגלית וספרות' })}${field('country', 'מדינה', { hint: 'לבעלי דרכון', req: false, max: 60 })}</div>
+<div class="two">${field('phone', 'טלפון', { hint: 'בחו"ל עם קידומת, למשל +1 212 555 1234', pattern: '(0|\\+|00)[0-9\\-\\s]{7,18}', max: 22, mode: 'tel', msg: 'מספר טלפון, למשל 0501234567 או +12125551234' })}${field('phone2', 'טלפון נוסף', { hint: 'לא חובה', req: false, pattern: '(0|\\+|00)[0-9\\-\\s]{7,18}', max: 22, mode: 'tel', msg: 'מספר טלפון' })}</div>
 <div class="two">${field('city', 'עיר', { min: 2 })}${field('street', 'רחוב', { min: 2, max: 80 })}</div>
 <div class="two">${field('house', 'מספר בית', { hint: 'לא חובה', req: false, pattern: '[0-9]{1,4}[א-ת]?', max: 5, msg: 'מספר בלבד (אפשר עם אות, למשל 12א)' })}${field('fax', 'פקס', { hint: 'לא חובה', req: false, max: 20, mode: 'tel' })}</div>
 

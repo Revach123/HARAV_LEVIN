@@ -1,7 +1,8 @@
 // functions/api/join.js
 // קליטת טופס "רישום לקוח להיתר עיסקא פרטי" מהאתר (join.html) לרשימת המצטרפים שמוצגת במסך המנהל.
 //   POST /api/join   Content-Type: application/json
-//   גוף: { first, last, id, phone, phone2, email, fax, city, address (רחוב ומספר בית), choice: "all"|"list", companies: [שם,...], consent: true,
+//   גוף: { first, last, id, id_type ("id" = ת.ז. | "passport" = דרכון לתושבי חו"ל, ואז גם country), phone, phone2, email, fax, city, address (רחוב ומספר בית),
+//          choice: "all"|"list", companies: [שם,...], consent: true,
 //          agreement_sha256, agreement_version, form_date, t (אלפיות שנייה מטעינת הדף), website (honeypot, חייב להיות ריק) }
 //   תשובה: { ok: true, ref } - מספר אסמכתא קצר, בלי שום פרט אישי.
 // הפרטים האישיים מוצפנים כאן (AES-256-GCM, המפתח JOINERS_KEY) באותו פורמט של joiners_import.py, ונכתבים לטבלה joiners (migrations/0017).
@@ -11,7 +12,7 @@ import { getAgreement } from "./_shared/agreement.js";
 import { queueFaxConfirmation } from "./_shared/join-fax-confirm.js";
 import { normFax } from "./_shared/ivr-fax.js";
 import { importKeyForWrite, encryptPii, identHash } from "./_shared/joiners-crypto.js";
-import { reply, normalizeId, normalizePhone, validEmail, clean, originOk, readJson, jerusalemNow, newRowId } from "./_shared/join-common.js";
+import { reply, normalizeId, normalizePassport, identKey, normalizePhone, normalizePhoneIntl, validEmail, clean, originOk, readJson, jerusalemNow, newRowId } from "./_shared/join-common.js";
 
 const MAX_BODY = 40 * 1024, MAX_COMPANIES = 300, MIN_FILL_MS = 4000;
 
@@ -36,14 +37,17 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (clean(b.website, 50) || (Number(b.t) || 0) < MIN_FILL_MS) return reply({ ok: true, ref: "0" });
 
   const first = clean(b.first, 40), last = clean(b.last, 40), address = clean(b.address, 160), city = clean(b.city, 60);
-  const id = normalizeId(b.id), phone = normalizePhone(b.phone), phone2 = b.phone2 ? normalizePhone(b.phone2) : "";
+  // תושב חו"ל: דרכון במקום ת.ז., מדינה, וטלפון גם בינלאומי (+...)
+  const passport = b.id_type === "passport", country = passport ? clean(b.country, 60) : "", normPhone = passport ? normalizePhoneIntl : normalizePhone;
+  const id = passport ? normalizePassport(b.id) : normalizeId(b.id), phone = normPhone(b.phone), phone2 = b.phone2 ? normPhone(b.phone2) : "";
   const email = clean(b.email, 120), fax = clean(b.fax, 30);
   const via = b.confirm_via === "fax" ? "fax" : b.confirm_via === "mail" || (b.confirm_via === undefined && email) ? "mail" : "";          // אופן קבלת האישור (לקוח ישן בלי השדה: מייל אם יש)
   const errors = {};
   if (first.length < 2) errors.first = "נא למלא שם פרטי";
   if (last.length < 2) errors.last = "נא למלא שם משפחה";
-  if (!id) errors.id = "מספר תעודת הזהות אינו תקין";
-  if (!phone) errors.phone = "מספר הטלפון אינו תקין";
+  if (!id) errors.id = passport ? "מספר הדרכון אינו תקין (אותיות באנגלית וספרות)" : "מספר תעודת הזהות אינו תקין";
+  if (passport && country.length < 2) errors.country = "נא למלא את המדינה שהנפיקה את הדרכון";
+  if (!phone) errors.phone = passport ? "מספר הטלפון אינו תקין (מספר בחו\"ל: עם קידומת המדינה, למשל +1 212 555 1234)" : "מספר הטלפון אינו תקין";
   if (clean(b.phone2, 30) && !phone2) errors.phone2 = "מספר הטלפון הנוסף אינו תקין";
   if (email && !validEmail(email)) errors.email = "כתובת הדוא\"ל אינה תקינה";
   if (fax && !normFax(fax)) errors.fax = "מספר הפקס אינו תקין";
@@ -62,7 +66,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   let key;
   try { key = await importKeyForWrite(env); } catch { return reply({ ok: false, error: "השירות אינו זמין כרגע. נא לנסות שוב מאוחר יותר." }, 503); }
   try {
-    const ih = await identHash(env, id);
+    const ih = await identHash(env, identKey(id, passport ? "passport" : "id"));
     // הגנה מלחיצה כפולה: אותה ת.ז. שנשלחה ב-3 הדקות האחרונות לא נרשמת שוב (הגשות חוזרות מאוחר יותר כן נרשמות, והמנהל רואה "n הגשות")
     const recent = await env.DB.prepare("SELECT id FROM joiners WHERE ident_hash = ? AND submitted_at >= ? LIMIT 1").bind(ih, jerusalemNow(new Date(Date.now() - 3 * 60000))).first();
     if (recent) return reply({ ok: true, ref: recent.id.slice(-6).toUpperCase() });
@@ -71,6 +75,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     const extra = {};
     if (phone2) extra["טלפון נוסף"] = phone2;
     if (fax) extra["פקס"] = fax;
+    if (passport) { extra["סוג מזהה"] = "דרכון (תושב חו\"ל)"; extra["מדינה"] = country; }
     extra["כתובת"] = address;
     if (city) extra["עיר"] = city;
     extra["תאריך בטופס"] = clean(b.form_date, 20);
@@ -79,14 +84,14 @@ export async function onRequestPost({ request, env, waitUntil }) {
     extra["אושרו התנאים"] = "כן";
     extra["אישור יישלח ב"] = via === "mail" ? "מייל" : via === "fax" ? "פקס" : "לא נבחר";
     const payload = {
-      first, last, phone, email, id,
+      first, last, phone, email, id, ...(passport ? { id_type: "passport", country } : {}),
       ip: request.headers.get("CF-Connecting-IP") || "",
       companies: companies.join(", "),
       all: choice === "all" ? "כן" : "",
       pdf: "", extra: JSON.stringify(extra), src: b.channel === "site" ? "site:embed" : "site:kehilot",          // site:embed = הטופס המוטמע באתר (וורדפרס)
     };
     // קובץ האישור נשמר (HTML, בדלי הפרטי) ומשויך למצטרף; נכשל ההעלאה - ההרשמה נשמרת בלי קובץ
-    const conf = { first, last, id, date: now.slice(0, 10).split("-").reverse().join("/"), all: choice === "all", companies, origin: new URL(request.url).origin };
+    const conf = { first, last, id, idType: passport ? "passport" : "", date: now.slice(0, 10).split("-").reverse().join("/"), all: choice === "all", companies, origin: new URL(request.url).origin };
     const sha = await saveConfirmationFile(env, conf);
     await env.DB.prepare("INSERT INTO joiners (id, submitted_at, cancelled_at, file_sha256, ident_hash, pii) VALUES (?, ?, '', ?, ?, ?)")
       .bind(rid, now, sha, ih, await encryptPii(key, rid, payload)).run();

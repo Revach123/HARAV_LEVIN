@@ -55,6 +55,9 @@
   .err{display:none;color:var(--red);font-size:15px;margin-top:.2rem}
   .err.on{display:block}
   .hint{font-size:15px;color:var(--muted);margin-top:.2rem}
+  .abroad{display:flex;align-items:center;gap:.5rem;margin-top:.35rem;font-size:16px;color:var(--navy);cursor:pointer}
+  .abroad input{width:20px;height:20px;flex:none;accent-color:var(--accent-dark);margin:0}
+  [hidden]{display:none!important}
   .hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
   .agree{background:#fff;border:1px solid var(--border);border-inline-start:6px solid var(--accent);border-radius:14px;padding:1rem 1.1rem;margin:1.2rem 0 1rem;font-size:17px;line-height:1.7}
   .infocard{background:#fff;border:1px solid var(--border);border-inline-start:6px solid var(--accent);border-radius:14px;padding:.8rem 1.1rem;margin:0 0 .9rem;font-size:17px;line-height:1.7}
@@ -154,14 +157,17 @@
         <input id="first" name="first" type="text" autocomplete="given-name" maxlength="40" required><div class="err" data-for="first"></div></div>
       <div class="field"><label class="lbl" for="last">שם משפחה <span class="req">*</span></label>
         <input id="last" name="last" type="text" autocomplete="family-name" maxlength="40" required><div class="err" data-for="last"></div></div>
-      <div class="field"><label class="lbl" for="idn">תעודת זהות <span class="req">*</span></label>
-        <input id="idn" name="id" type="text" inputmode="numeric" autocomplete="off" maxlength="12" required><div class="err" data-for="id"></div></div>
+      <div class="field"><label class="lbl" for="idn"><span id="idLbl">תעודת זהות</span> <span class="req">*</span></label>
+        <input id="idn" name="id" type="text" inputmode="numeric" autocomplete="off" maxlength="12" required><div class="err" data-for="id"></div>
+        <label class="abroad"><input type="checkbox" id="abroad"> תושב חו"ל - רישום עם מספר דרכון</label></div>
+      <div class="field" id="countryF" hidden><label class="lbl" for="country">המדינה שהנפיקה את הדרכון <span class="req">*</span></label>
+        <input id="country" name="country" type="text" autocomplete="country-name" maxlength="60"><div class="err" data-for="country"></div></div>
       <div class="field"><label class="lbl" for="fdate">תאריך</label>
         <input id="fdate" type="text" readonly tabindex="-1" aria-readonly="true"></div>
       <div class="field"><label class="lbl" for="phone">טלפון <span class="req">*</span></label>
-        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" dir="ltr" style="text-align:right" required><div class="err" data-for="phone"></div></div>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" dir="ltr" style="text-align:right" required><div class="hint" id="phoneHint" hidden>מספר בחו"ל: עם קידומת המדינה, למשל <span dir="ltr">+1 212 555 1234</span></div><div class="err" data-for="phone"></div></div>
       <div class="field"><label class="lbl" for="phone2">טלפון נוסף</label>
-        <input id="phone2" name="phone2" type="tel" inputmode="tel" autocomplete="off" maxlength="20" dir="ltr" style="text-align:right"><div class="err" data-for="phone2"></div></div>
+        <input id="phone2" name="phone2" type="tel" inputmode="tel" autocomplete="off" maxlength="22" dir="ltr" style="text-align:right"><div class="err" data-for="phone2"></div></div>
       <div class="field"><label class="lbl" for="city">עיר <span class="req">*</span></label>
         <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="60" list="cityList" required><datalist id="cityList"></datalist><div class="err" data-for="city"></div></div>
       <div class="field"><label class="lbl" for="address">כתובת (רחוב ומספר בית) <span class="req">*</span></label>
@@ -246,7 +252,7 @@
   <section class="view" id="v-done" aria-label="הרישום התקבל">
     <div class="cert" role="status"><div class="cert-in">
       <div class="cert-head"><img src="logo.png" alt="מכון היתר עיסקא למהדרין" height="80"><h1>אישור רישום למכון היתר עיסקא למהדרין</h1></div>
-      <p class="cert-big">שלום <span id="dName"></span> ת.ז. <span id="dId"></span>,</p>
+      <p class="cert-big">שלום <span id="dName"></span> <span id="dIdLbl">ת.ז.</span> <span id="dId"></span>,</p>
       <p>הרינו לאשר בזאת שהתקבל הרישום למכון היתר עיסקא למהדרין. פרטי ההצטרפות נשמרו במכון.<span id="mailNote"></span></p>
       <p class="sumline" id="dWhen"></p>
       <p class="sumline" id="dChoice"></p>
@@ -268,8 +274,8 @@
         <input id="cemail" lang="en" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" type="email" inputmode="email" autocomplete="email" maxlength="120" dir="ltr" style="text-align:right"><div class="err" data-for="cemail"></div></div>
       <div class="field"><label class="lbl" for="cphone">טלפון</label>
         <input id="cphone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" dir="ltr" style="text-align:right"><div class="err" data-for="cphone"></div></div>
-      <div class="field"><label class="lbl" for="cid">תעודת זהות (לא חובה)</label>
-        <input id="cid" type="text" inputmode="numeric" autocomplete="off" maxlength="12"><div class="hint">מומלץ למלא: מאפשר לזהות את ההצטרפות המדויקת ולבטל אותה.</div><div class="err" data-for="cid"></div></div>
+      <div class="field"><label class="lbl" for="cid">תעודת זהות / דרכון לתושבי חו"ל (לא חובה)</label>
+        <input id="cid" type="text" autocomplete="off" maxlength="20"><div class="hint">מומלץ למלא: מאפשר לזהות את ההצטרפות המדויקת ולבטל אותה.</div><div class="err" data-for="cid"></div></div>
       <div class="field"><label class="lbl" for="cdate">תאריך</label>
         <input id="cdate" type="text" readonly tabindex="-1" aria-readonly="true"></div>
       <div class="hp" aria-hidden="true"><label>אל תמלאו שדה זה<input id="cwebsite" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -315,6 +321,17 @@ function validId(v) {
   return s % 10 === 0;
 }
 function validPhone(v) { let d = String(v || "").replace(/\D/g, ""); if (d.startsWith("972")) d = "0" + d.slice(3); return /^0\d{8,9}$/.test(d); }
+// תושבי חו"ל (אותו אימות כמו בשרת): דרכון = אותיות באנגלית וספרות (5-15, לפחות ספרה אחת); טלפון גם בינלאומי (+ / 00 ו-8-15 ספרות)
+function validPassport(v) { const s = String(v || "").toUpperCase().replace(/[\s\-./]/g, ""); return /^[A-Z0-9]{5,15}$/.test(s) && /\d/.test(s); }
+function validPhoneIntl(v) { if (validPhone(v)) return true; const s = String(v || "").trim(); if (!/^(\+|00)/.test(s)) return false; const d = s.replace(/\D/g, "").replace(/^00/, ""); return d.startsWith("972") ? validPhone(d) : d.length >= 8 && d.length <= 15; }
+const isAbroad = () => $("abroad").checked;
+$("abroad").addEventListener("change", () => {
+  const a = isAbroad();
+  $("idLbl").textContent = a ? "מספר דרכון" : "תעודת זהות";
+  $("idn").inputMode = a ? "text" : "numeric"; $("idn").maxLength = a ? 20 : 12; $("idn").dir = a ? "ltr" : "";
+  $("countryF").hidden = !a; $("country").required = a; $("phoneHint").hidden = !a;
+  setErrs({}, $("fJoin")); $("idn").focus();
+});
 const validEmail = v => /^[\x21-\x7e]+@[\x21-\x7e]+\.[\x21-\x7e]{2,}$/.test(v) && !/[<>"']/.test(v);   // אותיות לועזיות בלבד
 
 function setErrs(map, form) {
@@ -497,9 +514,11 @@ $("fJoin").addEventListener("submit", async e => {
   const errs = {};
   if (v("first").length < 2) errs.first = "נא למלא שם פרטי";
   if (v("last").length < 2) errs.last = "נא למלא שם משפחה";
-  if (!validId(v("id"))) errs.id = "מספר תעודת הזהות אינו תקין";
-  if (!validPhone(v("phone"))) errs.phone = "מספר הטלפון אינו תקין";
-  if (v("phone2") && !validPhone(v("phone2"))) errs.phone2 = "מספר הטלפון הנוסף אינו תקין";
+  const abroad = isAbroad(), phOk = abroad ? validPhoneIntl : validPhone;
+  if (abroad ? !validPassport(v("id")) : !validId(v("id"))) errs.id = abroad ? "מספר הדרכון אינו תקין (אותיות באנגלית וספרות)" : "מספר תעודת הזהות אינו תקין";
+  if (abroad && v("country").length < 2) errs.country = "נא למלא את המדינה שהנפיקה את הדרכון";
+  if (!phOk(v("phone"))) errs.phone = abroad ? "מספר הטלפון אינו תקין (מספר בחו\"ל: עם קידומת המדינה, למשל +1 212 555 1234)" : "מספר הטלפון אינו תקין";
+  if (v("phone2") && !phOk(v("phone2"))) errs.phone2 = "מספר הטלפון הנוסף אינו תקין";
   if ($("emailLocal").value.trim() && !$("emailDom").value) errs.email = "נא לבחור סיומת למייל";
   else if (v("email") && !validEmail(v("email"))) errs.email = "כתובת הדוא\"ל אינה תקינה (באותיות באנגלית בלבד)";
   if (v("fax") && !faxOk(v("fax"))) errs.fax = "מספר הפקס אינו תקין";
@@ -514,16 +533,16 @@ $("fJoin").addEventListener("submit", async e => {
   const btn = $("joinBtn"); btn.disabled = true; btn.textContent = "שולח…";
   try {
     const text = agreementText();
-    const body = { first: v("first"), last: v("last"), id: v("id"), phone: v("phone"), phone2: v("phone2"), email: v("email"), fax: v("fax"), confirm_via: (document.querySelector("input[name=via]:checked") || {}).value || "", city: v("city"), address: v("address"),
+    const body = { first: v("first"), last: v("last"), id: v("id"), ...(abroad ? { id_type: "passport", country: v("country") } : {}), phone: v("phone"), phone2: v("phone2"), email: v("email"), fax: v("fax"), confirm_via: (document.querySelector("input[name=via]:checked") || {}).value || "", city: v("city"), address: v("address"),
       choice: ch.value, companies: ch.value === "list" ? [...chosen] : [], consent: true, agreement_version: AGREEMENT_VERSION + (shortMode ? "-short" : "-long"), agreement_sha256: await sha256Hex(text),
       form_date: todayIL, t: Date.now() - loadedAt, website: $("website").value, channel: document.body.classList.contains("embed") ? "site" : "kehilot" };
     const { status, j } = await post("/api/join", body);
     if (j && j.ok) {
-      $("dName").textContent = `${body.first} ${body.last}`; $("dId").textContent = body.id;
+      $("dName").textContent = `${body.first} ${body.last}`; $("dId").textContent = abroad ? body.id.toUpperCase().replace(/[\s\-./]/g, "") : body.id; $("dIdLbl").textContent = abroad ? "דרכון" : "ת.ז.";
       $("mailNote").textContent = (j.mail && body.email) ? ` עותק נשלח אל ${body.email}.` : j.fax ? ` עותק יישלח לפקס ${body.fax} בעוד מספר דקות.` : "";
       $("dWhen").textContent = `תאריך: ${todayIL}`;
       $("dChoice").textContent = ch.value === "all" ? "התקשרות: בחרת להתקשר מול כל עסקים שנרשמו למאגר, כולל עסקים שירשמו בהמשך" : `התקשרות: בחרת להתקשר מול ${chosen.size} חברות שנבחרו מהרשימה`;
-      $("printAgree").innerHTML = `<h2>שטר רישום להיתר עיסקא פרטי</h2><p>${esc(body.first)} ${esc(body.last)} · ת.ז. ${esc(body.id)} · ${todayIL}</p>`
+      $("printAgree").innerHTML = `<h2>שטר רישום להיתר עיסקא פרטי</h2><p>${esc(body.first)} ${esc(body.last)} · ${abroad ? "דרכון" : "ת.ז."} ${esc(abroad ? body.id.toUpperCase().replace(/[\s\-./]/g, "") : body.id)} · ${todayIL}</p>`
         + `<p><b>התקשרות:</b> ${ch.value === "all" ? "לבחירת כל החברות שנרשמו וירשמו בהמשך" : "לבחירה מתוך רשימה: " + esc([...chosen].join(", "))}</p>`
         + [...shownAgree().querySelectorAll("p")].map(p => `<p>${p.innerHTML}</p>`).join("");
       document.body.setAttribute("data-view", "done"); window.scrollTo(0, 0);
@@ -545,9 +564,9 @@ $("fCancel").addEventListener("submit", async e => {
   const name = $("cname").value.trim(), phone = $("cphone").value.trim(), email = $("cemail").value.trim(), id = $("cid").value.trim();
   if (name.length < 2) errs.cname = "נא למלא שם";
   if (!phone && !email) errs.cphone = "נא למלא טלפון או דוא\"ל";
-  if (phone && !validPhone(phone)) errs.cphone = "מספר הטלפון אינו תקין";
+  if (phone && !validPhoneIntl(phone)) errs.cphone = "מספר הטלפון אינו תקין";
   if (email && !validEmail(email)) errs.cemail = "כתובת הדוא\"ל אינה תקינה (באותיות באנגלית בלבד)";
-  if (id && !validId(id)) errs.cid = "מספר תעודת הזהות אינו תקין";
+  if (id && !validId(id) && !validPassport(id)) errs.cid = "מספר תעודת הזהות / הדרכון אינו תקין";
   setErrs(errs, f); $("cancelErr").classList.remove("on");
   if (Object.keys(errs).length) return;
   if (!confirm("לבטל את ההצטרפות להיתר עיסקא?")) return;
