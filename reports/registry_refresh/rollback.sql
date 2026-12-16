@@ -1,0 +1,1 @@
+UPDATE businesses SET registrar_name = 'כלמוביל בע''מ' WHERE id = 'mp64kopowxts';
