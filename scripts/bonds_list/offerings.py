@@ -215,7 +215,7 @@ def bond_rows(data, approved, manual, names, selective, goyim_note, today):
             if dup in seen:
                 continue
             seen.add(dup)
-            label = f"{s['name']} ({STATUS_UPCOMING})" if s["name"] else f"{short} – {kind} ({STATUS_UPCOMING})"   # "אאורה – אג"ח (הנפקה עתידית)": שם החברה קודם, כמו שמות האג"ח
+            label = f"{s['name']} ({STATUS_UPCOMING})" if s["name"] else f"{short} ({STATUS_UPCOMING})" if kind == 'אג"ח' else f"{short} – {kind} ({STATUS_UPCOMING})"   # "אאורה (הנפקה עתידית)": זו רשימת אג"ח, אין צורך לכתוב "אג"ח"; סוג אחר (אג"ח להמרה) נשאר בשם
             base = {"security_id": "", "_key": f"U{o['id']}-{i}", "security_name": label, "symbol": "", "isin": "",
                     "security_type": s["security_type"] or "", "asset_class": coarse_type(s["security_type"]),
                     "chp_number": k, "is_tradable": False, "midroog_rating": s["midroog_rating"] or "",
