@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "status": "ok",
  "datawise_date": "2026-12-15",
  "expected": 785,
@@ -8,6 +8,13 @@
  "missing_detail": [],
  "extra_in_maya": [],
  "limit": 23,
- "kept_no_terms": [],
+ "kept_no_terms": [
+  {
+   "security_id": 1227305,
+   "security_name": "גשם למשתכן אגחב",
+   "company": "גשם למשתכן בע\"מ",
+   "chp_number": "515541415"
+  }
+ ],
  "dropped_no_terms": []
 }

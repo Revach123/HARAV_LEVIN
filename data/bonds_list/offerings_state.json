@@ -39,7 +39,7 @@
     "is_variable_interest": false,
     "issuer_id": 1150,
     "issuer_name": "מקורות",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1788891",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1789084",
     "offer_number": 1233196,
     "offer_type": "מחיר",
     "offering_type": "הצעה אחידה",
@@ -799,6 +799,37 @@
      {
       "maalot_rating": null,
       "midroog_rating": "Aa2.il",
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-16"
+  },
+  "U10501": {
+   "data": {
+    "chp_number": "510381601",
+    "company_name": "אשטרום קבוצה",
+    "draft_no": null,
+    "draft_title": null,
+    "id": 10501,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": null,
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1787591",
+    "maya_report_id": 1789049,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": "ilA",
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     },
+     {
+      "maalot_rating": "ilA",
+      "midroog_rating": null,
       "name": "",
       "security_type": "אג\"ח"
      }
