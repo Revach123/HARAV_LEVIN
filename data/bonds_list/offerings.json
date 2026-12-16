@@ -134,33 +134,6 @@
    "chp_number": "512726712"
   },
   {
-   "id": 10501,
-   "maya_report_id": 1789049,
-   "company_name": "אשטרום קבוצה",
-   "is_new_company": false,
-   "new_company_type": null,
-   "draft_no": null,
-   "draft_title": null,
-   "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1787591",
-   "link_presentation": null,
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": "ilA",
-     "midroog_rating": null
-    },
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": "ilA",
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "510381601"
-  },
-  {
    "id": 10420,
    "maya_report_id": 1780493,
    "company_name": "אקסטל לימיטד",
@@ -620,35 +593,6 @@
    "last_seen": "2026-12-14"
   },
   {
-   "chp_number": "510381601",
-   "company_name": "אשטרום קבוצה",
-   "draft_no": null,
-   "draft_title": null,
-   "id": 10482,
-   "is_new_company": false,
-   "link_presentation": null,
-   "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1787591",
-   "maya_report_id": 1787591,
-   "new_company_type": null,
-   "securities": [
-    {
-     "maalot_rating": "ilA",
-     "midroog_rating": null,
-     "name": "",
-     "security_type": "אג\"ח"
-    },
-    {
-     "maalot_rating": "ilA",
-     "midroog_rating": null,
-     "name": "",
-     "security_type": "אג\"ח"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-12-16"
-  },
-  {
    "chp_number": "516117181",
    "company_name": "ריט אזורים ליוי",
    "draft_no": 1,
@@ -724,6 +668,56 @@
    "chp_number": "520010869"
   },
   {
+   "offer_number": 1224674,
+   "issuer_id": 1618,
+   "issuer_name": "אשטרום קבוצה",
+   "is_new_company": false,
+   "begins_at": "2026-12-17T09:00:00",
+   "ends_at": "2026-12-17T16:00:00",
+   "offer_type": "מחיר",
+   "offering_type": "הצעה אחידה",
+   "interest": 4.08,
+   "is_variable_interest": false,
+   "price_per_unit": 1140,
+   "link_offer_report": "https://maya.tase.co.il/he/reports/1789220",
+   "securities": [
+    {
+     "security_id": 1199579,
+     "security_name": "אשטרום קב אגח ה",
+     "security_type": "אג\"ח קונצרני",
+     "linkage_type": "מדד",
+     "maalot_rating": "ilA",
+     "midroog_rating": null
+    }
+   ],
+   "chp_number": "510381601"
+  },
+  {
+   "offer_number": 1215912,
+   "issuer_id": 1618,
+   "issuer_name": "אשטרום קבוצה",
+   "is_new_company": false,
+   "begins_at": "2026-12-17T09:00:00",
+   "ends_at": "2026-12-17T16:00:00",
+   "offer_type": "ריבית",
+   "offering_type": "הצעה אחידה",
+   "interest": 4.97,
+   "is_variable_interest": false,
+   "price_per_unit": 1000,
+   "link_offer_report": "https://maya.tase.co.il/he/reports/1789220",
+   "securities": [
+    {
+     "security_id": null,
+     "security_name": "אגח ו",
+     "security_type": "אג\"ח קונצרני",
+     "linkage_type": "ללא",
+     "maalot_rating": "ilA",
+     "midroog_rating": null
+    }
+   ],
+   "chp_number": "510381601"
+  },
+  {
    "begins_at": "2026-12-14T09:00:00",
    "chp_number": "516901774",
    "ends_at": "2026-12-14T16:00:00",
@@ -763,7 +757,7 @@
    "chp_number": "510381601",
    "name": "אשטרום קבוצה",
    "statuses": [
-    "הנפקה עתידית"
+    "בהנפקה"
    ]
   },
   {
