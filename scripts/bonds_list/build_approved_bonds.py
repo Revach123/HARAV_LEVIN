@@ -586,7 +586,7 @@ def write_lists(bonds):
             w.writeheader()
             w.writerows(rows)
 
-    key = lambda r: (r["company"], r["security_name"], str(r["security_id"]))  # noqa: E731
+    key = lambda r: (" ".join(str(r["security_name"]).split()), r["company"], str(r["security_id"]))  # noqa: E731  (לפי שם האג"ח, כמו בתצוגה)
     bid = lambda r: r["security_id"] or r.get("_key")   # noqa: E731  (הנפקה עתידית: אין מספר נייר)
     os.makedirs(OUT, exist_ok=True)
     counts, merged = {}, {}

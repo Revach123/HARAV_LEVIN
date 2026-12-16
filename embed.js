@@ -22,7 +22,9 @@ for(var i=0;i!==spec.cells.length;i=i+1){var c=spec.cells[i],d=document.createEl
 d.style.cssText="position:absolute;top:0;display:flex;align-items:center;overflow:hidden;box-sizing:border-box;padding:0 12px";
 d.style.left=c.x0+"px";d.style.width=c.w+"px";d.style.height=spec.h+"px";d.style.justifyContent=(c.a==="center")?"center":"flex-start";
 t.style.cssText="white-space:normal;line-height:1.25;overflow-wrap:anywhere;max-width:100%";t.style.textAlign=c.a;
-d.style.color=spec.color;d.style.fontWeight=spec.fw;d.style.fontSize=spec.fs;d.style.borderLeft=c.bl;t.textContent=c.t;d.appendChild(t);bi.appendChild(d);}
+d.style.color=spec.color;d.style.fontWeight=spec.fw;d.style.fontSize=spec.fs;d.style.borderLeft=c.bl;t.textContent=c.t;d.appendChild(t);d.style.cursor="pointer";d.title="\u05dc\u05d7\u05d9\u05e6\u05d4 \u05dc\u05de\u05d9\u05d5\u05df";d.setAttribute("data-col",String(i));bi.appendChild(d);}
+bi.onclick=function(e){var el=e.target;while(el&&el!==bi&&!el.getAttribute("data-col")){el=el.parentNode;}
+if(el&&el!==bi){f.contentWindow.postMessage({source:"harav-parent",type:"sortCol",index:Number(el.getAttribute("data-col"))},O);}};
 move();
 }
 function buildNav(){

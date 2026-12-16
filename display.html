@@ -647,7 +647,7 @@ function render(container, state, type, usedSample) {
       }).map(x => x[2]);
     }
     if (state.topic === "companies" && !state.sort) rows = [...rows.filter(r => r._recent && !r._sub).sort((a, b) => String(b.added_at).localeCompare(String(a.added_at))), ...rows.filter(r => !(r._recent && !r._sub))];          // בלי מיון שנבחר: חברות שנוספו בחודש האחרון בראש הרשימה
-    if (state.topic === "bonds" && !state.sort) rows = [...rows.filter(r => r._recent).sort((a, b) => ({ issue: 0, approval: 1, new: 2 }[a._kind]) - ({ issue: 0, approval: 1, new: 2 }[b._kind]) || String(b._kind === "issue" ? b.listed_first_seen : b.first_seen).localeCompare(String(a._kind === "issue" ? a.listed_first_seen : a.first_seen)) || (Number(b.security_id) || 0) - (Number(a.security_id) || 0)), ...rows.filter(r => !r._recent)];          // בלי מיון שנבחר: אג"ח שהונפקו לאחרונה בראש הרשימה
+    if (state.topic === "bonds" && !state.sort) rows = [...rows.filter(r => r._recent).sort((a, b) => ({ issue: 0, approval: 1, new: 2 }[a._kind]) - ({ issue: 0, approval: 1, new: 2 }[b._kind]) || String(b._kind === "issue" ? b.listed_first_seen : b.first_seen).localeCompare(String(a._kind === "issue" ? a.listed_first_seen : a.first_seen)) || (Number(b.security_id) || 0) - (Number(a.security_id) || 0)), ...rows.filter(r => !r._recent).sort(byBondName)];          // בלי מיון שנבחר: אג"ח שהונפקו לאחרונה בראש הרשימה, ואחריהן כל השאר לפי שם האג"ח
     state.filtered = groupSubRows(rows);
     ths.forEach((th, i) => { const c = state.cols[i], on = state.sort && (state.sort.key === c.key || (state.sort.key === "__rating" && colKind(c).startsWith("rating")));
       th.innerHTML = esc(c.label) + (on ? `<span class="arr">${state.sort.dir === 1 ? "▲" : "▼"}</span>` : ""); });
@@ -709,6 +709,7 @@ function dateBounds(str) {               // dd/mm/yyyy | mm/yyyy | yyyy -> [מו
   if ((m = /^(\d{4})$/.exec(str))) return [+(m[1] + "0101"), +(m[1] + "1231")];
   return null;
 }
+const byBondName = (a, b) => String(a.security_name || "").localeCompare(String(b.security_name || ""), "he", { numeric: true }) || String(a.security_id).localeCompare(String(b.security_id));          // סדר ברירת המחדל של האג"ח: לפי שם האג"ח
 function sortVal(c, r) {
   const k = colKind(c), v = plain(c, r);
   if (k.startsWith("rating")) return v === "" ? "" : ratingRank(k, v);
@@ -931,6 +932,7 @@ window.addEventListener("message", e => {
   const d = e.data;
   if (e.source === window.parent && d && d.source === "harav-parent" && d.type === "v5") parentV5 = true;
   if (e.source === window.parent && d && d.source === "harav-parent" && d.type === "updShown") document.querySelectorAll(".upd").forEach(u => { u.style.display = "none"; });   // עמוד האב הציג את התאריך בתת-הכותרת
+  if (e.source === window.parent && d && d.source === "harav-parent" && d.type === "sortCol") { const th = container.querySelectorAll("table thead th")[Number(d.index)]; if (th) th.click(); return; }   // לחיצה על הכותרת הצמודה בעמוד האב = לחיצה על כותרת העמודה
   if (e.source !== window.parent || !d || d.source !== "harav-parent" || d.type !== "setScroll" || !hscrollWrap) return;
   if (Math.abs(hscrollWrap.scrollLeft - d.left) > 1) hscrollWrap.scrollLeft = d.left;
 });
