@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "upcoming": [
   {
    "id": 10489,
@@ -572,29 +572,6 @@
    ],
    "carried": true,
    "last_seen": "2026-12-14"
-  },
-  {
-   "chp_number": "516117181",
-   "company_name": "ריט אזורים ליוי",
-   "draft_no": 1,
-   "draft_title": "טיוטת דו\"ח הצעת מדף",
-   "id": 10465,
-   "is_new_company": false,
-   "link_presentation": "https://maya.tase.co.il/he/reports/1632300",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1785864",
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1639787",
-   "maya_report_id": 1785864,
-   "new_company_type": null,
-   "securities": [
-    {
-     "maalot_rating": "ilA-",
-     "midroog_rating": null,
-     "name": "",
-     "security_type": "אג\"ח"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-12-12"
   },
   {
    "chp_number": "520038274",
