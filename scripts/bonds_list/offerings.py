@@ -201,13 +201,21 @@ def bond_rows(data, approved, manual, names, selective, goyim_note, today):
                 rows.append({**base, "issuer_name": names[k], "company": names[k], "notes": note, "goyim": False,
                              "bond_scope": "both", "agch_approved": selective, "is_private": picks[sid] in ("private", "both"),
                              "manual": True, "manual_scope": picks[sid]})
-    for o in data["upcoming"]:
+    # כפילויות: לחברה יכולות להיות כמה הודעות על הנפקה עתידית (הודעה חדשה + ישנה שנשמרת בזיכרון), ובהודעה אחת כמה סדרות בלי שם.
+    # מציגים שורה אחת לכל (חברה, סוג) כשאין שם, ושורה אחת לכל (חברה, שם) כשיש - מההודעה העדכנית ביותר.
+    seen = set()
+    for o in sorted(data["upcoming"], key=lambda x: (bool(x.get("carried")), -(int(x["id"]) if str(x.get("id") or "").isdigit() else 0))):
         k = o["chp_number"]
         info, picks = approved.get(k), manual.get(k) or {}
+        short = (o.get("company_name") or "").strip() or (info or {}).get("company") or names.get(k, "")
         for i, s in enumerate(o["securities"]):
             pid = upcoming_pick_id(o["id"], i)
             kind = s["security_type"] or 'אג"ח'
-            label = f"{s['name']} ({STATUS_UPCOMING})" if s["name"] else f"{kind} - {(info or {}).get('company') or names.get(k, '')} ({STATUS_UPCOMING})"
+            dup = (k or short, "name", s["name"]) if s["name"] else (k or short, "kind", kind)
+            if dup in seen:
+                continue
+            seen.add(dup)
+            label = f"{s['name']} ({STATUS_UPCOMING})" if s["name"] else f"{short} – {kind} ({STATUS_UPCOMING})"   # "אאורה – אג"ח (הנפקה עתידית)": שם החברה קודם, כמו שמות האג"ח
             base = {"security_id": "", "_key": f"U{o['id']}-{i}", "security_name": label, "symbol": "", "isin": "",
                     "security_type": s["security_type"] or "", "asset_class": coarse_type(s["security_type"]),
                     "chp_number": k, "is_tradable": False, "midroog_rating": s["midroog_rating"] or "",
