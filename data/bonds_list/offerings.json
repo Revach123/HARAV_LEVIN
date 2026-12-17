@@ -224,15 +224,15 @@
    "chp_number": "513639013"
   },
   {
-   "id": 10443,
-   "maya_report_id": 1783503,
+   "id": 10502,
+   "maya_report_id": 1789224,
    "company_name": "אלומה",
    "is_new_company": false,
    "new_company_type": null,
    "draft_no": null,
    "draft_title": null,
    "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1783503",
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1789224",
    "link_presentation": null,
    "securities": [
     {
@@ -522,6 +522,29 @@
     }
    ],
    "chp_number": ""
+  },
+  {
+   "chp_number": "516214871",
+   "company_name": "אלומה",
+   "draft_no": null,
+   "draft_title": null,
+   "id": 10443,
+   "is_new_company": false,
+   "link_presentation": null,
+   "link_prospectus": null,
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1783503",
+   "maya_report_id": 1783503,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-17"
   },
   {
    "chp_number": "520028911",
