@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "status": "ok",
- "datawise_date": "2026-12-15",
+ "datawise_date": "2026-12-16",
  "expected": 785,
  "maya": 785,
  "missing_in_maya": [],
@@ -10,10 +10,10 @@
  "limit": 23,
  "kept_no_terms": [
   {
-   "security_id": 1227305,
-   "security_name": "גשם למשתכן אגחב",
-   "company": "גשם למשתכן בע\"מ",
-   "chp_number": "515541415"
+   "security_id": 1206044,
+   "security_name": "פסיפיק אגח ד",
+   "company": "פסיפיק אוק אסאואר(בי וי איי) הולדינגס, לטד",
+   "chp_number": "1900288"
   }
  ],
  "dropped_no_terms": []

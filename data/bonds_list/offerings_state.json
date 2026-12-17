@@ -87,6 +87,35 @@
    "kind": "open",
    "last_seen": "2026-12-14"
   },
+  "O1239359": {
+   "data": {
+    "begins_at": "2026-12-17T10:30:00",
+    "chp_number": "520038506",
+    "ends_at": "2026-12-17T17:30:00",
+    "interest": 5.7,
+    "is_new_company": false,
+    "is_variable_interest": false,
+    "issuer_id": 390,
+    "issuer_name": "אלוני חץ",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1789310",
+    "offer_number": 1239359,
+    "offer_type": "מחיר",
+    "offering_type": "הצעה אחידה",
+    "price_per_unit": 1065,
+    "securities": [
+     {
+      "linkage_type": "ללא",
+      "maalot_rating": "ilAA-",
+      "midroog_rating": "Aa3.il",
+      "security_id": 1229392,
+      "security_name": "אלוני חץ אגח יז",
+      "security_type": "אג\"ח קונצרני"
+     }
+    ]
+   },
+   "kind": "open",
+   "last_seen": "2026-12-17"
+  },
   "U10243": {
    "data": {
     "chp_number": "512084336",
@@ -822,6 +851,62 @@
      {
       "maalot_rating": null,
       "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-17"
+  },
+  "U10504": {
+   "data": {
+    "chp_number": "516117181",
+    "company_name": "ריט אזורים ליוי",
+    "draft_no": 1,
+    "draft_title": "טיוטת דו\"ח הצעת מדף",
+    "id": 10504,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": "https://maya.tase.co.il/he/reports/1788459",
+    "link_trust_indenture": null,
+    "maya_report_id": 1789312,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": "ilBBB+",
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-17"
+  },
+  "U10505": {
+   "data": {
+    "chp_number": "520018078",
+    "company_name": "לאומי",
+    "draft_no": null,
+    "draft_title": null,
+    "id": 10505,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": null,
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1788925",
+    "maya_report_id": 1789333,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": "Aaa.il",
+      "name": "",
+      "security_type": "אג\"ח"
+     },
+     {
+      "maalot_rating": null,
+      "midroog_rating": "Aa2.il",
       "name": "",
       "security_type": "אג\"ח"
      }
