@@ -27,7 +27,7 @@
     ]
    },
    "kind": "open",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "O1224674": {
    "data": {
@@ -56,7 +56,7 @@
     ]
    },
    "kind": "open",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "O1227743": {
    "data": {
@@ -87,35 +87,6 @@
    "kind": "open",
    "last_seen": "2026-12-14"
   },
-  "O1233196": {
-   "data": {
-    "begins_at": "2026-12-16T09:00:00",
-    "chp_number": "520010869",
-    "ends_at": "2026-12-16T16:00:00",
-    "interest": 2.07,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 1150,
-    "issuer_name": "מקורות",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1789084",
-    "offer_number": 1233196,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1073,
-    "securities": [
-     {
-      "linkage_type": "מדד",
-      "maalot_rating": "ilAAA",
-      "midroog_rating": null,
-      "security_id": 1158476,
-      "security_name": "מקורות   אגח 11",
-      "security_type": "אג\"ח קונצרני"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-16"
-  },
   "U10243": {
    "data": {
     "chp_number": "512084336",
@@ -139,7 +110,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10287": {
    "data": {
@@ -164,7 +135,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10329": {
    "data": {
@@ -189,7 +160,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10404": {
    "data": {
@@ -214,7 +185,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10410": {
    "data": {
@@ -239,7 +210,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10420": {
    "data": {
@@ -264,7 +235,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10424": {
    "data": {
@@ -289,7 +260,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10440": {
    "data": {
@@ -314,7 +285,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10443": {
    "data": {
@@ -339,7 +310,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10456": {
    "data": {
@@ -389,7 +360,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10462": {
    "data": {
@@ -414,7 +385,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10466": {
    "data": {
@@ -439,7 +410,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10467": {
    "data": {
@@ -464,7 +435,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10469": {
    "data": {
@@ -489,7 +460,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10473": {
    "data": {
@@ -564,7 +535,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10484": {
    "data": {
@@ -595,7 +566,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10485": {
    "data": {
@@ -626,7 +597,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10486": {
    "data": {
@@ -676,7 +647,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10490": {
    "data": {
@@ -701,7 +672,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10492": {
    "data": {
@@ -726,7 +697,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10495": {
    "data": {
@@ -751,7 +722,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10496": {
    "data": {
@@ -776,7 +747,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10498": {
    "data": {
@@ -801,7 +772,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   },
   "U10500": {
    "data": {
@@ -832,7 +803,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-16"
+   "last_seen": "2026-12-17"
   }
  }
 }
