@@ -113,6 +113,27 @@
    "chp_number": "520028911"
   },
   {
+   "id": 10506,
+   "maya_report_id": 1789534,
+   "company_name": "ביג",
+   "is_new_company": false,
+   "new_company_type": null,
+   "draft_no": null,
+   "draft_title": null,
+   "link_prospectus": null,
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1789534",
+   "link_presentation": null,
+   "securities": [
+    {
+     "security_type": "אג\"ח",
+     "name": "",
+     "maalot_rating": null,
+     "midroog_rating": null
+    }
+   ],
+   "chp_number": "513623314"
+  },
+  {
    "id": 10329,
    "maya_report_id": 1771206,
    "company_name": "מצלאוי",
@@ -827,6 +848,13 @@
   {
    "chp_number": "513609131",
    "name": "גבאי קבוצה",
+   "statuses": [
+    "הנפקה עתידית"
+   ]
+  },
+  {
+   "chp_number": "513623314",
+   "name": "ביג",
    "statuses": [
     "הנפקה עתידית"
    ]
