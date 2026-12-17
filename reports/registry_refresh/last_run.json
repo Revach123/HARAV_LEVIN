@@ -12,18 +12,18 @@
    "registrar_name": 29,
    "biz_type": 29
   },
-  "updated": "2026-12-16T13:47:48.339748Z",
+  "updated": "2026-12-17T08:53:18.719356Z",
   "source": "d1",
   "businesses": 1334,
   "numeric_chp": 1331,
   "found_in_registry": 1252,
   "found_ratio": 0.941,
   "failed_batches": 0,
-  "datawise_rows": 2258,
-  "datawise_date": "2026-12-15",
+  "datawise_rows": 2259,
+  "datawise_date": "2026-12-16",
   "bond_companies": 363,
   "changes": {
-   "registrar_name": 1,
+   "registrar_name": 0,
    "biz_type": 0,
    "tase_has_agch": 0,
    "registry_status": 0,
@@ -47,18 +47,10 @@
   },
   "readback_mismatches": 0,
   "mode": "applied",
-  "statements_applied": 1,
+  "statements_applied": 0,
   "problems": []
  },
- "changes": [
-  {
-   "id": "mp64kopowxts",
-   "chp": "510242670",
-   "field": "registrar_name",
-   "old": "כלמוביל בע'מ",
-   "new": "כלמוביל בע\"מ"
-  }
- ],
+ "changes": [],
  "not_found": [
   {
    "id": "mp64j1qp0r2p",
