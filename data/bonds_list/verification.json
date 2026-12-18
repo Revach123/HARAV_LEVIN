@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "status": "ok",
- "datawise_date": "2026-12-16",
+ "datawise_date": "2026-12-17",
  "expected": 785,
  "maya": 785,
  "missing_in_maya": [],
@@ -10,10 +10,22 @@
  "limit": 23,
  "kept_no_terms": [
   {
-   "security_id": 1206044,
-   "security_name": "פסיפיק אגח ד",
-   "company": "פסיפיק אוק אסאואר(בי וי איי) הולדינגס, לטד",
-   "chp_number": "1900288"
+   "security_id": 1207604,
+   "security_name": "אלטיטיוד אגח ב",
+   "company": "אלטיטיוד השקעות לימיטד",
+   "chp_number": "1963039"
+  },
+  {
+   "security_id": 1242437,
+   "security_name": "אמ אר אר אגח ג",
+   "company": "אמ אר אר ת'ירטין לימיטד",
+   "chp_number": "1983001"
+  },
+  {
+   "security_id": 1233410,
+   "security_name": "מימון יש מסחרי5",
+   "company": "מימון ישיר מקבוצת ישיר (2006) בע\"מ",
+   "chp_number": "513893123"
   }
  ],
  "dropped_no_terms": []
