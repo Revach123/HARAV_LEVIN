@@ -29,93 +29,6 @@
    "kind": "open",
    "last_seen": "2026-12-17"
   },
-  "O1224674": {
-   "data": {
-    "begins_at": "2026-12-17T09:00:00",
-    "chp_number": "510381601",
-    "ends_at": "2026-12-17T16:00:00",
-    "interest": 4.08,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 1618,
-    "issuer_name": "אשטרום קבוצה",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1789220",
-    "offer_number": 1224674,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1140,
-    "securities": [
-     {
-      "linkage_type": "מדד",
-      "maalot_rating": "ilA",
-      "midroog_rating": null,
-      "security_id": 1199579,
-      "security_name": "אשטרום קב אגח ה",
-      "security_type": "אג\"ח קונצרני"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-17"
-  },
-  "O1227743": {
-   "data": {
-    "begins_at": "2026-12-14T09:00:00",
-    "chp_number": "516901774",
-    "ends_at": "2026-12-14T16:00:00",
-    "interest": 0.19,
-    "is_new_company": false,
-    "is_variable_interest": true,
-    "issuer_id": 2454,
-    "issuer_name": "פאי פלוס",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1788370",
-    "offer_number": 1227743,
-    "offer_type": "ריבית",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1000,
-    "securities": [
-     {
-      "linkage_type": "ללא",
-      "maalot_rating": "ilAAA",
-      "midroog_rating": null,
-      "security_id": null,
-      "security_name": "אגח ו",
-      "security_type": "אג\"ח מובנות"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-14"
-  },
-  "O1239359": {
-   "data": {
-    "begins_at": "2026-12-17T10:30:00",
-    "chp_number": "520038506",
-    "ends_at": "2026-12-17T17:30:00",
-    "interest": 5.7,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 390,
-    "issuer_name": "אלוני חץ",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1789310",
-    "offer_number": 1239359,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1065,
-    "securities": [
-     {
-      "linkage_type": "ללא",
-      "maalot_rating": "ilAA-",
-      "midroog_rating": "Aa3.il",
-      "security_id": 1229392,
-      "security_name": "אלוני חץ אגח יז",
-      "security_type": "אג\"ח קונצרני"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-17"
-  },
   "O1251370": {
    "data": {
     "begins_at": "2026-12-21T09:30:00",
@@ -143,7 +56,7 @@
     ]
    },
    "kind": "open",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10243": {
    "data": {
@@ -168,7 +81,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10287": {
    "data": {
@@ -193,7 +106,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10329": {
    "data": {
@@ -218,7 +131,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10404": {
    "data": {
@@ -243,7 +156,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10410": {
    "data": {
@@ -268,7 +181,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10420": {
    "data": {
@@ -293,7 +206,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10424": {
    "data": {
@@ -318,7 +231,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10440": {
    "data": {
@@ -343,7 +256,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10443": {
    "data": {
@@ -370,31 +283,6 @@
    "kind": "upcoming",
    "last_seen": "2026-12-17"
   },
-  "U10456": {
-   "data": {
-    "chp_number": "520028911",
-    "company_name": "אלקטרה",
-    "draft_no": 0,
-    "draft_title": null,
-    "id": 10456,
-    "is_new_company": false,
-    "link_presentation": null,
-    "link_prospectus": null,
-    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1785060",
-    "maya_report_id": 1785060,
-    "new_company_type": null,
-    "securities": [
-     {
-      "maalot_rating": null,
-      "midroog_rating": null,
-      "name": "",
-      "security_type": "אג\"ח"
-     }
-    ]
-   },
-   "kind": "upcoming",
-   "last_seen": "2026-12-14"
-  },
   "U10457": {
    "data": {
     "chp_number": "",
@@ -418,7 +306,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10462": {
    "data": {
@@ -443,7 +331,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10466": {
    "data": {
@@ -468,7 +356,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10467": {
    "data": {
@@ -493,7 +381,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10469": {
    "data": {
@@ -518,57 +406,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
-  },
-  "U10473": {
-   "data": {
-    "chp_number": "520038274",
-    "company_name": "אאורה",
-    "draft_no": null,
-    "draft_title": null,
-    "id": 10473,
-    "is_new_company": false,
-    "link_presentation": null,
-    "link_prospectus": null,
-    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1786703",
-    "maya_report_id": 1786703,
-    "new_company_type": null,
-    "securities": [
-     {
-      "maalot_rating": null,
-      "midroog_rating": null,
-      "name": "",
-      "security_type": "אג\"ח"
-     }
-    ]
-   },
-   "kind": "upcoming",
-   "last_seen": "2026-12-14"
-  },
-  "U10480": {
-   "data": {
-    "chp_number": "520020116",
-    "company_name": "הכשרת הישוב",
-    "draft_no": null,
-    "draft_title": null,
-    "id": 10480,
-    "is_new_company": false,
-    "link_presentation": null,
-    "link_prospectus": null,
-    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1787404",
-    "maya_report_id": 1787404,
-    "new_company_type": null,
-    "securities": [
-     {
-      "maalot_rating": "ilA",
-      "midroog_rating": null,
-      "name": "",
-      "security_type": "אג\"ח"
-     }
-    ]
-   },
-   "kind": "upcoming",
-   "last_seen": "2026-12-14"
+   "last_seen": "2026-12-18"
   },
   "U10481": {
    "data": {
@@ -593,7 +431,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10484": {
    "data": {
@@ -624,7 +462,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10485": {
    "data": {
@@ -655,32 +493,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
-  },
-  "U10486": {
-   "data": {
-    "chp_number": "516117181",
-    "company_name": "ריט אזורים ליוי",
-    "draft_no": 1,
-    "draft_title": "טיוטת דו\"ח הצעת מדף",
-    "id": 10486,
-    "is_new_company": false,
-    "link_presentation": "https://maya.tase.co.il/he/reports/1632300",
-    "link_prospectus": "https://maya.tase.co.il/he/reports/1785864",
-    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1639787",
-    "maya_report_id": 1788285,
-    "new_company_type": null,
-    "securities": [
-     {
-      "maalot_rating": "ilBBB+",
-      "midroog_rating": null,
-      "name": "",
-      "security_type": "אג\"ח"
-     }
-    ]
-   },
-   "kind": "upcoming",
-   "last_seen": "2026-12-14"
+   "last_seen": "2026-12-18"
   },
   "U10489": {
    "data": {
@@ -705,7 +518,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10490": {
    "data": {
@@ -755,7 +568,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10495": {
    "data": {
@@ -780,7 +593,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10496": {
    "data": {
@@ -805,7 +618,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10498": {
    "data": {
@@ -830,7 +643,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10502": {
    "data": {
@@ -855,7 +668,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10504": {
    "data": {
@@ -880,7 +693,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   },
   "U10506": {
    "data": {
@@ -905,7 +718,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-17"
+   "last_seen": "2026-12-18"
   }
  }
 }
