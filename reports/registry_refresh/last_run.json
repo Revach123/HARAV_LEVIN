@@ -6,21 +6,21 @@
   "values_lost": 0,
   "empty_before": {
    "registrar_name": 29,
-   "biz_type": 29
+   "biz_type": 30
   },
   "empty_after": {
    "registrar_name": 29,
-   "biz_type": 29
+   "biz_type": 30
   },
-  "updated": "2026-12-17T08:53:18.719356Z",
+  "updated": "2026-12-18T08:48:30.956587Z",
   "source": "d1",
-  "businesses": 1334,
+  "businesses": 1335,
   "numeric_chp": 1331,
   "found_in_registry": 1252,
   "found_ratio": 0.941,
   "failed_batches": 0,
   "datawise_rows": 2259,
-  "datawise_date": "2026-12-16",
+  "datawise_date": "2026-12-17",
   "bond_companies": 363,
   "changes": {
    "registrar_name": 0,
@@ -40,7 +40,7 @@
    "permits_category": 0
   },
   "registry_status_counts": {
-   "לא ידוע": 152,
+   "לא ידוע": 153,
    "פעילה": 1132,
    "מחוסלת/חיסול": 35,
    "בפירוק": 15
@@ -690,6 +690,11 @@
    "id": "mp64m23q4g6l",
    "chp": "NV1239114",
    "permit_name": "קרדן אן. וי."
+  },
+  {
+   "id": "mxrdgfgrrh1p",
+   "chp": "88-4117315",
+   "permit_name": "EIN compit holding LLC"
   }
  ]
 }
