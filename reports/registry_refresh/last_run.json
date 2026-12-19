@@ -12,15 +12,15 @@
    "registrar_name": 29,
    "biz_type": 30
   },
-  "updated": "2026-12-18T08:48:30.956587Z",
+  "updated": "2026-12-19T08:34:06.179729Z",
   "source": "d1",
   "businesses": 1335,
   "numeric_chp": 1331,
   "found_in_registry": 1252,
   "found_ratio": 0.941,
   "failed_batches": 0,
-  "datawise_rows": 2259,
-  "datawise_date": "2026-12-17",
+  "datawise_rows": 2261,
+  "datawise_date": "2026-12-18",
   "bond_companies": 363,
   "changes": {
    "registrar_name": 0,
