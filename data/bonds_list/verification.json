@@ -1,31 +1,19 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "status": "ok",
- "datawise_date": "2026-12-17",
- "expected": 785,
- "maya": 785,
+ "datawise_date": "2026-12-18",
+ "expected": 784,
+ "maya": 784,
  "missing_in_maya": [],
  "missing_detail": [],
  "extra_in_maya": [],
  "limit": 23,
  "kept_no_terms": [
   {
-   "security_id": 1207604,
-   "security_name": "אלטיטיוד אגח ב",
-   "company": "אלטיטיוד השקעות לימיטד",
-   "chp_number": "1963039"
-  },
-  {
-   "security_id": 1242437,
-   "security_name": "אמ אר אר אגח ג",
-   "company": "אמ אר אר ת'ירטין לימיטד",
-   "chp_number": "1983001"
-  },
-  {
-   "security_id": 1233410,
-   "security_name": "מימון יש מסחרי5",
-   "company": "מימון ישיר מקבוצת ישיר (2006) בע\"מ",
-   "chp_number": "513893123"
+   "security_id": 1141050,
+   "security_name": "ביג אגח ט",
+   "company": "ביג מרכזי קניות בע\"מ",
+   "chp_number": "513623314"
   }
  ],
  "dropped_no_terms": []
