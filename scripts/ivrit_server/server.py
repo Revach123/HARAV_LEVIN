@@ -82,7 +82,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             text = transcribe(wav, terms)
         except Exception as e:          # קובץ פגום וכד'
-            print(f'transcribe error: {type(e).__name__}', flush=True)
+            print(f'transcribe error: {type(e).__name__}: {str(e)[:200]}', flush=True)
             return self._json(422, {'error': 'transcribe failed'})
         self._json(200, {'text': text, 'ms': int((time.time() - t0) * 1000)})
 
