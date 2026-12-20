@@ -25,7 +25,7 @@ function b64(bytes) {
   return btoa(s);
 }
 
-export async function geminiTranscribe(env, wav, kind, candidates = [], ctx = '') {
+export async function geminiTranscribe(env, wav, kind, candidates = [], ctx = '', opts = {}) {          // opts.thinking: low / high (במקום GEMINI_THINKING)
   if (!geminiConfigured(env)) return null;
   const model = String(env.GEMINI_MODEL || '').trim() || 'gemini-3.6-flash';
   const list = [...new Set((candidates || []).map((x) => String(x || '').trim()).filter(Boolean))].slice(0, GEMINI_CANDIDATES_MAX);
@@ -47,11 +47,11 @@ export async function geminiTranscribe(env, wav, kind, candidates = [], ctx = ''
       temperature: 0,
       responseMimeType: 'application/json',
       responseSchema: { type: 'OBJECT', properties: { heard: { type: 'STRING' }, match: { type: 'STRING' } }, required: ['heard', 'match'] },
-      thinkingConfig: { thinkingLevel: String(env.GEMINI_THINKING || '').trim() || 'low' },
+      thinkingConfig: { thinkingLevel: opts.thinking || String(env.GEMINI_THINKING || '').trim() || 'low' },
     },
   };
   const t0 = Date.now();
-  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), Number(env.GEMINI_TIMEOUT_MS) || 30000);
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), Number(env.GEMINI_TIMEOUT_MS) || (opts.thinking === 'high' ? 60000 : 30000));
   try {
     const res = await fetch(URL_GEN.replace('{model}', encodeURIComponent(model)), {
       method: 'POST',

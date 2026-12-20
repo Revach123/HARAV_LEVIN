@@ -44,7 +44,7 @@ tr:hover td{background:#f8fbfb}
         <span class="hint">100 ההקלטות האחרונות. מסומן בירוק: כשהתוצאה זהה לשם ברשימה. הזיהוי רץ ברקע; הדף משלים עיבוד שלא הסתיים.</span></div>
       <p class="msg" id="msg"></p>
       <div class="scroll"><table>
-        <thead><tr><th>זמן</th><th>שדה</th><th>ElevenLabs</th><th>ElevenLabs + הכוונה</th><th>מודל עברי (ivrit.ai)</th><th>Gemini - שמע</th><th>Gemini - מהרשימה</th><th>Azure</th><th>התאמה (ElevenLabs)</th><th>עיר</th></tr></thead>
+        <thead><tr><th>זמן</th><th>שדה</th><th>ElevenLabs</th><th>ElevenLabs + הכוונה</th><th>מודל עברי (ivrit.ai)</th><th>Gemini - שמע</th><th>Gemini - מהרשימה</th><th>Gemini בלי רשימה<br><span class="hint">(→ התאמה שלנו)</span></th><th>Gemini - ערים עיקריות</th><th>Gemini - חשיבה גבוהה</th><th>Azure</th><th>התאמה (ElevenLabs)</th><th>עיר</th></tr></thead>
         <tbody id="body"></tbody>
       </table></div>
     </div>
@@ -68,13 +68,16 @@ function cell(x, key, extra = "") {
 }
 function row(x) {
   const first = `<td>${esc(time(x.at))}</td><td>${esc(KIND[x.kind] || x.kind)}</td>`;
-  if (x.status === "pending" || x.status === "running") return `<tr>${first}<td colspan="8" class="hint">בעיבוד…</td></tr>`;
-  if (x.error) return `<tr>${first}<td colspan="8" class="no">${esc(x.error)}</td></tr>`;
+  if (x.status === "pending" || x.status === "running") return `<tr>${first}<td colspan="11" class="hint">בעיבוד…</td></tr>`;
+  if (x.error) return `<tr>${first}<td colspan="11" class="no">${esc(x.error)}</td></tr>`;
   const listed = x.kind === "city" || x.kind === "street";
   return `<tr>${first}<td>${cell(x, "eleven")}</td>
     <td>${"eleven_kt" in x ? (x.eleven_kt ? (x.eleven_kt !== x.eleven ? `<span class="diff">${esc(x.eleven_kt)}</span>` : esc(x.eleven_kt)) : NO) + (x.n ? ` <span class="hint">(${x.n})</span>` : "") : OFF}</td>
     <td>${cell(x, "ivrit", sec(x.ivrit_ms))}</td><td>${cell(x, "gemini")}</td>
-    <td>${"gemini_match" in x ? (x.gemini_match ? `<span class="ok">${esc(x.gemini_match)}</span>` : '<span class="no">לא ברשימה</span>') + sec(x.gemini_ms) : OFF}</td><td>${cell(x, "azure")}</td>
+    <td>${"gemini_match" in x ? (x.gemini_match ? `<span class="ok">${esc(x.gemini_match)}</span>` : '<span class="no">לא ברשימה</span>') + sec(x.gemini_ms) : OFF}</td>
+    <td>${"gemini_nl" in x ? (x.gemini_nl ? esc(x.gemini_nl) : NO) + ("gemini_nl_match" in x ? (x.gemini_nl_match ? ` → <span class="ok">${esc(x.gemini_nl_match)}</span>` : x.gemini_nl ? ' → <span class="no">לא ברשימה</span>' : "") : "") + sec(x.gemini_nl_ms) : OFF}</td>
+    <td>${"gemini_top" in x ? (x.gemini_top ? `<span class="ok">${esc(x.gemini_top)}</span>` : '<span class="no">לא ברשימה</span>') + sec(x.gemini_top_ms) : OFF}</td>
+    <td>${"gemini_hi" in x ? (x.gemini_hi ? `<span class="ok">${esc(x.gemini_hi)}</span>` : `<span class="no">לא ברשימה</span>${x.gemini_hi_heard ? ` <span class="hint">(שמע: ${esc(x.gemini_hi_heard)})</span>` : ""}`) + sec(x.gemini_hi_ms) : OFF}</td><td>${cell(x, "azure")}</td>
     <td>${listed ? (x.matched ? `<span class="ok">${esc(x.matched)}</span>` : '<span class="no">לא נמצא</span>') : ""}</td><td>${esc(x.city)}</td></tr>`;
 }
 async function load() {

@@ -28,6 +28,14 @@ import { canonName, likeliest, loadCities, loadCitiesTop, loadStreets } from './
 const EMPTY = 'NONE', REC_MIN = 1, REC_MAX = 10, MAX_ROUNDS = 60;
 const STALE_MS = 120000;          // עבודה "בעיבוד" יותר מזה (הרקע נקטע) - חוזרת לתור
 const T = (txt) => `t-${ttsClean(txt)}`;
+// ערים עיקריות (לניסוי "Gemini - ערים עיקריות"): ערים וישובים שבהם גרים רוב הציבור החרדי, ועוד ערים גדולות
+const MAIN_CITIES = ['בני ברק', 'ירושלים', 'בית שמש', 'מודיעין עילית', 'ביתר עילית', 'אלעד', 'אשדוד', 'טבריה', 'צפת', 'רכסים', 'חיפה', 'פתח תקווה',
+  'נתניה', 'רחובות', 'ערד', 'קרית גת', 'נתיבות', 'אופקים', 'חריש', 'קרית יערים', 'עמנואל', 'תפרח', 'כפר חב"ד', 'קרית אתא', 'קרית מלאכי', 'גבעת זאב',
+  'קוממיות', 'נוף הגליל', 'עפולה', 'חצור הגלילית', 'מגדל העמק', 'קרית ביאליק', 'באר שבע', 'אשקלון', 'דימונה', 'ירוחם', 'בית חלקיה', 'יד בנימין',
+  'קרית ארבע', 'מעלה אדומים', 'תל אביב - יפו', 'רמת גן', 'חולון', 'בת ים', 'חדרה', 'זכרון יעקב', 'כוכב יעקב', 'תל ציון', 'קרית שמונה', 'מירון',
+  'כרמיאל', 'עכו', 'נהריה', 'שדרות', 'קרית עקרון', 'גני תקווה', 'אור יהודה', 'בית שאן', 'יבנה', 'לוד', 'רמלה', 'גבעת שמואל', 'קרית אונו', 'כפר סבא',
+  'רעננה', 'הרצליה', 'עתלית', 'אחיסמך', 'זרחיה', 'שלומי', 'קצרין', 'נווה דניאל', 'אפרת', 'נחליאל', 'טלמון', 'כפר גדעון', 'סאסא', 'בני דרום', 'חפץ חיים',
+  'יסודות', 'מתתיהו', 'מבוא חורון', 'קרית נטפים', 'שעלבים', 'בית מאיר', 'אלקנה', 'אריאל', 'גבעת ישעיהו', 'שומריה', 'עזריאל', 'שבי ציון', 'נצרת', 'קדימה-צורן', 'חספין', 'ניר גלים', 'נוה צוף'];
 const MENU = 'לשם פרטי הקישו 1. לשם משפחה הקישו 2. לכתובת הקישו 3';
 
 export async function onRequest({ request, env, waitUntil }) {
@@ -193,11 +201,31 @@ async function transcribeAll(env, origin, job, city) {
     if (g) out.gemini_ms = g.ms;
     if (g && kind === 'city') out.gemini_city = g.match;
   })();
+  // השוואות ל-Gemini: (1) בלי רשימה - תמלול נקי, וההתאמה לרשימה נעשית אצלנו; (2) עיר: רק רשימת הערים העיקריות; (3) חשיבה גבוהה עם כל הרשימה
+  const gemNlP = (async () => {
+    if (!geminiConfigured(env)) return;
+    const g = await geminiTranscribe(env, rec.bytes, kind, [], kind === 'street' && city ? `רחוב ב${city}` : '');
+    out.gemini_nl = g ? g.heard : '';
+    if (g) out.gemini_nl_ms = g.ms;
+    if (g && names) out.gemini_nl_match = canonName(names, g.heard) || '';
+  })();
+  const gemTopP = (async () => {
+    if (!geminiConfigured(env) || kind !== 'city' || !names) return;
+    const g = await geminiTranscribe(env, rec.bytes, kind, MAIN_CITIES.filter((c) => names.includes(c)));
+    out.gemini_top = g ? g.match : '';
+    if (g) out.gemini_top_ms = g.ms;
+  })();
+  const gemHiP = (async () => {
+    if (!geminiConfigured(env)) return;
+    const g = await geminiTranscribe(env, rec.bytes, kind, names || [], kind === 'street' && city ? `ברחובות ${city}` : '', { thinking: 'high' });
+    out.gemini_hi = g ? (names ? g.match : g.heard) : '';
+    if (g) { out.gemini_hi_heard = g.heard; out.gemini_hi_ms = g.ms; }
+  })();
   const azureP = (async () => {
     if (!String(env.AZURE_SPEECH_KEY || '').trim()) return;
     out.azure = clean(await azureTranscribe(env, rec.bytes));
   })();
-  await Promise.all([elevenP, ivritP, geminiP, azureP]);
+  await Promise.all([elevenP, ivritP, geminiP, gemNlP, gemTopP, gemHiP, azureP]);
   if (names && (kind === 'city' || kind === 'street')) {
     out.matched = canonName(names, out.eleven_kt || out.eleven) || canonName(names, out.eleven) || '';
   }
