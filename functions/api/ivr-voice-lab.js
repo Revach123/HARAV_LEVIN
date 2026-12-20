@@ -5,7 +5,7 @@
 //  (ביניהן רק "הבא" / "עיר" / "רחוב"), בלי להמתין לתוצאות; להחלפת סוג מנתקים ומתקשרים שוב. כל הקלטה נכנסת לתור (טבלה ivr_lab_jobs), והזיהוי רץ ברקע בכל המנועים המוגדרים במקביל:
 //    eleven     ElevenLabs Scribe בלי הכוונה                         (ELEVENLABS_API_KEY)
 //    eleven_kt  ElevenLabs עם keyterms (עד 1000 מונחים)             (ELEVENLABS_API_KEY)
-//    ivrit      מודל ivrit.ai בשרת שלנו (stt-ivrit.js), בלי הכוונה    (IVRIT_URL + IVRIT_SECRET)
+//    ivrit      מודל ivrit.ai בשרת שלנו (stt-ivrit.js), בלי הכוונה    (IVRIT_URL + IVRIT_SECRET, ורק עם LAB_IVRIT=1 - איטי)
 //    gemini     Gemini עם כל רשימת השמות (stt-gemini.js)              (GEMINI_API_KEY)
 //    azure      Azure Speech he-IL, בלי הכוונה (stt-azure.js)          (AZURE_SPEECH_KEY)
 //    + matched  השם ברשימה לפי ElevenLabs (עיר / רחוב), כמו בשלוחת ההצטרפות
@@ -46,11 +46,15 @@ export async function onRequest({ request, env, waitUntil }) {
   catch (e) { console.log(`ivr-voice-lab error: ${e && e.message}`); return text(`id_list_message=${P('join:error')}&go_to_folder=${bk}&`); }
 }
 
+// ivrit.ai כבוי כברירת מחדל: על השרת החינמי (2 ליבות) כל הקלטה לוקחת 17-30 שנ' והן עוברות אחת אחת, כך שכמה הקלטות ברצף
+// מעכבות את כל התוצאות (גם של Gemini / ElevenLabs). להפעלה: LAB_IVRIT = "1" ב-wrangler.toml
+const ivritOn = (env) => ivritConfigured(env) && String(env.LAB_IVRIT || '').trim() === '1';
+
 /** המנועים שמוגדרים (לפי הסודות) */
 export function engines(env) {
   return [
     ...(elevenConfigured(env) ? ['eleven', 'eleven_kt'] : []),
-    ...(ivritConfigured(env) ? ['ivrit'] : []),
+    ...(ivritOn(env) ? ['ivrit'] : []),
     ...(geminiConfigured(env) ? ['gemini'] : []),
     ...(String(env.AZURE_SPEECH_KEY || '').trim() ? ['azure'] : []),
   ];
@@ -176,7 +180,7 @@ async function transcribeAll(env, origin, job, city) {
     out.eleven_kt = pick.length ? clean(await elevenTranscribe(env, rec.bytes, 'he', pick)) : '';
   })();
   const ivritP = (async () => {
-    if (!ivritConfigured(env)) return;
+    if (!ivritOn(env)) return;
     const t0 = Date.now();
     out.ivrit = clean(await ivritTranscribe(env, rec.bytes));
     out.ivrit_ms = Date.now() - t0;
