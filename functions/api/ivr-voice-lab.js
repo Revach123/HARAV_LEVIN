@@ -3,6 +3,7 @@
 //
 //  תפריט: 1 = שם פרטי, 2 = שם משפחה, 3 = כתובת (עיר ואחריה רחוב). אחרי כל הקלטה מוקרא:
 //    "בלי הכוונה: <זיהוי בלי keyterms>. עם הכוונה: <זיהוי עם keyterms>. ברשימה: <השם שהותאם>" - וחזרה לתפריט.
+//  אם מוגדר שרת ivrit.ai (IVRIT_URL + IVRIT_SECRET, ר' stt-ivrit.js) - מוקרא גם "מודל עברי: <זיהוי>" (בלי הכוונה), במקביל.
 //  keyterms: שם פרטי / משפחה - השמות הנפוצים במאגר (/api/name-keyterms); עיר - 1000 היישובים הגדולים; רחוב - רחובות העיר שהותאמה.
 //  כל ניסיון נרשם בטבלה ivr_lab_log (לצפייה: הדף /voice-lab, שקורא את GET /api/ivr-voice-lab?log=1 עם כניסת המנהל; 50 אחרונים).
 //  בלי מצב בשרת: כל סבב במשתנים חדשים (m<k> בחירה, r<k> הקלטה, s<k> הקלטת רחוב), והתמלולים במטמון (stt-cache.js).
@@ -15,6 +16,7 @@ import { unit, ttsClean } from './_shared/ivr_phrases.js';
 import MANIFEST from './_shared/ivr_audio_manifest.js';
 import { elevenConfigured, elevenTranscribe, KEYTERMS_MAX } from './_shared/stt-eleven.js';
 import { downloadRecording } from './_shared/stt-azure.js';
+import { ivritConfigured, ivritTranscribe } from './_shared/stt-ivrit.js';
 import { sttGet, sttPut } from './_shared/stt-cache.js';
 import { loadNameKeyterms } from './_shared/name-keyterms.js';
 import { canonName, likeliest, loadCities, loadCitiesTop, loadStreets } from './_shared/ivr-addr.js';
@@ -51,19 +53,22 @@ async function step({ v, env, P, bk, origin }) {
     const value = String(v[key] || '');
     const recd = await downloadRecording(env, [...(/\.(wav|mp3|ogg)$/i.test(value) || /^\/.*\//.test(value) ? [value] : []), `${folder}/${file(key)}.wav`, `${folder}/${file(key)}`]);
     let out = ['', null], sent = terms.length;
+    const ivP = recd && ivritConfigured(env) ? ivritTranscribe(env, recd.bytes) : Promise.resolve(null);          // במקביל ל-ElevenLabs
     if (recd && terms.length > KEYTERMS_MAX) {          // רשימה גדולה (רחובות בעיר גדולה): קודם בלי הכוונה, ואז 1000 הדומים ביותר למה שזוהה
       const plain = await elevenTranscribe(env, recd.bytes, 'he');
       const pick = plain ? likeliest(terms, plain, KEYTERMS_MAX) : [];
       sent = pick.length;
       out = [plain, pick.length ? await elevenTranscribe(env, recd.bytes, 'he', pick) : null];
     } else if (recd) out = await Promise.all([elevenTranscribe(env, recd.bytes, 'he'), terms.length ? elevenTranscribe(env, recd.bytes, 'he', terms) : Promise.resolve(null)]);
-    const res = { plain: clean(out[0]), kt: out[1] == null ? null : clean(out[1]), n: sent };
+    const iv = await ivP;
+    const res = { plain: clean(out[0]), kt: out[1] == null ? null : clean(out[1]), n: sent, iv: iv == null ? null : clean(iv) };
     await sttPut(env, `lab${call}`, slot, JSON.stringify(res));
     return res;
   };
   const say = (label, r, matched) => {
     const parts = [label, `בלי הכוונה: ${r.plain || 'לא זוהה'}`];
     if (r.kt != null) parts.push(`עם הכוונה: ${r.kt || 'לא זוהה'}`); else parts.push('אין רשימת הכוונה');
+    if (r.iv != null) parts.push(`מודל עברי: ${r.iv || 'לא זוהה'}`);
     if (matched !== undefined) parts.push(matched ? `ברשימה: ${matched}` : 'לא נמצא ברשימה');
     return parts.map(T).join('.') + '.';
   };
@@ -105,12 +110,18 @@ async function step({ v, env, P, bk, origin }) {
 const clean = (s) => String(s || '').replace(/[.,!?]+$/g, '').replace(/\s+/g, ' ').trim().slice(0, 200);
 
 // ---- יומן הניסויים ----
-const LOG_TABLE = 'CREATE TABLE IF NOT EXISTS ivr_lab_log (at TEXT, kind TEXT, plain TEXT, kt TEXT, n INTEGER, matched TEXT, ctx TEXT)';
+const LOG_TABLE = 'CREATE TABLE IF NOT EXISTS ivr_lab_log (at TEXT, kind TEXT, plain TEXT, kt TEXT, n INTEGER, matched TEXT, ctx TEXT, iv TEXT)';
 async function logRow(env, kind, r, matched, ctx = '') {
+  const ins = () => env.DB.prepare('INSERT INTO ivr_lab_log (at, kind, plain, kt, n, matched, ctx, iv) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(new Date().toISOString(), kind, r.plain, r.kt == null ? '' : r.kt, r.n, matched || '', ctx || '', r.iv == null ? null : r.iv).run();
   try {
     await env.DB.prepare(LOG_TABLE).run();
-    await env.DB.prepare('INSERT INTO ivr_lab_log (at, kind, plain, kt, n, matched, ctx) VALUES (?, ?, ?, ?, ?, ?, ?)')
-      .bind(new Date().toISOString(), kind, r.plain, r.kt == null ? '' : r.kt, r.n, matched || '', ctx || '').run();
+    try { await ins(); }
+    catch (e) {          // טבלה ישנה בלי העמודה iv (מודל עברי)
+      if (!/iv/.test(String(e && e.message))) throw e;
+      await env.DB.prepare('ALTER TABLE ivr_lab_log ADD COLUMN iv TEXT').run();
+      await ins();
+    }
   } catch (e) { console.log('lab log error'); }
 }
 async function showLog(request, env) {

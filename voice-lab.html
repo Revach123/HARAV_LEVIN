@@ -44,7 +44,7 @@ tr:hover td{background:#f8fbfb}
         <span class="hint">50 הניסיונות האחרונים. מסומן בצהוב: כשההכוונה שינתה את התוצאה.</span></div>
       <p class="msg" id="msg"></p>
       <div class="scroll"><table>
-        <thead><tr><th>זמן</th><th>שדה</th><th>בלי הכוונה</th><th>עם הכוונה</th><th>מונחים</th><th>ברשימה</th><th>עיר</th></tr></thead>
+        <thead><tr><th>זמן</th><th>שדה</th><th>בלי הכוונה</th><th>עם הכוונה</th><th>מודל עברי (ivrit.ai)</th><th>מונחים</th><th>ברשימה</th><th>עיר</th></tr></thead>
         <tbody id="body"></tbody>
       </table></div>
     </div>
@@ -70,6 +70,7 @@ async function load() {
       const matched = x.kind === "city" || x.kind === "street" ? (x.matched ? `<span class="ok">${esc(x.matched)}</span>` : `<span class="no">לא נמצא</span>`) : "";
       return `<tr><td>${esc(time(x.at))}</td><td>${esc(KIND[x.kind] || x.kind)}</td><td>${esc(x.plain) || '<span class="no">לא זוהה</span>'}</td>
         <td>${x.n > 0 ? (changed ? `<span class="diff">${esc(x.kt)}</span>` : esc(x.kt) || '<span class="no">לא זוהה</span>') : '<span class="hint">אין רשימה</span>'}</td>
+        <td>${x.iv == null ? '<span class="hint">—</span>' : esc(x.iv) || '<span class="no">לא זוהה</span>'}</td>
         <td>${x.n || ""}</td><td>${matched}</td><td>${esc(x.ctx)}</td></tr>`;
     }).join("");
   } catch { $("msg").className = "msg bad"; $("msg").textContent = "הטעינה נכשלה"; }
