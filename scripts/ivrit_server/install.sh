@@ -65,14 +65,19 @@ done
 netfilter-persistent save
 
 echo "== caddy (HTTPS)"
-if ! command -v caddy >/dev/null; then
-  apt-get -o DPkg::Lock::Timeout=900 update -y
-  if ! apt-get -o DPkg::Lock::Timeout=900 install -y caddy; then          # Ubuntu 24.04 ומעלה: חבילה של Ubuntu. ישן יותר: הקובץ הרשמי מ-GitHub
-    case "$(uname -m)" in aarch64) A=arm64;; x86_64) A=amd64;; *) echo "unsupported arch"; exit 1;; esac
-    V="$(curl -fsS https://api.github.com/repos/caddyserver/caddy/releases/latest | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')"
-    curl -fsSL "https://github.com/caddyserver/caddy/releases/download/v$V/caddy_${V}_linux_$A.tar.gz" | tar xz -C /usr/bin caddy
-    id caddy >/dev/null 2>&1 || useradd --system --home /var/lib/caddy --create-home --shell /usr/sbin/nologin caddy
-    cat > /etc/systemd/system/caddy.service <<'UNIT'
+# הגרסה הרשמית העדכנית מ-GitHub (בחבילה של Ubuntu 24.04 יש 2.6, שלא מצליחה לקבל תעודה מ-Let's Encrypt היום)
+if dpkg -s caddy >/dev/null 2>&1; then apt-get -o DPkg::Lock::Timeout=900 remove -y caddy; fi
+if ! /usr/bin/caddy version 2>/dev/null | grep -qE '^v2\.(8|9|[1-9][0-9])\.'; then
+  case "$(uname -m)" in aarch64) A=arm64;; x86_64) A=amd64;; *) echo "unsupported arch"; exit 1;; esac
+  V="$(curl -fsS https://api.github.com/repos/caddyserver/caddy/releases/latest | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')"
+  [ -n "$V" ] || { echo "could not find the latest Caddy version"; exit 1; }
+  systemctl stop caddy 2>/dev/null || true
+  curl -fsSL "https://github.com/caddyserver/caddy/releases/download/v$V/caddy_${V}_linux_$A.tar.gz" | tar xz -C /usr/bin caddy
+fi
+/usr/bin/caddy version
+id caddy >/dev/null 2>&1 || useradd --system --home /var/lib/caddy --create-home --shell /usr/sbin/nologin caddy
+mkdir -p /var/lib/caddy && chown caddy:caddy /var/lib/caddy
+cat > /etc/systemd/system/caddy.service <<'UNIT'
 [Unit]
 Description=Caddy
 After=network-online.target
@@ -80,6 +85,7 @@ Wants=network-online.target
 
 [Service]
 User=caddy
+Environment=HOME=/var/lib/caddy
 ExecStart=/usr/bin/caddy run --environ --config /etc/caddy/Caddyfile
 ExecReload=/usr/bin/caddy reload --config /etc/caddy/Caddyfile
 AmbientCapabilities=CAP_NET_BIND_SERVICE
@@ -88,9 +94,6 @@ Restart=on-failure
 [Install]
 WantedBy=multi-user.target
 UNIT
-    systemctl daemon-reload; systemctl enable caddy
-  fi
-fi
 mkdir -p /etc/caddy
 IP="$(curl -s https://api.ipify.org || true)"
 [ -n "$IP" ] || IP="$(curl -s https://ifconfig.me)"
