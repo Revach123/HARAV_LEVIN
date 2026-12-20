@@ -29,7 +29,7 @@ mkdir -p "$DIR"
 cp "$SRC/server.py" "$DIR/server.py"
 [ -d "$DIR/venv" ] || python3 -m venv "$DIR/venv"
 "$DIR/venv/bin/pip" install -q --upgrade pip
-"$DIR/venv/bin/pip" install -q --upgrade "faster-whisper>=1.1,<2"
+"$DIR/venv/bin/pip" install -q --upgrade "faster-whisper>=1.1,<2" "av>=11,<16"          # av 16+ לא תואם ל-faster-whisper 1.2 (metadata_errors)
 chown -R ivrit:ivrit "$DIR"
 
 echo "== config"
