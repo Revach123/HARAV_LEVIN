@@ -84,7 +84,12 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:          # קובץ פגום וכד'
             print(f'transcribe error: {type(e).__name__}: {str(e)[:200]}', flush=True)
             return self._json(422, {'error': 'transcribe failed'})
-        self._json(200, {'text': text, 'ms': int((time.time() - t0) * 1000)})
+        ms = int((time.time() - t0) * 1000)
+        print(f'transcribed {len(wav) / 16000:.1f}s audio ({len(terms)} hotwords) in {ms} ms', flush=True)          # בלי תוכן
+        try:
+            self._json(200, {'text': text, 'ms': ms})
+        except (BrokenPipeError, ConnectionResetError):
+            print(f'client gone before answer ({ms} ms) - IVRIT_TIMEOUT_MS too short?', flush=True)
 
     def log_message(self, fmt, *args):          # בלי תוכן ההקלטות בלוג; רק שורת בקשה
         sys.stderr.write('%s %s\n' % (self.log_date_time_string(), fmt % args))
