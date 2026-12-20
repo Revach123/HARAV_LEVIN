@@ -221,6 +221,20 @@ title=חיפוש היתר עסקה חברות
 
 בדיקה מקומית: `node --no-warnings scripts/voice_search/simulate_join.mjs`.
 
+### זיהוי דיבור בשרת ivrit.ai משלנו (Oracle Cloud חינמי) - בניסוי בשלוחה 3
+
+מודל Whisper שאומן על עברית (ivrit.ai, קוד פתוח), רץ על שרת Always Free של Oracle (ARM, בלי כרטיס מסך). כרגע מחובר **רק לשלוחת הניסויים** (`/3`): אחרי כל הקלטה מוקרא גם "מודל עברי: ...", ובדף `/voice-lab` יש עמודה "מודל עברי (ivrit.ai)" להשוואה מול ElevenLabs. אם יתברר שהוא טוב יותר - מחברים להצטרפות.
+
+- הקוד: שרת `scripts/ivrit_server/server.py` (faster-whisper, מאזין רק ל-127.0.0.1, מאחורי Caddy עם HTTPS), התקנה `scripts/ivrit_server/install.sh`, ובאתר `functions/api/_shared/stt-ivrit.js`.
+- **הקמה ב-Oracle:**
+  1. Compute ← Instances ← Create instance: תמונה **Ubuntu 22.04 או 24.04**, Shape ‏**VM.Standard.A1.Flex** (Ampere) עם **4 OCPU ו-24GB** (בתוך המכסה החינמית), ושמירת מפתח ה-SSH.
+  2. ברשת של השרת (Virtual Cloud Network ← Subnet ← Security List ← Add Ingress Rules): מקור `0.0.0.0/0`, TCP, פורטים `80` ו-`443`.
+  3. מחשב מקומי: `scp -r scripts/ivrit_server ubuntu@<IP>:` ואז `ssh ubuntu@<IP>` ו-`sudo bash ivrit_server/install.sh <סוד>` (סוד ארוך ואקראי שתבחרו). ההתקנה מורידה את המודל (כ-1.6GB) ומדפיסה בסוף את הכתובת, בצורה `https://1-2-3-4.sslip.io`.
+  4. ב-Cloudflare Pages: סוד `IVRIT_SECRET` (אותו סוד), ו-`IVRIT_URL` = הכתובת שהודפסה (ב-`wrangler.toml` תחת `[vars]`, או כסוד).
+- בדיקה: `curl https://<הכתובת>/health`. יומן השרת: `journalctl -u ivrit-stt -n 50`. עדכון אחרי שינוי בקוד: להעתיק שוב ולהריץ שוב את `install.sh`.
+- מהירות: על מעבד, הקלטה של כמה שניות לוקחת בערך כמה שניות (`ms` בתשובת השרת). השרת לא נרדם. אופציונלי: `IVRIT_TIMEOUT_MS` (ברירת מחדל 15000).
+- פרטיות: ההקלטות עוברות ב-HTTPS לשרת שלנו בלבד, לא נשמרות בו ולא נכתבות ללוג.
+
 ### קבצי שמע של Azure לביטויים הקבועים
 
 ההקראה בשלוחה 6 היא כברירת מחדל ב-TTS של ימות (`t-`). לביטויים **הקבועים** (התפריטים, סוג התאגיד, מצב ההיתר, "בָּא אַם") אפשר להפיק קבצי שמע ב-Azure (`he-IL-AvriNeural`) ולהעלות לימות (שלוחה 99); הקוד ישמיע אותם (`f-`) ברגע שהם קיימים, ובלעדיהם נופל ל-TTS. **שמות החברות** נשארים תמיד ב-TTS של ימות (דינמיים).
