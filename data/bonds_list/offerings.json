@@ -65,27 +65,6 @@
    "chp_number": "520020116"
   },
   {
-   "id": 10496,
-   "maya_report_id": 1788896,
-   "company_name": "אלקטרה",
-   "is_new_company": false,
-   "new_company_type": null,
-   "draft_no": 2,
-   "draft_title": null,
-   "link_prospectus": null,
-   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1788896",
-   "link_presentation": null,
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "520028911"
-  },
-  {
    "id": 10506,
    "maya_report_id": 1789534,
    "company_name": "ביג",
@@ -168,27 +147,6 @@
     }
    ],
    "chp_number": "515434074"
-  },
-  {
-   "id": 10504,
-   "maya_report_id": 1789312,
-   "company_name": "ריט אזורים ליוי",
-   "is_new_company": false,
-   "new_company_type": null,
-   "draft_no": 1,
-   "draft_title": "טיוטת דו\"ח הצעת מדף",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1788459",
-   "link_trust_indenture": null,
-   "link_presentation": null,
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": "ilBBB+",
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "516117181"
   },
   {
    "id": 10484,
@@ -329,14 +287,14 @@
    "chp_number": "514481233"
   },
   {
-   "id": 10466,
-   "maya_report_id": 1785980,
+   "id": 10508,
+   "maya_report_id": 1789884,
    "company_name": "מיכל פקדונות",
    "is_new_company": false,
    "new_company_type": null,
    "draft_no": 1,
    "draft_title": "טיוטת דו\"ח הצעת מדף",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1785163",
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1789884",
    "link_trust_indenture": null,
    "link_presentation": null,
    "securities": [
@@ -541,6 +499,29 @@
    "last_seen": "2026-12-17"
   },
   {
+   "chp_number": "517207239",
+   "company_name": "מיכל פקדונות",
+   "draft_no": 1,
+   "draft_title": "טיוטת דו\"ח הצעת מדף",
+   "id": 10466,
+   "is_new_company": false,
+   "link_presentation": null,
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1785163",
+   "link_trust_indenture": null,
+   "maya_report_id": 1785980,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": "Aaa.il",
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-20"
+  },
+  {
    "chp_number": "516117181",
    "company_name": "ריט אזורים ליוי",
    "draft_no": 1,
@@ -585,6 +566,52 @@
    ],
    "carried": true,
    "last_seen": "2026-12-18"
+  },
+  {
+   "chp_number": "520028911",
+   "company_name": "אלקטרה",
+   "draft_no": 2,
+   "draft_title": null,
+   "id": 10496,
+   "is_new_company": false,
+   "link_presentation": null,
+   "link_prospectus": null,
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1788896",
+   "maya_report_id": 1788896,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-20"
+  },
+  {
+   "chp_number": "516117181",
+   "company_name": "ריט אזורים ליוי",
+   "draft_no": 1,
+   "draft_title": "טיוטת דו\"ח הצעת מדף",
+   "id": 10504,
+   "is_new_company": false,
+   "link_presentation": null,
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1788459",
+   "link_trust_indenture": null,
+   "maya_report_id": 1789312,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": "ilBBB+",
+     "midroog_rating": null,
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-20"
   }
  ],
  "open": [
@@ -662,6 +689,31 @@
     }
    ],
    "chp_number": "520018078"
+  },
+  {
+   "offer_number": 1239441,
+   "issuer_id": 2467,
+   "issuer_name": "איביאי פקדונות",
+   "is_new_company": false,
+   "begins_at": "2026-12-21T09:00:00",
+   "ends_at": "2026-12-21T16:00:00",
+   "offer_type": "מחיר",
+   "offering_type": "הצעה אחידה",
+   "interest": 0.15,
+   "is_variable_interest": true,
+   "price_per_unit": 1064,
+   "link_offer_report": "https://maya.tase.co.il/he/reports/1789823",
+   "securities": [
+    {
+     "security_id": 1227719,
+     "security_name": "איביאי פק אגח ד",
+     "security_type": "אג\"ח מובנות",
+     "linkage_type": "ללא",
+     "maalot_rating": null,
+     "midroog_rating": "Aaa.il"
+    }
+   ],
+   "chp_number": "517071767"
   },
   {
    "begins_at": "2026-12-17T09:00:00",
@@ -774,6 +826,13 @@
    "name": "אלומה",
    "statuses": [
     "הנפקה עתידית"
+   ]
+  },
+  {
+   "chp_number": "517071767",
+   "name": "איביאי פקדונות",
+   "statuses": [
+    "בהנפקה"
    ]
   },
   {
