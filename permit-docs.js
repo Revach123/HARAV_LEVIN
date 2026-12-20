@@ -760,8 +760,9 @@
   const AC_VIS = { "": "רק כללי", "פרטי": "יש פרטי", "רק פרטי": "רק פרטי", [BONDS_ONLY]: 'רק לאג"ח (אין היתר לחברה)' };
   function acState(b, t) {          // מצב הת"ע של סוג אחד: ok (קיים) / miss (חסר) / na (לא נדרש)
     const d = slotDoc(b.id, t), need = needOf(b)[t === "private" ? "private" : "general"];
-    const cls = d ? "ok" : need ? "miss" : "na";
-    return { d, cls, st: d ? "✓" : need ? "חסר" : "לא נדרש" };
+    const pend = !d && U.jobs.some(j => j.status === "run" && j.slots && (j.slots[b.id] || []).includes(t));          // שטר שנשמר עכשיו ברקע: לא "חסר"
+    const cls = d || pend ? "ok" : need ? "miss" : "na";
+    return { d, cls, st: d ? "✓" : pend ? "⏳ נשמר…" : need ? "חסר" : "לא נדרש" };
   }
   function acChip(b, t) {          // שבב מצב: סמל מסמך, כיתוב פרטי / כללי מעל, וסימן: ✓ ירוק אם קיים, "חסר" אדום אם חסר, "לא נדרש" אפור
     const he = t === "private" ? "פרטי" : "כללי", x = acState(b, t);
@@ -966,7 +967,7 @@
       U.jchain = U.jchain.then(() => upSend(job)).then(() => { if (U.cur === c) upReviewAC(false); });
       return;
     }
-    U.jchain = U.jchain.then(() => upSend(job));
+    U.jchain = U.jchain.then(() => upSend(job)).then(() => { if (U.addCompany && U.cur && $("pd-ac-side")) upReviewAC(false); });          // השמירה הסתיימה: הפיצרים (✓ / חסר) מתעדכנים
     acDone();          // עוברים מיד לקובץ הבא (או סיום)
   }
   // התאמות מובילות למעלה (ח.פ. או שם ברור), פחות מתאימות מתחת
@@ -3255,14 +3256,15 @@
   }
   async function subLink(docId, bid, t) {          // תיוג מסמך של החברה לתת-שורה כהת"ע פרטי / כללי (t ריק: מסמך נוסף של תת-השורה)
     const d = S.byId.get(docId), x = bizById(bid); if (!d || !x) { paintMg(); return; }
-    const prev = t ? slotDoc(x.id, t) : null;
-    if (prev && prev.id !== docId && !confirm(`לתת-השורה "${subLabel(x)}" כבר מקושר הת"ע ${SLOT_HE[t]} (${prev.original_name || prev.id}). להחליף? הקודם יעבור למסמכים נוספים של תת-השורה.`)) { paintMg(); return; }
-    const role = t ? [...new Set([...slotsOf(d, x.id), t])].sort().join(",") : "";
+    const want = t === "both" ? ["general", "private"] : t ? [t] : [], wHe = ["private", "general"].filter(r => want.includes(r)).map(r => SLOT_HE[r]).join(" + ");
+    const prevs = [...new Map(want.map(r => slotDoc(x.id, r)).filter(p => p && p.id !== docId).map(p => [p.id, p])).values()];
+    if (prevs.length && !confirm(`לתת-השורה "${subLabel(x)}" כבר מקושר הת"ע ${wHe} (${prevs.map(p => p.original_name || p.id).join(", ")}). להחליף? הקודם יעבור למסמכים נוספים של תת-השורה.`)) { paintMg(); return; }
+    const role = want.length ? [...new Set([...slotsOf(d, x.id), ...want])].sort().join(",") : "";
     const subs = [...tagsOf(d).filter(s => s.id !== x.id), { id: x.id, slot: role }];
     const extra = {};          // מסמך של תת-שורה אינו גם מסמך של החברה: מוריד את הת"ע / "אחר" של החברה
     if (String((d.slots || {})[M.biz] || "")) extra.slots = { [M.biz]: [] };
     if ((d.specials || {})[M.biz] !== undefined) extra.specials = { [M.biz]: "" };
-    await subSave(d, subs, extra, (t ? "קושר לתת-שורה " + subLabel(x) + " (" + SLOT_HE[t] + ")" : "הורד למסמכים נוספים של " + subLabel(x)), prev && prev.id !== docId ? [prev.id] : []);
+    await subSave(d, subs, extra, (want.length ? "קושר לתת-שורה " + subLabel(x) + " (" + wHe + ")" : "הורד למסמכים נוספים של " + subLabel(x)), prevs.map(p => p.id));
   }
   async function subVis(bid, vis) {          // רישום תת-השורה: כללי / פרטי + כללי / רק פרטי
     const x = bizById(bid); if (!x) return;
@@ -3375,8 +3377,9 @@
     if (!inp) { inp = document.createElement("input"); inp.type = "file"; inp.id = "pd-bond-file"; inp.accept = ".pdf,image/*"; inp.style.display = "none"; inp.onchange = () => bondUpGo(inp); document.body.appendChild(inp); }
     inp.value = ""; inp.click();
   }
-  async function bondUpGo(inp) {
-    const f = inp.files && inp.files[0], t = bondUpT, b = bizById(M.biz); if (!f || !t || !b) return;
+  function bondUpGo(inp) { const f = inp.files && inp.files[0]; if (f && bondUpT) bondUpFile(f, bondUpT); }
+  async function bondUpFile(f, t) {
+    const b = bizById(M.biz); if (!f || !t || !b) return;
     const x = (coBonds(b) || []).find(r => r.id === t.sid); if (!x) return;
     const slots = t.key === "both" ? ["general", "private"] : [t.key];
     const msg = $("pd-bt-msg"); if (msg) msg.textContent = "מעלה את השטר…";
@@ -3451,26 +3454,30 @@
     const root = $("pd-mg"); if (!root) return;
     const b = bizById(M.biz); if (!b) { close("pd-manage"); return; }
     const need = needOf(b), keep = (root.querySelector(".pd-body") || {}).scrollTop || 0;
+    const upB = (target, key, l, rep) => `<button class="pd-mini ${rep ? "" : "link"}" onclick="PD._mgUp('${target}','${key}')" title="בחירת קובץ PDF מהמחשב">${l}</button>`;          // העלאת קובץ מהמחשב (גם גרירת קובץ לתיבה)
     const slotBox = t => { const d = slotDoc(b.id, t);
-      return `<div class="pd-mg-slot ${need[t] ? "" : "off"}" ondragover="PD._dragOver(event)" ondragleave="PD._dragLeave(event)" ondrop="PD._drop(event,'${t}')"><h4>הת"ע ${SLOT_HE[t]}${need[t] ? "" : ' <span class="pd-sub">(לא נדרש לפי הרישום)</span>'}</h4>${d ? mgCard(d, b)
-        : `<div class="pd-mg-empty ${need[t] ? "need" : ""}">${need[t] ? "⚠ אין מסמך מקושר" : "אין מסמך מקושר"}<div class="pd-sub">לקישור: בחרו מסמך מלמטה ולחצו "הת"ע ${SLOT_HE[t]}"</div></div>`}</div>`; };
+      return `<div class="pd-mg-slot ${need[t] ? "" : "off"}" ondragover="PD._dragOver(event)" ondragleave="PD._dragLeave(event)" ondrop="PD._drop(event,'${t}')"><h4>הת"ע ${SLOT_HE[t]}${need[t] ? "" : ' <span class="pd-sub">(לא נדרש לפי הרישום)</span>'}${d ? " " + upB("main", t, "⬆ החלפה בקובץ חדש", true) : ""}</h4>${d ? mgCard(d, b)
+        : `<div class="pd-mg-empty ${need[t] ? "need" : ""}">${need[t] ? "⚠ אין מסמך מקושר" : "אין מסמך מקושר"}<div class="pd-btns" style="justify-content:center;margin:6px 0 2px">${upB("main", t, "⬆ העלאת שטר " + SLOT_HE[t])}</div><div class="pd-sub">או גררו לכאן קובץ PDF מהמחשב, או בחרו מסמך מלמטה ולחצו "הת"ע ${SLOT_HE[t]}"</div></div>`}</div>`; };
+    const sharedBar = need.private && need.general ? `<div class="pd-btns" style="margin:0 0 6px">${upB("main", "both", "⬆ העלאת שטר משותף: פרטי + כללי")}</div>` : "";
     const allEx = extrasOf(b.id), bd = allEx.filter(d => (d.bonds || []).length).sort((x, y) => bondKey(x).localeCompare(bondKey(y), "he")), ex = allEx.filter(d => !(d.bonds || []).length);
     const bcol = bondTableHtml(b);          // אג"ח של החברה: טבלה (במקום תיבות השטרות לכל אג"ח)
     const fam = sameChpRows(b), pool = liveDocs(b.id).filter(d => !(d.subs || []).length && !slotsOf(d, b.id).length);          // לבחירה בתת-שורה: מסמכים נוספים של החברה
     const subBox = x => { const need2 = needOf(x);
       const cell = t => { const d = slotDoc(x.id, t);
-        return `<div class="pd-mg-brow ${need2[t] || d ? "" : "off"}" ondragover="PD._dragOver(event)" ondragleave="PD._dragLeave(event)" ondrop="PD._drop(event,'sub:${x.id}:${t}')"><span class="pd-mg-brl">${SLOT_HE[t]}</span>${d ? bmini2(d, x) : `<div class="pd-mg-bempty">${need2[t] ? "" : "לא נדרש · "}אין מסמך · גררו לכאן${pool.length ? `<select class="pd-sel" style="font-size:12px;margin-top:4px;max-width:100%" onchange="if(this.value)PD._subLink(this.value,'${x.id}','${t}')"><option value="">בחירת מסמך של החברה…</option>${pool.map(p => `<option value="${p.id}">${E(p.original_name || p.id)}</option>`).join("")}</select>` : ""}</div>`}</div>`; };
-      return `<div class="pd-mg-bslot sub"><h5>${E(subLabel(x))} <select class="pd-sel" style="font-size:12px;padding:1px 4px" onchange="PD._subVis('${x.id}',this.value)" title="רישום תת-השורה ברשימות האתר">${[["", "כללי"], ["פרטי", "פרטי + כללי"], ["רק פרטי", "רק פרטי"]].map(([v, l]) => `<option value="${v}" ${(x.visibility || "") === v || (!["פרטי", "רק פרטי"].includes(x.visibility || "") && v === "") ? "selected" : ""}>${l}</option>`).join("")}</select> </h5>${["private", "general"].filter(t => need2[t] || slotDoc(x.id, t)).map(cell).join("")}${(ex2 => ex2.length ? `<div class="pd-mg-brow need"><span class="pd-mg-brl">⚠ מסמכים נוספים של תת-השורה (בלי הת"ע)</span>${ex2.map(d => bmini2(d, x)).join("")}</div>` : "")(extrasOf(x.id))}</div>`; };          // רק התיבות שנדרשות לפי הרישום (או שכבר יש בהן מסמך)
+        const both2 = need2.private && need2.general;
+        return `<div class="pd-mg-brow ${need2[t] || d ? "" : "off"}" ondragover="PD._dragOver(event)" ondragleave="PD._dragLeave(event)" ondrop="PD._drop(event,'sub:${x.id}:${t}')"><span class="pd-mg-brl">${SLOT_HE[t]}</span>${d ? bmini2(d, x) : `<div class="pd-mg-bempty">${need2[t] ? "" : "לא נדרש · "}אין מסמך <span class="pd-btns" style="display:inline-flex;gap:4px">${upB("sub:" + x.id, t, "⬆ העלאת שטר " + SLOT_HE[t])}</span><div class="pd-sub">או גררו לכאן קובץ PDF</div>${pool.length ? `<select class="pd-sel" style="font-size:12px;margin-top:4px;max-width:100%" onchange="if(this.value){const v=this.value.split('|');PD._subLink(v[0],'${x.id}',v[1]||'${t}')}"><option value="">בחירת מסמך של החברה…</option>${pool.map(p => `<option value="${p.id}">${E(p.original_name || p.id)}</option>`).join("")}${both2 ? `<optgroup label="כהת&quot;ע משותף: פרטי + כללי">${pool.map(p => `<option value="${p.id}|both">${E(p.original_name || p.id)} (פרטי + כללי)</option>`).join("")}</optgroup>` : ""}</select>` : ""}</div>`}</div>`; };
+      const n2 = needOf(x), subBar = n2.private && n2.general ? `<div class="pd-btns" style="margin:2px 0 4px">${upB("sub:" + x.id, "both", "⬆ העלאת שטר משותף: פרטי + כללי")}</div>` : "";
+      return `<div class="pd-mg-bslot sub"><h5>${E(subLabel(x))} <select class="pd-sel" style="font-size:12px;padding:1px 4px" onchange="PD._subVis('${x.id}',this.value)" title="רישום תת-השורה ברשימות האתר">${[["", "כללי"], ["פרטי", "פרטי + כללי"], ["רק פרטי", "רק פרטי"]].map(([v, l]) => `<option value="${v}" ${(x.visibility || "") === v || (!["פרטי", "רק פרטי"].includes(x.visibility || "") && v === "") ? "selected" : ""}>${l}</option>`).join("")}</select> </h5>${subBar}${["private", "general"].filter(t => need2[t] || slotDoc(x.id, t)).map(cell).join("")}${(ex2 => ex2.length ? `<div class="pd-mg-brow need"><span class="pd-mg-brl">⚠ מסמכים נוספים של תת-השורה (בלי הת"ע)</span>${ex2.map(d => bmini2(d, x)).join("")}</div>` : "")(extrasOf(x.id))}</div>`; };          // רק התיבות שנדרשות לפי הרישום (או שכבר יש בהן מסמך)
     const bmini2 = (d, x) => `<div class="pd-mg-bdoc"><div class="pd-mg-bth" onclick="PD.openDoc('${d.id}','${x.id}')" title="פתיחה בגדול"><img data-thumb="${d.id}" alt="" ${thumbUrls.get(d.id) ? `src="${thumbUrls.get(d.id)}"` : ""}><span class="pd-mg-ld" ${thumbUrls.get(d.id) ? 'style="display:none"' : ""}>…</span></div>
-      <div style="min-width:0"><div class="pd-name" style="cursor:pointer;text-decoration:underline;font-size:12px;overflow-wrap:anywhere" onclick="PD.openDoc('${d.id}','${x.id}')">${E(d.original_name || d.id)}</div><div class="pd-btns" style="gap:2px 8px">${slotsOf(d, x.id).length ? `<button class="pd-link2" onclick="PD._subLink('${d.id}','${x.id}','')" title="המסמך יישאר משויך לתת-השורה, בלי הת&quot;ע">הורדה למסמכים נוספים</button>` : ["general", "private"].filter(t => needOf(x)[t]).map(t => `<button class="pd-link2" onclick="PD._subLink('${d.id}','${x.id}','${t}')">כהת"ע ${SLOT_HE[t]}</button>`).join("")}<select class="pd-sel" style="font-size:11.5px;padding:0 2px" onchange="if(this.value)PD._subToMain('${d.id}','${x.id}',this.value)" title="המסמך שייך לחברה הראשית, לא לתת-השורה: הוא יעבור לחברה והשיוך לתת-השורה יוסר"><option value="">העברה לחברה…</option>${["general", "private"].filter(t => needOf(b)[t]).map(t => `<option value="${t}">כהת"ע ${SLOT_HE[t]}${slotDoc(b.id, t) ? " (מחליף את הקיים)" : ""}</option>`).join("")}${needOf(b).general && needOf(b).private ? `<option value="both">כהת"ע פרטי + כללי${slotDoc(b.id, "general") || slotDoc(b.id, "private") ? " (מחליף את הקיים)" : ""}</option>` : ""}<option value="extra">כמסמך נוסף</option></select><button class="pd-link2" style="color:#c0392b" onclick="PD._subDel('${d.id}','${x.id}')">ביטול שיוך</button></div></div></div>`;
+      <div style="min-width:0"><div class="pd-name" style="cursor:pointer;text-decoration:underline;font-size:12px;overflow-wrap:anywhere" onclick="PD.openDoc('${d.id}','${x.id}')">${E(d.original_name || d.id)}</div><div class="pd-btns" style="gap:2px 8px">${slotsOf(d, x.id).length ? `<button class="pd-link2" onclick="PD._subLink('${d.id}','${x.id}','')" title="המסמך יישאר משויך לתת-השורה, בלי הת&quot;ע">הורדה למסמכים נוספים</button>` : ["general", "private"].filter(t => needOf(x)[t]).map(t => `<button class="pd-link2" onclick="PD._subLink('${d.id}','${x.id}','${t}')">כהת"ע ${SLOT_HE[t]}</button>`).join("") + (needOf(x).general && needOf(x).private ? `<button class="pd-link2" onclick="PD._subLink('${d.id}','${x.id}','both')">כהת"ע משותף: פרטי + כללי</button>` : "")}${(sl2 => sl2.length === 1 && needOf(x)[sl2[0] === "private" ? "general" : "private"] ? `<button class="pd-link2" onclick="PD._subLink('${d.id}','${x.id}','both')" title="אותו מסמך ישמש גם כהת&quot;ע השני של תת-השורה">לסמן גם כהת"ע ${SLOT_HE[sl2[0] === "private" ? "general" : "private"]}</button>` : "")(slotsOf(d, x.id))}<select class="pd-sel" style="font-size:11.5px;padding:0 2px" onchange="if(this.value)PD._subToMain('${d.id}','${x.id}',this.value)" title="המסמך שייך לחברה הראשית, לא לתת-השורה: הוא יעבור לחברה והשיוך לתת-השורה יוסר"><option value="">העברה לחברה…</option>${["general", "private"].filter(t => needOf(b)[t]).map(t => `<option value="${t}">כהת"ע ${SLOT_HE[t]}${slotDoc(b.id, t) ? " (מחליף את הקיים)" : ""}</option>`).join("")}${needOf(b).general && needOf(b).private ? `<option value="both">כהת"ע פרטי + כללי${slotDoc(b.id, "general") || slotDoc(b.id, "private") ? " (מחליף את הקיים)" : ""}</option>` : ""}<option value="extra">כמסמך נוסף</option></select><button class="pd-link2" style="color:#c0392b" onclick="PD._subDel('${d.id}','${x.id}')">ביטול שיוך</button></div></div></div>`;
     const addBox = M.subNew ? `<div class="pd-mg-bslot sub"><h5>תת-שורה חדשה</h5><input class="pd-in" id="pd-sub-new" placeholder="פירוט (למשל: מסלול הלכה)" onkeydown="if(event.key==='Enter')PD._subCreate()" autocomplete="off">
         <div class="pd-btns" style="margin-top:6px;align-items:center"><select class="pd-sel" id="pd-sub-vis" style="font-size:12px">${[["", "כללי"], ["פרטי", "פרטי + כללי"], ["רק פרטי", "רק פרטי"]].map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select><button class="pd-mini link" onclick="PD._subCreate()">הוספה</button><button class="pd-link2" onclick="PD._subNew(false)">ביטול</button></div></div>` : "";
     const scol = digitsOf(b.chp_number) ? `<h4 style="margin:16px 0 8px">תתי-שורות <button class="pd-mini" style="margin-inline-start:8px" onclick="PD._subNew(true)" title="רישום נוסף לאותה חברה (אותו ח.פ.), למשל &quot;מסלול הלכה&quot;: מופיע ברשימות מתחת לחברה">+ הוספת תת-שורה</button></h4>${fam.length || M.subNew ? `<div class="pd-mg-bgrid">${fam.map(subBox).join("")}${addBox}</div>` : ""}` : "";
     root.innerHTML = `<div class="pd-head"><b>ניהול מסמכים · ${displayName(b, true)}</b><span class="pd-chip" style="background:#1a3a5c;margin-inline-start:8px" title="הרישום של החברה ברשימות האתר">רישום: ${regLabel(b)}</span><button class="pd-mini" onclick="PD._regChange()" title="שינוי הרישום או מחיקת החברה מהרשימה">לשינוי</button>
-        <span id="pd-mg-undo"></span><button class="pd-btn" onclick="PD._home()" title="סגירת החלונות וחזרה לדף הראשי של הניהול">🏠 ראשי</button><button class="pd-btn" onclick="PD._close('pd-manage');PD.openUpload({bizId:'${b.id}'})">⬆ העלאת היתר</button><button class="pd-x" onclick="PD._close('pd-manage')">✕</button></div>
-      <div class="pd-body"><div class="pd-mg-top">${["private", "general"].filter(t => need[t] || slotDoc(b.id, t)).map(slotBox).join("")}</div>${scol}${bcol}
+        <span id="pd-mg-msg" class="pd-sub" style="margin-inline-start:8px;color:#1a3a5c;font-weight:700">${E(M.upMsg || "")}</span><span id="pd-mg-undo"></span><button class="pd-btn" onclick="PD._home()" title="סגירת החלונות וחזרה לדף הראשי של הניהול">🏠 ראשי</button><button class="pd-btn" onclick="PD._upNew('${b.id}')" title="בחירת קובץ; אחר כך בוחרים פרטי / כללי / משותף">⬆ העלאת היתר</button><button class="pd-x" onclick="PD._close('pd-manage')">✕</button></div>
+      <div class="pd-body">${sharedBar}<div class="pd-mg-top">${["private", "general"].filter(t => need[t] || slotDoc(b.id, t)).map(slotBox).join("")}</div>${scol}${bcol}
         <h4 style="margin:18px 0 8px">מסמכים נוספים לבדיקה (${ex.length})</h4>
-        <div class="pd-mg-grid" id="pd-mg-extras" ondragover="PD._dragOver(event)" ondragleave="PD._dragLeave(event)" ondrop="PD._drop(event,'extra')">${ex.map(d => mgCard(d, b)).join("") || `<div class="pd-sub">אין מסמכים נוספים. אפשר לגרור לכאן מסמך כדי להוריד אותו מהת"ע.</div>`}</div>${suggestHtml(b.id)}</div>`;
+        <div class="pd-mg-grid" id="pd-mg-extras" ondragover="PD._dragOver(event)" ondragleave="PD._dragLeave(event)" ondrop="PD._drop(event,'extra')">${ex.map(d => mgCard(d, b)).join("") || `<div class="pd-sub">אין מסמכים נוספים. אפשר לגרור לכאן מסמך כדי להוריד אותו מהת"ע, או קובץ PDF מהמחשב כדי להוסיף אותו.</div>`}</div>${suggestHtml(b.id)}</div>`;
     const body = root.querySelector(".pd-body"); if (body) body.scrollTop = keep;
     undoRefresh();
     if (M.bond && S.byId.get(M.bond)) mgBondSearch(M.bond, M.bondQ, true);
@@ -3482,7 +3489,8 @@
   let dragId = "";
   function dragStart(ev, id) { dragId = id; try { ev.dataTransfer.setData("text/plain", id); ev.dataTransfer.effectAllowed = "move"; } catch { /* בלי תמיכה */ } }
   function dragEnd() { dragId = ""; document.querySelectorAll(".pd-drop-on").forEach(x => x.classList.remove("pd-drop-on")); }
-  function dragOver(ev) { if (!dragId) return; ev.preventDefault(); ev.currentTarget.classList.add("pd-drop-on"); }
+  const dtFiles = ev => !!(ev.dataTransfer && [...(ev.dataTransfer.types || [])].includes("Files"));          // גרירת קובץ מהמחשב (לא מסמך מתוך החלון)
+  function dragOver(ev) { if (!dragId && !dtFiles(ev)) return; ev.preventDefault(); ev.currentTarget.classList.add("pd-drop-on"); }
   function dragLeave(ev) { ev.currentTarget.classList.remove("pd-drop-on"); }
   async function toExtras(id, biz) {
     biz = biz || M.biz;
@@ -3492,6 +3500,13 @@
   }
   async function dropOn(ev, target) {          // גרירה לתיבת הת"ע: המסמך נהפך לראשי (והקודם עובר למסמכים נוספים); גרירה ל"מסמכים נוספים": מסיר את הקישור לרשימות
     ev.preventDefault(); ev.currentTarget.classList.remove("pd-drop-on");
+    const fl = !dragId && ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length ? ev.dataTransfer.files[0] : null;
+    if (fl) {          // קובץ מהמחשב: העלאה ושיוך לתיבה שאליה נגרר
+      if (target === "extra") return mgUpGo(fl, "extra", "");
+      if (target.startsWith("bond:")) { const [, sid, role] = target.split(":"); return bondUpFile(fl, { sid, key: role, replace: true }); }
+      if (target.startsWith("sub:")) { const [, bid, role] = target.split(":"); return mgUpGo(fl, "sub:" + bid, role); }
+      return mgUpGo(fl, "main", target);
+    }
     const id = dragId || (ev.dataTransfer && ev.dataTransfer.getData("text/plain")); dragId = "";
     const d = S.byId.get(id); if (!d || !M.biz) return;
     if (target === "extra") return toExtras(id);
@@ -3499,6 +3514,50 @@
     if (target.startsWith("sub:")) { const [, bid, role] = target.split(":"); return subLink(id, bid, role); }
     if (slotsOf(d, M.biz).includes(target)) return;
     await toggleSlot(id, M.biz, target);
+  }
+  // ───────── העלאת קובץ מהמחשב בחלון ניהול המסמכים: לת"ע של החברה / של תת-שורה (פרטי / כללי / משותף) או כמסמך נוסף ─────────
+  let mgUpT = null;
+  function mgUp(target, key) {
+    mgUpT = { target, key };
+    let inp = $("pd-mg-file");
+    if (!inp) { inp = document.createElement("input"); inp.type = "file"; inp.id = "pd-mg-file"; inp.accept = "application/pdf,.pdf"; inp.style.display = "none"; inp.onchange = () => { const f = inp.files && inp.files[0]; if (f && mgUpT) mgUpGo(f, mgUpT.target, mgUpT.key); }; document.body.appendChild(inp); }
+    inp.value = ""; inp.click();
+  }
+  const mgMsg = t => { M.upMsg = t; const el = $("pd-mg-msg"); if (el) el.textContent = t; };
+  async function mgUpGo(file, target, key) {
+    const b = bizById(M.biz); if (!b || !file) return;
+    if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") { alert("אפשר להעלות רק קובץ PDF"); return; }
+    const slots = key === "both" ? ["general", "private"] : key ? [key] : [], he = ["private", "general"].filter(t => slots.includes(t)).map(t => SLOT_HE[t]).join(" + ");
+    const bid = target.startsWith("sub:") ? target.slice(4) : b.id, x = bizById(bid); if (!x) return;
+    const prev = [...new Map(slots.map(t => slotDoc(bid, t)).filter(Boolean).map(d => [d.id, d])).values()];
+    if (prev.length && !confirm(`${bid === b.id ? "לחברה" : `לתת-השורה "${subLabel(x)}"`} כבר מקושר הת"ע ${he} (${prev.map(d => d.original_name || d.id).join(", ")}). להחליף בקובץ החדש? הקודם יעבור למסמכים נוספים.`)) return;
+    mgMsg("⏳ מעלה את " + file.name + "…");
+    try {
+      if (target === "extra" || !slots.length) {          // מסמך נוסף של החברה (בלי הת"ע)
+        let doc = await upPost({ buf: await file.arrayBuffer(), file, type: "unknown", note: "" }, [b.id]);
+        if (!(doc.business_ids || []).includes(b.id)) doc = (await api("/permit-docs/" + doc.id, "PUT", { business_ids: [...(doc.business_ids || []), b.id] })).doc;
+        replaceDoc(doc); S._fm = null; refresh();
+      } else if (bid === b.id) { const doc = await uploadForBiz(file, b.id, slots); const o = prev.map(d => d.id).filter(i => i !== doc.id); if (o.length) await refetchDocs(o); }
+      else await uploadForSub(file, b.id, bid, slots);
+      mgMsg("✓ " + file.name + " הועלה" + (he ? " כהת\"ע " + he : ""));
+    } catch (e) { mgMsg(""); alert("העלאת הקובץ נכשלה: " + e.message); }
+    S._fm = null; refresh(); paintMg();
+    setTimeout(() => { if (M.upMsg && M.upMsg.startsWith("✓")) mgMsg(""); }, 6000);
+  }
+  // שטר לתת-שורה: המסמך שייך לחברה הראשית ומתויג לתת-השורה (כמו קישור בחלון הניהול). גם מטופס העסק (admin.html)
+  async function uploadForSub(file, mainId, subId, slots) {
+    const type = slots.length === 2 ? "both" : slots[0];
+    const prev = [...new Set(slots.map(t => slotDoc(subId, t)).filter(Boolean).map(d => d.id))];
+    const doc = await upPost({ buf: await file.arrayBuffer(), file, type, note: "" }, [mainId]);
+    replaceDoc(doc);
+    const d = S.byId.get(doc.id) || doc, main = bizById(mainId), fam = new Set(main ? sameChpRows(main).map(x => x.id) : [subId]);
+    const ids = [...new Set([...(d.business_ids || []).filter(i => !fam.has(i)), mainId])];
+    const subs = [...(d.subs || []).filter(s => s.id !== subId), { id: subId, slot: [...new Set([...slotsOf(d, subId), ...slots])].sort().join(",") }];
+    const extra = String((d.slots || {})[mainId] || "") ? { slots: { [mainId]: [] } } : {};          // מסמך של תת-שורה אינו גם הת"ע של החברה
+    const r = await api("/permit-docs/" + doc.id, "PUT", { business_ids: ids, subs, ...extra });
+    replaceDoc(r.doc); const o = prev.filter(i => i !== doc.id); if (o.length) await refetchDocs(o);
+    S._fm = null; refresh();
+    return r.doc;
   }
   // ───────── העלאת מסמך משורת חברה בדשבורד: העלאה, ואז בחירת הת"ע (פרטי / כללי) בחלון שמראה מה כבר קיים ─────────
   const RU = { biz: "", doc: "", want: new Set(), err: "", name: "" };
@@ -3745,7 +3804,7 @@
       Q.filter = v; clearTimeout(Q._ft);
       Q._ft = setTimeout(() => { const k = unassignedList().findIndex(x => x.id === Q.curId); Q.i = k >= 0 ? k : 0; if (k < 0) Q.curId = ""; uqShow(); }, 300);
     }, _unOk: uqOk, _unUnstage: i => { (Q.pend[Q.curId] || []).splice(i, 1); uqShow(true); }, _unView: v => { Q.view = v; Q.resume = readPos(v); Q.i = 0; Q.curId = ""; uqShow(); },
-    _unExtAdd: uqExtAdd, _unExtDetach: uqExtDetach, _unDetach: uqDetach, _unRestore: uqRestore, _unManage: id => { const d = unassignedList()[Q.i]; if (d) openAssign(d.id, [id], d.doc_type, true); }, _unPicker: uqPicker, _upBond: (id, on) => { const c = U.cur; if (!c || !c.bondSel) return; on ? c.bondSel.add(id) : c.bondSel.delete(id); }, _upNewCo: upNewCo, uploadForBiz, uploadForBond, _upExtCo: upExtCo, openCompanyDash, _postExt: (docId, hp, extId) => { if ($("pd-cd") && CD.curBiz) stage({ t: "ext", docId, hp, extId }); else if ($("pd-un") && Q.curId === docId) uqStage({ t: "ext", docId, hp, extId }); else postExtApply(docId, hp, extId).then(() => refresh()).catch(() => {}); }, _cdType: (docId, dtype) => stage({ t: "type", docId, dtype }), _cdVis: (bid, value) => stage({ t: "vis", bid, value }), _spEdit: (d, b) => spEdit(d, b, false), _spSave: spSave, _spDel: spDel, _cdSpecial: (docId, bid) => spEdit(docId, bid, true), _cdOk: cdOk, _cdUnrev: m => cdUnrev(m === true), _cdUnstage: i => { (CD.pend[cdKey()] || []).splice(i, 1); cdShow(); }, _cdExtras: (docId, bid) => stage({ t: "extras", docId, bid }), _postAdd: postAdd, _top: topGo, _cdMode: m => { CD.mode = m; CD.curBiz = ""; CD.i = 0; CD.resume = (() => { try { return JSON.parse(localStorage.getItem(cdPosKey()) || "null"); } catch { return null; } })(); cdShow(); }, _cdGo: cdGo, _cdSkip: () => { if (CD.curBiz) CD.skipped.add(CD.curBiz); CD.curBiz = ""; cdShow(); }, _cdFilter: v => { CD.filter = v; clearTimeout(CD._ft); CD._ft = setTimeout(() => { CD.curBiz = ""; CD.i = 0; cdShow(); }, 300); }, _cdSel: id => { CD.selDoc = id; cdShow(); }, _cdAct: (docId, bid, act) => stage({ t: "act", docId, bid, act }), _cdDetach: (docId, bid) => { const d = S.byId.get(docId); stage({ t: d && (d.business_ids || []).includes(bid) ? "detach" : "reject", docId, bid }); }, _legacy: legacyConvert, _subNew: on => { M.subNew = on; paintMg(); if (on) setTimeout(() => { const i = $("pd-sub-new"); if (i) i.focus(); }, 0); }, _subCreate: subCreate, _subLink: subLink, _subToMain: subToMain, _subDel: subDel, _subVis: subVis, _mgBond: mgBond, _mgBondSearch: mgBondSearch, _mgBondSet: async (docId, sid, slot) => { const d = S.byId.get(docId), x = d && bLink(d, sid); if (x) await mgBondSet(docId, x, slot); }, _mgBondAdd: mgBondAdd, _btAgch: bondAgch, openBondsManage, _btPick: bondPick, _btUp: bondUp, _mgBondDel: mgBondDel, _unBondDel: bondDel, _unAct: uqAct, _unSetType: uqSetType, _cf: cfChoose,
+    _unExtAdd: uqExtAdd, _unExtDetach: uqExtDetach, _unDetach: uqDetach, _unRestore: uqRestore, _unManage: id => { const d = unassignedList()[Q.i]; if (d) openAssign(d.id, [id], d.doc_type, true); }, _unPicker: uqPicker, _upBond: (id, on) => { const c = U.cur; if (!c || !c.bondSel) return; on ? c.bondSel.add(id) : c.bondSel.delete(id); }, _upNewCo: upNewCo, uploadForBiz, uploadForBond, _upExtCo: upExtCo, openCompanyDash, _postExt: (docId, hp, extId) => { if ($("pd-cd") && CD.curBiz) stage({ t: "ext", docId, hp, extId }); else if ($("pd-un") && Q.curId === docId) uqStage({ t: "ext", docId, hp, extId }); else postExtApply(docId, hp, extId).then(() => refresh()).catch(() => {}); }, _cdType: (docId, dtype) => stage({ t: "type", docId, dtype }), _cdVis: (bid, value) => stage({ t: "vis", bid, value }), _spEdit: (d, b) => spEdit(d, b, false), _spSave: spSave, _spDel: spDel, _cdSpecial: (docId, bid) => spEdit(docId, bid, true), _cdOk: cdOk, _cdUnrev: m => cdUnrev(m === true), _cdUnstage: i => { (CD.pend[cdKey()] || []).splice(i, 1); cdShow(); }, _cdExtras: (docId, bid) => stage({ t: "extras", docId, bid }), _postAdd: postAdd, _top: topGo, _cdMode: m => { CD.mode = m; CD.curBiz = ""; CD.i = 0; CD.resume = (() => { try { return JSON.parse(localStorage.getItem(cdPosKey()) || "null"); } catch { return null; } })(); cdShow(); }, _cdGo: cdGo, _cdSkip: () => { if (CD.curBiz) CD.skipped.add(CD.curBiz); CD.curBiz = ""; cdShow(); }, _cdFilter: v => { CD.filter = v; clearTimeout(CD._ft); CD._ft = setTimeout(() => { CD.curBiz = ""; CD.i = 0; cdShow(); }, 300); }, _cdSel: id => { CD.selDoc = id; cdShow(); }, _cdAct: (docId, bid, act) => stage({ t: "act", docId, bid, act }), _cdDetach: (docId, bid) => { const d = S.byId.get(docId); stage({ t: d && (d.business_ids || []).includes(bid) ? "detach" : "reject", docId, bid }); }, _legacy: legacyConvert, _subNew: on => { M.subNew = on; paintMg(); if (on) setTimeout(() => { const i = $("pd-sub-new"); if (i) i.focus(); }, 0); }, _subCreate: subCreate, _subLink: subLink, _subToMain: subToMain, _subDel: subDel, _subVis: subVis, _mgBond: mgBond, _mgBondSearch: mgBondSearch, _mgBondSet: async (docId, sid, slot) => { const d = S.byId.get(docId), x = d && bLink(d, sid); if (x) await mgBondSet(docId, x, slot); }, _mgBondAdd: mgBondAdd, _btAgch: bondAgch, openBondsManage, _btPick: bondPick, _btUp: bondUp, _mgUp: mgUp, uploadForSub, hasSlot: (id, t) => !!slotDoc(id, t), _mgBondDel: mgBondDel, _unBondDel: bondDel, _unAct: uqAct, _unSetType: uqSetType, _cf: cfChoose,
     _home: goHome, goHome, _openExt: openExt, openExt, _extStatus: extStatus, _extDel: extDel, _dragStart: dragStart, _dragEnd: dragEnd, _dragOver: dragOver, _dragLeave: dragLeave, _drop: dropOn,
     _undo: undoLast, _recent: openRecent, _unassignAll: unassignAll, _asAdd: asAdd, _asDrop: asDrop,
     _unPick: uqPick, _unShared: uqShared, _unAssign: uqAssign, _asType: asType, _asSlot: asSlot, _asDo: asDo, _asNext: asNext,

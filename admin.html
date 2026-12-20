@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>ניהול · מכון להיתר עסקה למהדרין</title>
 <meta name="robots" content="noindex,nofollow">
-<script src="/permit-docs.js?v=20261123e"></script>
+<script src="/permit-docs.js?v=20261220a"></script>
 <script src="/name-check.js?v=20261028h"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1528,7 +1528,7 @@ function renderForm() {
         <h2>${isEdit ? "עריכת עסק" : "הוספת עסק חדש"}</h2>
       </div>
       ${isEdit && window.PD ? `<div style="margin:6px 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><b style="font-size:13px;">היתרי עסקה:</b><span id="pd-form-strip">${PD.cell(b)}</span>
-        <button type="button" class="btn-ghost" onclick="PD.openUpload({bizId:'${b.id}'})">⬆ העלאת היתר</button></div>` : ""}
+        <button type="button" class="btn-ghost" onclick="PD._upNew('${b.id}')" title="בחירת קובץ; אחר כך בוחרים פרטי / כללי / משותף">⬆ העלאת היתר</button></div>` : ""}
 
       <div class="lookup-box" id="lookup-box" style="${formModal && noChp ? "display:none;" : ""}">
         <div class="chp-choice" id="chp-choice" style="${noChp ? "display:none;" : (isEdit ? "grid-template-columns:1fr;" : "grid-template-columns:1.4fr 1fr 1fr;")}">
@@ -2970,7 +2970,23 @@ function subRowsOf(main) { return main && digitsOf(main.chp_number) ? businesses
 // "+ הוספת תת-שורה" (רישום נוסף עם אותו ח.פ. ושם בהיתר = הפירוט): בטבלת העדכון, בטופס העריכה ובהוספת עסק עם ח.פ. שכבר קיים. נשמר מיד
 function subAddWidget(id, withList) {
   const list = withList ? subRowsOf(businesses.find(b => b.id === id)) : [];
-  return `<div class="sub-add" onclick="event.stopPropagation()">${withList ? `<div class="sub-add-list">${list.map(x => `<div>↳ ${escHtml(x.permit_name || "")} <span style="color:var(--muted);font-size:12px">(${subVisLabel(x.visibility)})</span></div>`).join("")}</div>` : ""}<button type="button" class="sub-add-btn" onclick="subAddOpen(this)" title="רישום נוסף לאותה חברה (אותו ח.פ.), למשל &quot;מסלול הלכה&quot;: מופיע ברשימות מתחת לחברה">+ הוספת תת-שורה</button><span class="sub-add-form" style="display:none"><input type="text" placeholder="פירוט (למשל: מסלול הלכה)" onkeydown="if(event.key==='Enter'){event.preventDefault();subAddSave('${id}',this)}"><select>${SUB_VIS_OPTS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select><button type="button" onclick="subAddSave('${id}',this)">הוספה</button><button type="button" class="sub-add-x" onclick="subAddClose(this)">ביטול</button></span></div>`;
+  return `<div class="sub-add" onclick="event.stopPropagation()">${withList ? `<div class="sub-add-list">${list.map(x => subLineHtml(id, x)).join("")}</div>` : ""}<button type="button" class="sub-add-btn" onclick="subAddOpen(this)" title="רישום נוסף לאותה חברה (אותו ח.פ.), למשל &quot;מסלול הלכה&quot;: מופיע ברשימות מתחת לחברה">+ הוספת תת-שורה</button><span class="sub-add-form" style="display:none"><input type="text" placeholder="פירוט (למשל: מסלול הלכה)" onkeydown="if(event.key==='Enter'){event.preventDefault();subAddSave('${id}',this)}"><select>${SUB_VIS_OPTS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select><button type="button" onclick="subAddSave('${id}',this)">הוספה</button><button type="button" class="sub-add-x" onclick="subAddClose(this)">ביטול</button></span></div>`;
+}
+// שורת תת-שורה קיימת (בטופס העריכה / בהוספת עסק עם ח.פ. קיים): כפתורי העלאת שטר פרטי / כללי / משותף, שנשמר מיד
+function subLineHtml(mainId, x) {
+  const P = window.PD; let btns = "";
+  if (P && P.uploadForSub && P.hasSlot) {
+    const allowed = fdAllowedFor(x.visibility || ""), have = allowed.filter(t => P.hasSlot(x.id, t)), free = allowed.filter(t => !have.includes(t));
+    btns = have.map(t => `<span style="color:var(--accent-dark);font-size:12px">✓ שטר ${FD_HE[t]}</span>`).join(" ") + [...free, ...(free.length === 2 ? ["both"] : [])].map(k => `<button type="button" class="fd-s" onclick="fdPick('live:${mainId}:${x.id}','${k}')">${FD_BTN[k]}</button>`).join("");
+  }
+  return `<div id="sa-line-${x.id}" style="margin:2px 0">↳ ${escHtml(x.permit_name || "")} <span style="color:var(--muted);font-size:12px">(${subVisLabel(x.visibility)})</span>${btns ? ` <span class="fd-btns sm">${btns}</span>` : ""}</div>`;
+}
+async function subLiveUpload(mainId, subId, file, slots) {
+  const sub = businesses.find(b => b.id === subId); if (!sub || !window.PD || !PD.uploadForSub) return;
+  showStatus("מעלה את השטר של תת-השורה…");
+  try { await PD.uploadForSub(file, mainId, subId, slots); showStatus("השטר של תת-השורה \"" + (sub.permit_name || "") + "\" הועלה ושויך ✓"); }
+  catch (e) { if (e.message === "Unauthorized") { handleUnauth(); return; } alert("העלאת השטר נכשלה: " + (e.message || e)); }
+  const el = document.getElementById("sa-line-" + subId); if (el) el.outerHTML = subLineHtml(mainId, sub);
 }
 async function subAddSave(id, el) {          // "הוספת תת-שורה" מתחת לשם העסק: רישום נוסף עם אותו ח.פ. ושם בהיתר = הפירוט
   await bizFresh();
@@ -2983,7 +2999,7 @@ async function subAddSave(id, el) {          // "הוספת תת-שורה" מת�
     await apiFetch("/businesses", { method: "POST", body: JSON.stringify(sub) });
     businesses = [...businesses, sub]; logChange("add", null, sub);
     showStatus("נוספה תת-שורה: " + name);
-    if (view === "form") { const w = el.closest(".sub-add"), lst = w.querySelector(".sub-add-list"); if (lst) lst.insertAdjacentHTML("beforeend", `<div>↳ ${escHtml(name)} <span style="color:var(--muted);font-size:12px">(${subVisLabel(vis)})</span></div>`); f.querySelector("input").value = ""; subAddClose(el); }          // בטופס: בלי רינדור מחדש (כדי לא לאבד שדות שעוד לא נשמרו)
+    if (view === "form") { const w = el.closest(".sub-add"), lst = w.querySelector(".sub-add-list"); if (lst) lst.insertAdjacentHTML("beforeend", subLineHtml(id, sub)); f.querySelector("input").value = ""; subAddClose(el); }          // בטופס: בלי רינדור מחדש (כדי לא לאבד שדות שעוד לא נשמרו)
     else render();
   } catch (e) { if (e.message === "Unauthorized") { handleUnauth(); return; } alert("השמירה נכשלה: " + e.message); }
 }
@@ -3462,6 +3478,7 @@ function fdPick(target, slot) {
 }
 function formDocPick(inp) {
   const f = inp.files && inp.files[0], t = fdTarget; if (!f || !t) return;
+  if (t.target.startsWith("live:")) { const [, mainId, subId] = t.target.split(":"); subLiveUpload(mainId, subId, f, FD_SLOTS[t.slot]); return; }          // תת-שורה קיימת: מועלה מיד
   const doc = { file: f, slots: FD_SLOTS[t.slot] }; formDirty = true;
   if (t.target === "main") {
     formDocs.push(doc);
@@ -3529,11 +3546,11 @@ function formSubsHtml() {
     if (isSub) return `<div style="font-size:13px;color:var(--muted)">זו תת-שורה. תתי-שורות מוסיפים בחברה הראשית.</div>`;
     return subAddWidget(b.id, true);
   }
-  const docsOk = !(window.PD && PD.hideTabs && PD.hideTabs());          // העלאת שטרות: כמו "שטרות היתר עיסקא" למעלה
+  const docsOk = !!window.PD;          // העלאת שטרות לתתי-שורות: תמיד (גם כשהעסק נוסף מחלון העלאת היתר)
   const right = `<div class="sub-add-list">${newSubs.map((x, i) => { const btns = docsOk ? fdBtnsHtml(fdAllowedFor(x.vis), x.docs, "sub:" + i) : "";
       return `<div class="ns-sub">↳ <b>${escHtml(x.name)}</b> <span style="color:var(--muted);font-size:12px">(${subVisLabel(x.vis)}, תיווסף עם העסק)</span> <button type="button" class="sub-add-x" onclick="newSubs.splice(${i},1);subsRepaint()">הסרה</button>
         ${fdFilesHtml(x.docs, `formSubDocClear.bind(null,${i})`)}${btns ? `<div class="fb-line"><span class="fb-lbl">העלאת הת"ע:</span><span class="fd-btns sm">${btns}</span></div>` : ""}</div>`; }).join("")}</div>
-    <span class="sub-add-form"><input type="text" id="new-sub-name" placeholder="פירוט (למשל: מסלול הלכה)" onkeydown="if(event.key==='Enter'){event.preventDefault();newSubAdd()}"><select id="new-sub-vis">${SUB_VIS_OPTS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select><button type="button" onclick="newSubAdd()">+ הוספת תת-שורה</button></span>`;
+    <span class="sub-add-form"><input type="text" id="new-sub-name" placeholder="פירוט (למשל: מסלול הלכה)" onkeydown="if(event.key==='Enter'){event.preventDefault();newSubAdd()}"><select id="new-sub-vis">${SUB_VIS_OPTS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select><button type="button" onclick="newSubAdd()">+ הוספת תת-שורה</button></span>${newSubs.length ? "" : `<div style="font-size:12px;color:var(--muted);margin-top:4px">אחרי "הוספת תת-שורה" יופיעו לידה כפתורי העלאת השטר (פרטי / כללי / משותף).</div>`}`;
   return `<div class="subs-2col"><div>${right}</div><div>${formBondsHtml()}</div></div>`;
 }
 function subsRepaint() { const el = document.getElementById("subs-box"); if (el) el.innerHTML = formSubsHtml(); }
