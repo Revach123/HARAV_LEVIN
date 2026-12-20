@@ -231,6 +231,7 @@ title=חיפוש היתר עסקה חברות
   2. ברשת של השרת (Virtual Cloud Network ← Subnet ← Security List ← Add Ingress Rules): מקור `0.0.0.0/0`, TCP, פורטים `80` ו-`443`.
   3. מחשב מקומי: `scp -r scripts/ivrit_server ubuntu@<IP>:` ואז `ssh ubuntu@<IP>` ו-`sudo bash ivrit_server/install.sh <סוד>` (סוד ארוך ואקראי שתבחרו). ההתקנה מורידה את המודל (כ-1.6GB) ומדפיסה בסוף את הכתובת, בצורה `https://1-2-3-4.sslip.io`.
   4. ב-Cloudflare Pages: סוד `IVRIT_SECRET` (אותו סוד), ו-`IVRIT_URL` = הכתובת שהודפסה (ב-`wrangler.toml` תחת `[vars]`, או כסוד).
+- **המצב בפועל (20.12.2026):** המכונה `voice` ב-Oracle (‏`151.145.88.76`, A1 עם 2 ליבות / 12GB), הכתובת `https://151-145-88-76.sslip.io` (תעודה מ-ZeroSSL). SSH מהמחשב בבית חסום בסינון, ולכן ההתקנה והעדכונים דרך ה-workflow ‏**voice-server** בריפו Revach (רץ בשרת של GitHub ומתחבר למכונה ב-SSH): `install` (התקנה / עדכון מ-`main` של הריפו הזה), `status` (מצב + בדיקת זיהוי), `logs`, `tls-reset`. הסודות שם: `VOICE_SSH_KEY`, `IVRIT_SECRET`, `ACME_EMAIL`.
 - בדיקה: `curl https://<הכתובת>/health`. יומן השרת: `journalctl -u ivrit-stt -n 50`. עדכון אחרי שינוי בקוד: להעתיק שוב ולהריץ שוב את `install.sh`.
 - מהירות: על מעבד, הקלטה של כמה שניות לוקחת בערך כמה שניות (`ms` בתשובת השרת). השרת לא נרדם. אופציונלי: `IVRIT_TIMEOUT_MS` (ברירת מחדל 15000).
 - פרטיות: ההקלטות עוברות ב-HTTPS לשרת שלנו בלבד, לא נשמרות בו ולא נכתבות ללוג.
