@@ -77,6 +77,8 @@ fi
 /usr/bin/caddy version
 id caddy >/dev/null 2>&1 || useradd --system --home /var/lib/caddy --create-home --shell /usr/sbin/nologin caddy
 mkdir -p /var/lib/caddy && chown caddy:caddy /var/lib/caddy
+systemctl unmask caddy 2>/dev/null || true          # הסרת החבילה של Ubuntu משאירה את השירות חסום (קישור ל-/dev/null)
+rm -f /etc/systemd/system/caddy.service
 cat > /etc/systemd/system/caddy.service <<'UNIT'
 [Unit]
 Description=Caddy
