@@ -41,10 +41,10 @@ tr:hover td{background:#f8fbfb}
   <div id="app" hidden>
     <div class="card">
       <div class="bar"><button type="button" id="reload">רענון</button>
-        <span class="hint">50 הניסיונות האחרונים. מסומן בצהוב: כשההכוונה שינתה את התוצאה.</span></div>
+        <span class="hint">100 ההקלטות האחרונות. מסומן בירוק: כשהתוצאה זהה לשם ברשימה. הזיהוי רץ ברקע; הדף משלים עיבוד שלא הסתיים.</span></div>
       <p class="msg" id="msg"></p>
       <div class="scroll"><table>
-        <thead><tr><th>זמן</th><th>שדה</th><th>בלי הכוונה</th><th>עם הכוונה</th><th>מודל עברי (ivrit.ai)</th><th>מונחים</th><th>ברשימה</th><th>עיר</th></tr></thead>
+        <thead><tr><th>זמן</th><th>שדה</th><th>ElevenLabs</th><th>ElevenLabs + הכוונה</th><th>מודל עברי (ivrit.ai)</th><th>Gemini - שמע</th><th>Gemini - מהרשימה</th><th>Azure</th><th>התאמה (ElevenLabs)</th><th>עיר</th></tr></thead>
         <tbody id="body"></tbody>
       </table></div>
     </div>
@@ -57,23 +57,51 @@ let token = ""; try { token = sessionStorage.getItem("adminToken") || localStora
 const api = path => fetch(path, { cache: "no-store", headers: token ? { Authorization: `Bearer ${token}` } : {} });
 const KIND = { first: "שם פרטי", last: "שם משפחה", city: "עיר", street: "רחוב" };
 const time = iso => { try { return new Date(iso).toLocaleString("he-IL", { timeZone: "Asia/Jerusalem", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }); } catch { return iso; } };
+const sec = ms => ms ? ` <span class="hint">(${(ms / 1000).toFixed(1)} שנ')</span>` : "";
+const NO = '<span class="no">לא זוהה</span>', OFF = '<span class="hint">—</span>';
+let busy = false;
+function cell(x, key, extra = "") {
+  if (!(key in x) || x[key] == null) return OFF;
+  const t = x[key];
+  if (!t) return NO + extra;
+  return `${x.matched && t === x.matched || x.gemini_match && t === x.gemini_match ? `<span class="ok">${esc(t)}</span>` : esc(t)}${extra}`;
+}
+function row(x) {
+  const first = `<td>${esc(time(x.at))}</td><td>${esc(KIND[x.kind] || x.kind)}</td>`;
+  if (x.status === "pending" || x.status === "running") return `<tr>${first}<td colspan="8" class="hint">בעיבוד…</td></tr>`;
+  if (x.error) return `<tr>${first}<td colspan="8" class="no">${esc(x.error)}</td></tr>`;
+  const listed = x.kind === "city" || x.kind === "street";
+  return `<tr>${first}<td>${cell(x, "eleven")}</td>
+    <td>${"eleven_kt" in x ? (x.eleven_kt ? (x.eleven_kt !== x.eleven ? `<span class="diff">${esc(x.eleven_kt)}</span>` : esc(x.eleven_kt)) : NO) + (x.n ? ` <span class="hint">(${x.n})</span>` : "") : OFF}</td>
+    <td>${cell(x, "ivrit", sec(x.ivrit_ms))}</td><td>${cell(x, "gemini")}</td>
+    <td>${"gemini_match" in x ? (x.gemini_match ? `<span class="ok">${esc(x.gemini_match)}</span>` : '<span class="no">לא ברשימה</span>') + sec(x.gemini_ms) : OFF}</td><td>${cell(x, "azure")}</td>
+    <td>${listed ? (x.matched ? `<span class="ok">${esc(x.matched)}</span>` : '<span class="no">לא נמצא</span>') : ""}</td><td>${esc(x.city)}</td></tr>`;
+}
 async function load() {
-  $("msg").className = "msg"; $("msg").textContent = "טוען…";
+  $("msg").className = "msg";
   try {
     const r = await api("/api/ivr-voice-lab?log=1");
     if (r.status === 401) { token = ""; try { sessionStorage.removeItem("adminToken"); } catch {} return showLogin(); }
     const d = await r.json();
     const rows = d.rows || [];
-    $("msg").textContent = d.error ? "שגיאה: " + d.error : rows.length ? "" : "אין עדיין ניסיונות";
-    $("body").innerHTML = rows.map(x => {
-      const changed = x.n > 0 && x.kt && x.kt !== x.plain;
-      const matched = x.kind === "city" || x.kind === "street" ? (x.matched ? `<span class="ok">${esc(x.matched)}</span>` : `<span class="no">לא נמצא</span>`) : "";
-      return `<tr><td>${esc(time(x.at))}</td><td>${esc(KIND[x.kind] || x.kind)}</td><td>${esc(x.plain) || '<span class="no">לא זוהה</span>'}</td>
-        <td>${x.n > 0 ? (changed ? `<span class="diff">${esc(x.kt)}</span>` : esc(x.kt) || '<span class="no">לא זוהה</span>') : '<span class="hint">אין רשימה</span>'}</td>
-        <td>${x.iv == null ? '<span class="hint">—</span>' : esc(x.iv) || '<span class="no">לא זוהה</span>'}</td>
-        <td>${x.n || ""}</td><td>${matched}</td><td>${esc(x.ctx)}</td></tr>`;
-    }).join("");
+    $("msg").textContent = d.error ? "שגיאה: " + d.error : !rows.length ? "אין עדיין הקלטות"
+      : d.pending ? `ממתינות לעיבוד: ${d.pending}` : `מנועים פעילים: ${(d.engines || []).join(", ")}`;
+    $("body").innerHTML = rows.map(row).join("");
+    if (d.pending && !busy) work();
   } catch { $("msg").className = "msg bad"; $("msg").textContent = "הטעינה נכשלה"; }
+}
+// משלים עיבוד שלא הסתיים ברקע: עבודה אחת בכל בקשה, עד שאין עוד (או רק כאלה שממתינות לעיר)
+async function work() {
+  busy = true;
+  try {
+    for (let i = 0, idle = 0; i < 200 && idle < 6; i++) {
+      const r = await fetch("/api/ivr-voice-lab?process=1", { method: "POST", cache: "no-store", headers: token ? { Authorization: `Bearer ${token}` } : {} });
+      if (!r.ok) break;
+      const d = await r.json();
+      if (d.ran) { idle = 0; await load(); } else { idle++; await new Promise(z => setTimeout(z, 10000)); await load(); }
+      if (!d.pending) break;
+    }
+  } finally { busy = false; }
 }
 function showLogin() { $("app").hidden = true; $("login").hidden = false; $("pw").focus(); }
 function enter() { $("login").hidden = true; $("app").hidden = false; load(); }

@@ -37,7 +37,7 @@ IVR_REC_MAX_SEC = "6"   # הקלטה: מקסימום שניות ("0" = בלי ה
 JOIN_EMAIL_REPLY_TO = "eea6f909d9fc5ae94f3b@cloudmailin.net"
 # זיהוי דיבור בשרת ivrit.ai שלנו (Oracle "voice", ר' README). הסוד IVRIT_SECRET מוגדר בנפרד ב-Cloudflare.
 IVRIT_URL = "https://151-145-88-76.sslip.io"
-IVRIT_TIMEOUT_MS = "45000"   # זמני (20.12.2026): למדידת זמן העיבוד בשלוחת הניסויים. ברירת המחדל בקוד 15000
+IVRIT_TIMEOUT_MS = "45000"   # השרת על מעבד: כ-17 שניות להקלטה. בשלוחת הניסויים הזיהוי ברקע, אז אין המתנה בשיחה
 
 # After setup, run:
 # npx wrangler d1 create business-registry-db
