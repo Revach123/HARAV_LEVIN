@@ -3,7 +3,8 @@
 #  scripts/ivrit_server/install.sh — התקנת שרת הזיהוי (ivrit.ai) על שרת Oracle Cloud חינמי (Ubuntu, ARM)
 #
 #  הרצה על השרת (פעם אחת; אפשר להריץ שוב לעדכון):
-#    sudo bash install.sh <IVRIT_SECRET>
+#    sudo bash install.sh <IVRIT_SECRET> [ACME_EMAIL]
+#  ACME_EMAIL (רשות): מייל לרישום אצל ZeroSSL - אז התעודה מ-ZeroSSL קודם, ו-Let's Encrypt כגיבוי.
 #  מתקין: Python + faster-whisper, המודל, שירות systemd (ivrit-stt), Caddy עם HTTPS אוטומטי
 #  בכתובת <IP-עם-מקפים>.sslip.io, ופותח את פורטים 80/443 בחומת האש של השרת.
 #  (בנוסף צריך לפתוח 80/443 גם בקונסולת Oracle - Security List. ר' README.)
@@ -11,6 +12,7 @@
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 SECRET="${1:-}"
+EMAIL="${2:-}"
 [ -n "$SECRET" ] || { echo "usage: sudo bash install.sh <IVRIT_SECRET>"; exit 1; }
 [ "$(id -u)" = 0 ] || { echo "run with sudo"; exit 1; }
 DIR=/opt/ivrit-stt
@@ -100,14 +102,26 @@ mkdir -p /etc/caddy
 IP="$(curl -s https://api.ipify.org || true)"
 [ -n "$IP" ] || IP="$(curl -s https://ifconfig.me)"
 HOST="${IP//./-}.sslip.io"
+GLOBAL=""
+if [ -n "$EMAIL" ]; then
+  GLOBAL="{
+	email $EMAIL
+	cert_issuer acme https://acme.zerossl.com/v2/DV90
+	cert_issuer acme
+}
+"
+fi
+umask 027
 cat > /etc/caddy/Caddyfile <<CADDY
-$HOST {
+$GLOBAL$HOST {
 	request_body {
 		max_size 5MB
 	}
 	reverse_proxy 127.0.0.1:8000
 }
 CADDY
+chown root:caddy /etc/caddy/Caddyfile; chmod 640 /etc/caddy/Caddyfile
+/usr/bin/caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null
 
 systemctl daemon-reload
 systemctl enable --now ivrit-stt caddy
