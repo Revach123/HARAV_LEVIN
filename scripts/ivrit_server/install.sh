@@ -17,6 +17,7 @@ DIR=/opt/ivrit-stt
 SRC="$(cd "$(dirname "$0")" && pwd)"
 
 echo "== packages"
+rm -f /etc/apt/sources.list.d/caddy-stable.list          # מקור חיצוני מגרסה קודמת של הסקריפט (חתימה לא תקינה)
 apt-get update -y
 apt-get install -y python3-venv python3-pip curl ca-certificates gnupg debian-keyring debian-archive-keyring apt-transport-https iptables-persistent
 
@@ -64,7 +65,6 @@ done
 netfilter-persistent save
 
 echo "== caddy (HTTPS)"
-rm -f /etc/apt/sources.list.d/caddy-stable.list          # מקור חיצוני מגרסה קודמת של הסקריפט (חתימה לא תקינה)
 if ! command -v caddy >/dev/null; then
   apt-get update -y
   if ! apt-get install -y caddy; then          # Ubuntu 24.04 ומעלה: חבילה של Ubuntu. ישן יותר: הקובץ הרשמי מ-GitHub
