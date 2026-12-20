@@ -18,8 +18,8 @@ SRC="$(cd "$(dirname "$0")" && pwd)"
 
 echo "== packages"
 rm -f /etc/apt/sources.list.d/caddy-stable.list          # מקור חיצוני מגרסה קודמת של הסקריפט (חתימה לא תקינה)
-apt-get update -y
-apt-get install -y python3-venv python3-pip curl ca-certificates gnupg debian-keyring debian-archive-keyring apt-transport-https iptables-persistent
+apt-get -o DPkg::Lock::Timeout=900 update -y
+apt-get -o DPkg::Lock::Timeout=900 install -y python3-venv python3-pip curl ca-certificates gnupg debian-keyring debian-archive-keyring apt-transport-https iptables-persistent
 
 echo "== python env"
 id ivrit >/dev/null 2>&1 || useradd --system --create-home --home-dir "$DIR" ivrit
@@ -66,8 +66,8 @@ netfilter-persistent save
 
 echo "== caddy (HTTPS)"
 if ! command -v caddy >/dev/null; then
-  apt-get update -y
-  if ! apt-get install -y caddy; then          # Ubuntu 24.04 ומעלה: חבילה של Ubuntu. ישן יותר: הקובץ הרשמי מ-GitHub
+  apt-get -o DPkg::Lock::Timeout=900 update -y
+  if ! apt-get -o DPkg::Lock::Timeout=900 install -y caddy; then          # Ubuntu 24.04 ומעלה: חבילה של Ubuntu. ישן יותר: הקובץ הרשמי מ-GitHub
     case "$(uname -m)" in aarch64) A=arm64;; x86_64) A=amd64;; *) echo "unsupported arch"; exit 1;; esac
     V="$(curl -fsS https://api.github.com/repos/caddyserver/caddy/releases/latest | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')"
     curl -fsSL "https://github.com/caddyserver/caddy/releases/download/v$V/caddy_${V}_linux_$A.tar.gz" | tar xz -C /usr/bin caddy
