@@ -1,8 +1,8 @@
 // ============================================================================
 //  functions/api/ivr-voice-lab.js — שלוחת ניסויים לזיהוי דיבור, בלי רישום הצטרפות
 //
-//  תפריט: 1 = שם פרטי, 2 = שם משפחה, 3 = כתובת (עיר ואחריה רחוב). אחרי כל הקלטה: "נקלט" וחזרה מיד לתפריט -
-//  בלי להמתין לתוצאות. כל הקלטה נכנסת לתור (טבלה ivr_lab_jobs), והזיהוי רץ ברקע בכל המנועים המוגדרים במקביל:
+//  תפריט: 1 = שם פרטי, 2 = שם משפחה, 3 = כתובת (עיר ואחריה רחוב). אחרי הבחירה - הקלטה אחר הקלטה מאותו סוג, ברצף
+//  (ביניהן רק "הבא" / "עיר" / "רחוב"), בלי להמתין לתוצאות; להחלפת סוג מנתקים ומתקשרים שוב. כל הקלטה נכנסת לתור (טבלה ivr_lab_jobs), והזיהוי רץ ברקע בכל המנועים המוגדרים במקביל:
 //    eleven     ElevenLabs Scribe בלי הכוונה                         (ELEVENLABS_API_KEY)
 //    eleven_kt  ElevenLabs עם keyterms (עד 1000 מונחים)             (ELEVENLABS_API_KEY)
 //    ivrit      מודל ivrit.ai בשרת שלנו (stt-ivrit.js), בלי הכוונה    (IVRIT_URL + IVRIT_SECRET)
@@ -73,26 +73,31 @@ async function step({ v, env, P, bk, origin, bg }) {
     bg(runJob(env, origin, id));          // מתחיל מיד ברקע; מה שלא יסתיים - הדף ישלים
     return id;
   };
-  const DONE = T('נקלט') + '.';
+  const BYE = `id_list_message=${T('תודה')}&go_to_folder=${bk}&`;
 
-  for (let k = 0; k < MAX_ROUNDS; k++) {
-    const m = `m${k}`, r = `r${k}`, s = `s${k}`;
-    if (!got(m)) return menu(k, k ? '' : T('שלוחת ניסויים לזיהוי דיבור. התוצאות מוצגות באתר') + '.');
-    const c = v[m];
-    if (!['1', '2', '3'].includes(c)) { if (!got(`m${k + 1}`)) return menu(k + 1); continue; }
-    if (got(`m${k + 1}`)) continue;          // הסבב הסתיים
-    if (c === '1' || c === '2') {
-      if (!got(r)) return rec(P(c === '1' ? 'join:askFirst' : 'join:askLast'), r);
-      await queue(r, c === '1' ? 'first' : 'last');
-      return menu(k + 1, DONE);
-    }
-    // 3 = כתובת: עיר ואחריה רחוב (הרחוב מזוהה מול רחובות העיר שזוהתה)
-    if (!got(r)) return rec(P('v:askCity'), r);
-    if (!got(s)) { await queue(r, 'city'); return rec(DONE + P('v:askStreet'), s); }
-    await queue(s, 'street', `${call}_${r}`);
-    return menu(k + 1, DONE);
+  // בחירה אחת בתפריט, ואחריה הקלטה אחר הקלטה מאותו סוג - בלי תפריט ובלי הקראה ביניהן (רק "הבא"). להחלפת סוג: ניתוק והתקשרות מחדש
+  let c = '';
+  for (let j = 0; j < 6 && !c; j++) {
+    const m = `m${j}`;
+    if (!got(m)) return menu(j, j ? '' : T('שלוחת ניסויים לזיהוי דיבור. התוצאות מוצגות באתר. אחרי הבחירה ההקלטות ימשיכו ברצף, ולהחלפת סוג יש לנתק ולהתקשר שוב') + '.');
+    if (['1', '2', '3'].includes(v[m])) c = v[m];
   }
-  return `id_list_message=${T('תודה')}&go_to_folder=${bk}&`;
+  if (!c) return BYE;
+  if (c === '1' || c === '2') {
+    let k = 0; while (got(`r${k}`)) k++;
+    if (k > 0) await queue(`r${k - 1}`, c === '1' ? 'first' : 'last');          // ההקלטה שהסתיימה עכשיו
+    if (k >= MAX_ROUNDS) return BYE;
+    return rec(k ? T('הבא') : P(c === '1' ? 'join:askFirst' : 'join:askLast'), `r${k}`);
+  }
+  // 3 = כתובת: עיר ואחריה רחוב, שוב ושוב (הרחוב מזוהה מול רחובות העיר שזוהתה)
+  let k = 0; while (got(`r${k}`) && got(`s${k}`)) k++;
+  if (!got(`r${k}`)) {
+    if (k > 0) await queue(`s${k - 1}`, 'street', `${call}_r${k - 1}`);
+    if (k >= MAX_ROUNDS) return BYE;
+    return rec(k ? T('עיר') : P('v:askCity'), `r${k}`);
+  }
+  await queue(`r${k}`, 'city');
+  return rec(k ? T('רחוב') : P('v:askStreet'), `s${k}`);
 }
 
 const clean = (s) => String(s || '').replace(/[.,!?]+$/g, '').replace(/\s+/g, ' ').trim().slice(0, 200);
