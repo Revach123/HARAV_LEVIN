@@ -997,6 +997,13 @@
   .note-ed:hover { text-decoration:underline; }
   .manual-chp { margin-top: 6px; font-size: 13px; color: var(--muted); }
   .manual-chp .btn-ghost { padding: 2px 10px; font-size: 12.5px; }
+  .foreign-box { margin-top: 6px; font-size: 13px; border: 1px solid #c9d7ea; background: #f4f8fd; border-radius: 6px; padding: 6px 10px; text-align: right; }
+  .foreign-box.muted { background: none; border-style: dashed; color: var(--muted); }
+  .foreign-box .fb-h { font-weight: 700; margin-bottom: 4px; }
+  .foreign-box .fr { padding: 5px 0; border-top: 1px solid #dde6f2; }
+  .foreign-box .fr:first-of-type { border-top: 0; }
+  .foreign-box .fr-m { color: var(--muted); font-size: 12px; margin: 2px 0 4px; }
+  .foreign-box .btn-ghost { padding: 2px 10px; font-size: 12px; }
   .manual-chp.on { background: #fff8e6; border: 1px solid #ecd08a; border-radius: 6px; padding: 6px 10px; color: #6b5200; }
   .note-eds { display:flex; gap:10px; align-items:baseline; }
   .note-ed.more { font-weight:700; }
@@ -2446,6 +2453,36 @@ function toggleNoChp() {
   if (!noChp) document.getElementById("chp")?.focus();
 }
 
+// חיפוש ראשוני במרשמים בחו"ל (/api/foreign-lookup: GLEIF בכל מדינה, SEC בארה"ב) למספר שלא נמצא ברשם הישראלי
+let foreignRes = { num: "", loading: false, rows: [] }, foreignTimer = 0;
+async function foreignLookupFor(num) {
+  if (foreignRes.num === num) return;
+  foreignRes = { num, loading: true, rows: [] };
+  const paint = () => { const o = document.getElementById("lookup-out"); if (o && (document.getElementById("chp")?.value || "").trim() === num) o.innerHTML = lookupOutHtml(); };
+  paint();
+  let rows = [], err = false;
+  try { rows = ((await apiFetch(`/foreign-lookup?number=${encodeURIComponent(num)}`)) || {}).results || []; } catch { err = true; }
+  if (foreignRes.num !== num) return;
+  foreignRes = { num, loading: false, rows, err };
+  paint();
+}
+function foreignHtml(typed) {
+  if (foreignRes.num !== typed) return "";
+  if (foreignRes.loading) return `<div class="foreign-box"><span class="spin"></span> 🌍 מחפש במרשמים בחו"ל (GLEIF, SEC)…</div>`;
+  if (foreignRes.err) return `<div class="foreign-box muted">החיפוש במרשמים בחו"ל לא זמין כרגע.</div>`;
+  if (!foreignRes.rows.length) return `<div class="foreign-box muted">לא נמצא גם במרשמים בחו"ל (GLEIF - בכל מדינה, SEC - ארה"ב).</div>`;
+  return `<div class="foreign-box"><div class="fb-h">🌍 נמצא במרשמים בחו"ל:</div>${foreignRes.rows.map((r, i) => `<div class="fr">
+    <div><b dir="auto">${escHtml(r.name)}</b></div>
+    <div class="fr-m">${escHtml([r.country, r.jurisdiction && r.jurisdiction !== r.country ? r.jurisdiction : "", r.status].filter(Boolean).join(" · "))} · ${escHtml(r.source)} <span dir="ltr">${escHtml(r.id)}</span>${r.registered_as ? ` · מס' רישום <span dir="ltr">${escHtml(r.registered_as)}</span>` : ""}${r.url ? ` · <a href="${escHtml(r.url)}" target="_blank" rel="noopener">פרטים</a>` : ""}</div>
+    <button type="button" class="btn-ghost" onclick="useForeign(${i})">🌍 סימון כחברת חוץ עם שם זה</button></div>`).join("")}</div>`;
+}
+function useForeign(i) {          // תוצאה מהמרשם בחו"ל: סימון "חברת חוץ" + השם מהמרשם בשדה "שם ברשם הרשמי" (אפשר לערוך)
+  const r = foreignRes.rows[i]; if (!r) return;
+  setManualChp(true);
+  const reg = document.getElementById("f-reg"); if (reg) { reg.value = r.name; reg.dispatchEvent(new Event("input", { bubbles: true })); }
+  editBiz = { ...(editBiz || {}), registrar_name: r.name };
+  updateFormGate();
+}
 // סימון "חברת חוץ": המספר נשמר כמו שהוקלד (בלי רשם), שם החברה מוקלד ידנית, וסוג העסק "חברת חוץ"
 function setManualChp(on) {
   manualChp = !!on; chpError = on ? "" : chpError;
@@ -2599,7 +2636,8 @@ function lookupOutHtml() {
   const manualBox = noChp || chpResult || !typed ? "" : manualChp
     ? `<div class="manual-chp on">🌍 <b>חברת חוץ</b> - המספר נשמר כמו שהוקלד, בלי בדיקה ברשם. יש להקליד את שם החברה בשדה "שם ברשם הרשמי". <button type="button" class="btn-ghost" onclick="setManualChp(false)">ביטול הסימון</button></div>`
     : canManual ? `<div class="manual-chp"><label><input type="checkbox" onchange="setManualChp(this.checked)"> 🌍 <b>חברת חוץ</b></label> <span>- מספר שאינו ברשם הישראלי נשמר רק עם סימון זה</span></div>` : "";
-  return `<p class="lookup-error">${chpError && !manualChp ? "⚠ "+escHtml(chpError) : ""}</p>${bad ? `<p class="lookup-error">⚠ ${bad}</p>` : ""}${manualBox}
+  if ((canManual || manualChp) && !chpResult && typed.length >= 3 && foreignRes.num !== typed) { clearTimeout(foreignTimer); foreignTimer = setTimeout(() => foreignLookupFor(typed), 500); }
+  return `<p class="lookup-error">${chpError && !manualChp ? "⚠ "+escHtml(chpError) : ""}</p>${bad ? `<p class="lookup-error">⚠ ${bad}</p>` : ""}${manualBox}${!noChp && !chpResult && typed ? foreignHtml(typed) : ""}
     ${chpResult ? `
       <div class="lookup-result" ${!editBiz?.id && chpDuplicates().length ? `style="cursor:pointer;" onclick="openFormSkip('${chpDuplicates()[0].id}')"` : ""}>
         <div style="font-size:11px;color:var(--muted);">נמצא ברשם:</div>
