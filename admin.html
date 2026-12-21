@@ -995,6 +995,9 @@
   .sc-btns.need .sc-b { border-color:var(--red); }
   .note-ed { display:block; font-family:inherit; font-size:11px; line-height:1.2; color:var(--accent-dark); background:none; border:0; padding:2px 0 0; margin:0; cursor:pointer; white-space:nowrap; }
   .note-ed:hover { text-decoration:underline; }
+  .manual-chp { margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .manual-chp .btn-ghost { padding: 2px 10px; font-size: 12.5px; }
+  .manual-chp.on { background: #fff8e6; border: 1px solid #ecd08a; border-radius: 6px; padding: 6px 10px; color: #6b5200; }
   .note-eds { display:flex; gap:10px; align-items:baseline; }
   .note-ed.more { font-weight:700; }
   .note-line { display:flex; gap:6px; align-items:baseline; font-size:12px; line-height:1.3; padding:2px 6px; margin-bottom:3px; border:1px solid var(--border); border-radius:5px; background:var(--bg); cursor:pointer; }
@@ -2309,24 +2312,27 @@ async function doLogin() {
   }
 }
 
+// חברת חוץ: מספר שאינו ברשם הישראלי נשמר רק עם סימון "חברת חוץ" (סוג העסק נקבע "חברת חוץ"); שם החברה מוקלד ידנית
+const FOREIGN_BT = "חברת חוץ";
+let manualChp = false, chpNotFound = "";
 let noChp = false, permitMode = "";   // permitMode: '' (לא נבחר) / 'reg' (שם מהרשם) / 'other' (שם אחר)   // "אין ח.פ." (עסק בלי מספר רישום): שם הרשם ניתן להקלדה ידנית
 // בהוספת עסק: עד שמקלידים ח.פ. או לוחצים "אין ח.פ." שאר הטופס מוסתר; כשיש ח.פ. שם הרשם נמשך מהרשם ולא ניתן לעריכה
 function updateFormGate() {
   const rest = document.getElementById("form-rest"); if (!rest) return;
   const chp = (document.getElementById("chp")?.value || "").trim();
   const isEdit = !!editBiz?.id;
-  rest.style.display = (isEdit || noChp || (chpResult && !chpDuplicates().length)) ? "" : "none";       // שאר הטופס נפתח רק אחרי שהחברה זוהתה ברשם (או "בלי ח.פ.")
+  rest.style.display = (isEdit || noChp || (manualChp && !!chp) || (chpResult && !chpDuplicates().length)) ? "" : "none";       // שאר הטופס נפתח רק אחרי שהחברה זוהתה ברשם (או "בלי ח.פ." / מספר ידני)
   const reg = document.getElementById("f-reg"), hint = document.getElementById("reg-hint");
-  const lock = !!chp && !noChp;
+  const lock = !!chp && !noChp && !(manualChp && !chpResult);
   if (reg) { reg.readOnly = lock; reg.style.background = lock ? "#eef3f3" : ""; }
-  if (hint) hint.textContent = lock ? "(נמשך מהרשם, לא ניתן לעריכה)" : "";
+  if (hint) hint.textContent = lock ? "(נמשך מהרשם, לא ניתן לעריכה)" : manualChp && chp && !chpResult ? "(חברת חוץ - יש להקליד את שם החברה)" : "";
   const ag = document.getElementById("f-agch");
   if (ag && !ag.dataset.bound) { ag.dataset.bound = "1"; ag.addEventListener("change", () => {
     const bb = document.getElementById("bp-open-btn"); if (bb) bb.style.display = ag.value === BOND_PICK ? "" : "none";
     if (ag.value === BOND_PICK) bb?.click();
   }); }
   const bt = document.getElementById("f-biztype");      // סוג עסק: כשמופיע ברשם - לא ניתן לבחירה
-  if (bt) { const l = lock && !!bt.value.trim(); bt.readOnly = l; bt.style.background = l ? "#eef3f3" : ""; if (l) bt.removeAttribute("list"); else bt.setAttribute("list", noChp ? "biztype-list-nochp" : "biztype-list"); bt.placeholder = noChp ? "" : "חברה פרטית - בע\"מ, עמותה, שותפות..."; }
+  if (bt) { const l = (lock && !!bt.value.trim()) || (manualChp && !chpResult && !!chp); bt.readOnly = l; bt.style.background = l ? "#eef3f3" : ""; if (l) bt.removeAttribute("list"); else bt.setAttribute("list", noChp ? "biztype-list-nochp" : "biztype-list"); bt.placeholder = noChp ? "" : "חברה פרטית - בע\"מ, עמותה, שותפות..."; }
   const rf = document.getElementById("reg-field"), pcb = document.getElementById("permit-choice"), pw = document.getElementById("permit-input-wrap"), pf = document.getElementById("f-permit");
   if (noChp) {                       // עסק בלי ח.פ.: שם אחד בלבד (נשמר גם כשם הרשם)
     if (permitMode !== "other") { permitMode = "other"; if (pf && !pf.value.trim()) pf.value = (reg?.value || "").trim(); }
@@ -2421,7 +2427,7 @@ function permitPick(m) {
   updatePermitGate();
 }
 function toggleNoChp() {
-  noChp = !noChp;
+  noChp = !noChp; manualChp = false;
   const chpEl = document.getElementById("chp"), out = document.getElementById("lookup-out");
   if (noChp) {                                   // "עסק בלי ח.פ.": מנקים את המספר ופותחים את שם הרשם להקלדה
     if (chpEl) { chpEl.value = ""; chpEl.disabled = true; }
@@ -2438,6 +2444,18 @@ function toggleNoChp() {
   showChpPart();
   { const sf = document.getElementById("subs-field"); if (sf) sf.style.display = noChp ? "none" : ""; }
   if (!noChp) document.getElementById("chp")?.focus();
+}
+
+// סימון "חברת חוץ": המספר נשמר כמו שהוקלד (בלי רשם), שם החברה מוקלד ידנית, וסוג העסק "חברת חוץ"
+function setManualChp(on) {
+  manualChp = !!on; chpError = on ? "" : chpError;
+  const out = document.getElementById("lookup-out"); if (out) out.innerHTML = lookupOutHtml();
+  const reg = document.getElementById("f-reg"), bt = document.getElementById("f-biztype");
+  if (bt) { if (on) bt.value = FOREIGN_BT; else if (bt.value === FOREIGN_BT) bt.value = ""; }
+  editBiz = { ...(editBiz || {}), biz_type: on ? FOREIGN_BT : (editBiz?.biz_type === FOREIGN_BT ? "" : editBiz?.biz_type) };
+  formDirty = true;
+  updateFormGate();
+  if (on && reg) reg.focus();
 }
 
 let formReturn = "admin";
@@ -2470,6 +2488,7 @@ function openForm(id, asModal) {
   { const p = (editBiz.permit_name || "").trim(), r = (editBiz.registrar_name || "").trim(); permitMode = !id ? "" : (!p || p === r) ? "reg" : "other"; }
   noChp = !!id && !(editBiz.chp_number || "").trim();      // עסק קיים בלי ח.פ. = שם הרשם ניתן לעריכה
   chpResult = null; chpError = "";
+  manualChp = !!id && !!(editBiz.chp_number || "").trim() && (editBiz.biz_type || "") === FOREIGN_BT;      // חברת חוץ שנשמרה: השם נשאר ניתן לעריכה
   formModal = !!asModal;
   if (formModal) { const app = document.getElementById("app"); if (app && app.querySelector('[id^="f-"]')) app.innerHTML = ""; }      // בלי מזהים כפולים עם מסנני הטבלה שמתחת
   setView("form");
@@ -2574,8 +2593,13 @@ function chpCheckDigitOk(n) {
 }
 function lookupOutHtml() {
   const typed = (document.getElementById("chp")?.value || "").trim();
-  const bad = !noChp && !chpCheckDigitOk(typed) ? "מספר לא תקין" : "";
-  return `<p class="lookup-error">${chpError ? "⚠ "+escHtml(chpError) : ""}</p>${bad ? `<p class="lookup-error">⚠ ${bad}</p>` : ""}
+  const bad = !noChp && !manualChp && !chpCheckDigitOk(typed) ? "מספר לא תקין" : "";
+  // לא נמצא ברשם / מספר לא ישראלי: אפשרות לרישום ידני של המספר (חברה זרה וכד')
+  const canManual = !noChp && !chpResult && !!typed && (!!chpError || !!bad || chpNotFound === typed || /[^\d\s-]/.test(typed) || /^\d{5,6}$/.test(typed));
+  const manualBox = noChp || chpResult || !typed ? "" : manualChp
+    ? `<div class="manual-chp on">🌍 <b>חברת חוץ</b> - המספר נשמר כמו שהוקלד, בלי בדיקה ברשם. יש להקליד את שם החברה בשדה "שם ברשם הרשמי". <button type="button" class="btn-ghost" onclick="setManualChp(false)">ביטול הסימון</button></div>`
+    : canManual ? `<div class="manual-chp"><label><input type="checkbox" onchange="setManualChp(this.checked)"> 🌍 <b>חברת חוץ</b></label> <span>- מספר שאינו ברשם הישראלי נשמר רק עם סימון זה</span></div>` : "";
+  return `<p class="lookup-error">${chpError && !manualChp ? "⚠ "+escHtml(chpError) : ""}</p>${bad ? `<p class="lookup-error">⚠ ${bad}</p>` : ""}${manualBox}
     ${chpResult ? `
       <div class="lookup-result" ${!editBiz?.id && chpDuplicates().length ? `style="cursor:pointer;" onclick="openFormSkip('${chpDuplicates()[0].id}')"` : ""}>
         <div style="font-size:11px;color:var(--muted);">נמצא ברשם:</div>
@@ -2608,7 +2632,8 @@ async function doLookup(auto) {
     return;
   }
   if (res) res.id = number;
-  chpResult = res; chpError = err; chpLoading = false;
+  chpResult = res; chpError = err; chpLoading = false; chpNotFound = res ? "" : number;
+  if (res) manualChp = false;                       // נמצא ברשם: חוזרים לשם מהרשם
   if (spin) spin.style.display = "none";
   if (auto) { if (out()) out().innerHTML = lookupOutHtml(); updateFormGate(); } else render();
   if (chpResult) {
@@ -2621,8 +2646,8 @@ async function doLookup(auto) {
     }
     formDirty = true;
     if (!editBiz?.id) { formBondsLoad(number); formAssocNote(chpResult); }          // עסק חדש: רשימת האג"ח של החברה, והערת עמותה
-  } else if (!editBiz?.id) {
-    const regEl = document.getElementById("f-reg"); if (regEl) regEl.value = "";   // לא נמצא: אין שם מהרשם (אפשר ללחוץ "אין ח.פ.")
+  } else if (!editBiz?.id && !manualChp) {
+    const regEl = document.getElementById("f-reg"); if (regEl) regEl.value = "";   // לא נמצא: אין שם מהרשם (אפשר ללחוץ "אין ח.פ." או "רישום ידני של המספר")
   }
 }
 
@@ -3352,6 +3377,12 @@ async function doSave() {
     return;
   }
   const chpVal = (document.getElementById("chp")?.value || "").trim();
+  {          // מספר שאינו ברשם נשמר רק עם סימון "חברת חוץ" (עסק חדש, או מספר שהוחלף בעריכה)
+    const origChp = ((editBiz?.id && businesses.find(x => x.id === editBiz.id)?.chp_number) || "").trim();
+    if (chpVal && !noChp && !chpResult && !manualChp && (!editBiz?.id || chpVal !== origChp)) {
+      if (errEl) errEl.textContent = 'המספר לא נמצא ברשם. למספר שאינו ברשם יש לסמן "חברת חוץ" (מתחת לשדה המספר), או לבחור "אין ח.פ."'; return;
+    }
+  }
   // ── Duplicate ח.פ. check ──
   if (chpVal) {
     const orig = editBiz?.id ? businesses.find(b => b.id === editBiz.id) : null;
