@@ -287,8 +287,8 @@
    "chp_number": "514481233"
   },
   {
-   "id": 10508,
-   "maya_report_id": 1789884,
+   "id": 10511,
+   "maya_report_id": 1789992,
    "company_name": "מיכל פקדונות",
    "is_new_company": false,
    "new_company_type": null,
@@ -520,6 +520,29 @@
    ],
    "carried": true,
    "last_seen": "2026-12-18"
+  },
+  {
+   "chp_number": "517207239",
+   "company_name": "מיכל פקדונות",
+   "draft_no": 1,
+   "draft_title": "טיוטת דו\"ח הצעת מדף",
+   "id": 10508,
+   "is_new_company": false,
+   "link_presentation": null,
+   "link_prospectus": "https://maya.tase.co.il/he/reports/1789884",
+   "link_trust_indenture": null,
+   "maya_report_id": 1789884,
+   "new_company_type": null,
+   "securities": [
+    {
+     "maalot_rating": null,
+     "midroog_rating": "Aaa.il",
+     "name": "",
+     "security_type": "אג\"ח"
+    }
+   ],
+   "carried": true,
+   "last_seen": "2026-12-21"
   }
  ],
  "open": [
