@@ -926,6 +926,87 @@
    },
    "kind": "upcoming",
    "last_seen": "2026-12-21"
+  },
+  "U10513": {
+   "data": {
+    "chp_number": "513639013",
+    "company_name": "נאייקס",
+    "draft_no": 2,
+    "draft_title": null,
+    "id": 10513,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": null,
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1790046",
+    "maya_report_id": 1790046,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     },
+     {
+      "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-21"
+  },
+  "U10514": {
+   "data": {
+    "chp_number": "517122495",
+    "company_name": "דניאל פקדונות",
+    "draft_no": 1,
+    "draft_title": "טיוטת דו\"ח הצעת מדף",
+    "id": 10514,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": "https://maya.tase.co.il/he/reports/1790078",
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1790038",
+    "maya_report_id": 1790078,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-21"
+  },
+  "U10515": {
+   "data": {
+    "chp_number": "516214871",
+    "company_name": "אלומה",
+    "draft_no": 1,
+    "draft_title": "טיוטת דו\"ח הצעת מדף",
+    "id": 10515,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": "https://maya.tase.co.il/he/reports/1790180",
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1789224",
+    "maya_report_id": 1790180,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-21"
   }
  }
 }
