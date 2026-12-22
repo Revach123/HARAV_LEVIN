@@ -12,15 +12,15 @@
    "registrar_name": 29,
    "biz_type": 30
   },
-  "updated": "2026-12-21T09:38:42.065255Z",
+  "updated": "2026-12-22T09:34:05.823206Z",
   "source": "d1",
-  "businesses": 1337,
-  "numeric_chp": 1331,
-  "found_in_registry": 1252,
+  "businesses": 1339,
+  "numeric_chp": 1333,
+  "found_in_registry": 1254,
   "found_ratio": 0.941,
   "failed_batches": 0,
-  "datawise_rows": 2262,
-  "datawise_date": "2026-12-18",
+  "datawise_rows": 2261,
+  "datawise_date": "2026-12-21",
   "bond_companies": 363,
   "changes": {
    "registrar_name": 0,
@@ -41,7 +41,7 @@
   },
   "registry_status_counts": {
    "לא ידוע": 153,
-   "פעילה": 1134,
+   "פעילה": 1136,
    "מחוסלת/חיסול": 35,
    "בפירוק": 15
   },
@@ -52,29 +52,29 @@
  },
  "changes": [
   {
-   "id": "mxvrnq413msk",
-   "chp": "512267592",
+   "id": "mxxo5y8b3t66",
+   "chp": "515492833",
    "field": "registry_status",
    "old": "",
    "new": "פעילה"
   },
   {
-   "id": "mxvrnq413msk",
-   "chp": "512267592",
+   "id": "mxxo5y8b3t66",
+   "chp": "515492833",
    "field": "biz_type",
    "old": "",
    "new": "חברה פרטית - בע\"מ"
   },
   {
-   "id": "mxvrw7ef1nz8",
-   "chp": "520004078",
+   "id": "mxxqffhsba9t",
+   "chp": "515655058",
    "field": "registry_status",
    "old": "",
    "new": "פעילה"
   },
   {
-   "id": "mxvrw7ef1nz8",
-   "chp": "520004078",
+   "id": "mxxqffhsba9t",
+   "chp": "515655058",
    "field": "biz_type",
    "old": "",
    "new": "חברה פרטית - בע\"מ"
