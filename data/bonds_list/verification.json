@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "status": "ok",
- "datawise_date": "2026-12-18",
- "expected": 785,
- "maya": 785,
+ "datawise_date": "2026-12-21",
+ "expected": 784,
+ "maya": 784,
  "missing_in_maya": [],
  "missing_detail": [],
  "extra_in_maya": [],
  "limit": 23,
  "kept_no_terms": [
   {
-   "security_id": 1141050,
-   "security_name": "ביג אגח ט",
-   "company": "ביג מרכזי קניות בע\"מ",
-   "chp_number": "513623314"
+   "security_id": 1245323,
+   "security_name": "אמפא מסחרי 3",
+   "company": "אמפא בעמ",
+   "chp_number": "510000813"
   }
  ],
  "dropped_no_terms": []
