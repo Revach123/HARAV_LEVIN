@@ -29,238 +29,6 @@
    "kind": "open",
    "last_seen": "2026-12-21"
   },
-  "O1226257": {
-   "data": {
-    "begins_at": "2026-12-21T10:00:00",
-    "chp_number": "520043878",
-    "ends_at": "2026-12-21T17:00:00",
-    "interest": 0.6,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 1072,
-    "issuer_name": "דור אלון",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1789901",
-    "offer_number": 1226257,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1104,
-    "securities": [
-     {
-      "linkage_type": "מדד",
-      "maalot_rating": "ilA+",
-      "midroog_rating": null,
-      "security_id": 1175199,
-      "security_name": "דור אלון אגח  ח",
-      "security_type": "אג\"ח קונצרני"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-21"
-  },
-  "O1236926": {
-   "data": {
-    "begins_at": "2026-12-21T10:00:00",
-    "chp_number": "520043878",
-    "ends_at": "2026-12-21T17:00:00",
-    "interest": 4.5,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 1072,
-    "issuer_name": "דור אלון",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1789901",
-    "offer_number": 1236926,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1008,
-    "securities": [
-     {
-      "linkage_type": "ללא",
-      "maalot_rating": "ilA+",
-      "midroog_rating": null,
-      "security_id": 1236934,
-      "security_name": "דור אלון  אגח ט",
-      "security_type": "אג\"ח קונצרני"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-21"
-  },
-  "O1239441": {
-   "data": {
-    "begins_at": "2026-12-21T09:00:00",
-    "chp_number": "517071767",
-    "ends_at": "2026-12-21T16:00:00",
-    "interest": 0.15,
-    "is_new_company": false,
-    "is_variable_interest": true,
-    "issuer_id": 2467,
-    "issuer_name": "איביאי פקדונות",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1789823",
-    "offer_number": 1239441,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1064,
-    "securities": [
-     {
-      "linkage_type": "ללא",
-      "maalot_rating": null,
-      "midroog_rating": "Aaa.il",
-      "security_id": 1227719,
-      "security_name": "איביאי פק אגח ד",
-      "security_type": "אג\"ח מובנות"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-21"
-  },
-  "O1242759": {
-   "data": {
-    "begins_at": "2026-12-21T09:00:00",
-    "chp_number": "511659401",
-    "ends_at": "2026-12-21T16:00:00",
-    "interest": 4.44,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 1300,
-    "issuer_name": "איירפורט סיטי",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1789895",
-    "offer_number": 1242759,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1008,
-    "securities": [
-     {
-      "linkage_type": "ללא",
-      "maalot_rating": "ilAA",
-      "midroog_rating": null,
-      "security_id": 1232834,
-      "security_name": "ארפורט   אגח יג",
-      "security_type": "אג\"ח קונצרני"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-21"
-  },
-  "O1242767": {
-   "data": {
-    "begins_at": "2026-12-21T09:00:00",
-    "chp_number": "511659401",
-    "ends_at": "2026-12-21T16:00:00",
-    "interest": 2.8,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 1300,
-    "issuer_name": "איירפורט סיטי",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1789895",
-    "offer_number": 1242767,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 978,
-    "securities": [
-     {
-      "linkage_type": "מדד",
-      "maalot_rating": "ilAA",
-      "midroog_rating": null,
-      "security_id": 1232842,
-      "security_name": "ארפורט   אגח יד",
-      "security_type": "אג\"ח קונצרני"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-21"
-  },
-  "O1243195": {
-   "data": {
-    "begins_at": "2026-12-21T09:00:00",
-    "chp_number": "516117181",
-    "ends_at": "2026-12-21T15:30:00",
-    "interest": 0.64,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 1794,
-    "issuer_name": "ריט אזורים ליוי",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1789858",
-    "offer_number": 1243195,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1093,
-    "securities": [
-     {
-      "linkage_type": "מדד",
-      "maalot_rating": "ilA-",
-      "midroog_rating": null,
-      "security_id": 1175769,
-      "security_name": "ריט אזורים אגחא",
-      "security_type": "אג\"ח קונצרני"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-21"
-  },
-  "O1248574": {
-   "data": {
-    "begins_at": "2026-12-21T09:30:00",
-    "chp_number": "520018078",
-    "ends_at": "2026-12-21T16:30:00",
-    "interest": 4.69,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 604,
-    "issuer_name": "לאומי",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1789617",
-    "offer_number": 1248574,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1033.5,
-    "securities": [
-     {
-      "linkage_type": "ללא",
-      "maalot_rating": null,
-      "midroog_rating": "Aa2.il",
-      "security_id": 1238195,
-      "security_name": "לאומי התח נד407",
-      "security_type": "אגח הוני ניתן להמרה"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-21"
-  },
-  "O1248582": {
-   "data": {
-    "begins_at": "2026-12-21T09:30:00",
-    "chp_number": "520018078",
-    "ends_at": "2026-12-21T16:30:00",
-    "interest": 2.6,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 604,
-    "issuer_name": "לאומי",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1789617",
-    "offer_number": 1248582,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1023,
-    "securities": [
-     {
-      "linkage_type": "מדד",
-      "maalot_rating": null,
-      "midroog_rating": "Aaa.il",
-      "security_id": 1228667,
-      "security_name": "לאומי אגח 188",
-      "security_type": "אג\"ח קונצרני"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-21"
-  },
   "O1251370": {
    "data": {
     "begins_at": "2026-12-21T09:30:00",
@@ -313,7 +81,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10287": {
    "data": {
@@ -338,7 +106,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10329": {
    "data": {
@@ -363,7 +131,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10404": {
    "data": {
@@ -388,7 +156,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10410": {
    "data": {
@@ -413,7 +181,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10420": {
    "data": {
@@ -438,7 +206,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10424": {
    "data": {
@@ -463,7 +231,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10440": {
    "data": {
@@ -488,7 +256,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10457": {
    "data": {
@@ -513,7 +281,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10462": {
    "data": {
@@ -538,7 +306,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10466": {
    "data": {
@@ -588,7 +356,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10469": {
    "data": {
@@ -613,7 +381,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10481": {
    "data": {
@@ -638,7 +406,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10484": {
    "data": {
@@ -700,7 +468,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10489": {
    "data": {
@@ -725,32 +493,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
-  },
-  "U10492": {
-   "data": {
-    "chp_number": "520020116",
-    "company_name": "הכשרת הישוב",
-    "draft_no": null,
-    "draft_title": null,
-    "id": 10492,
-    "is_new_company": false,
-    "link_presentation": null,
-    "link_prospectus": null,
-    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1788672",
-    "maya_report_id": 1788672,
-    "new_company_type": null,
-    "securities": [
-     {
-      "maalot_rating": "ilA",
-      "midroog_rating": null,
-      "name": "",
-      "security_type": "אג\"ח"
-     }
-    ]
-   },
-   "kind": "upcoming",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   "U10495": {
    "data": {
@@ -775,7 +518,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10498": {
    "data": {
@@ -800,7 +543,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10502": {
    "data": {
@@ -850,7 +593,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10507": {
    "data": {
@@ -875,7 +618,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10508": {
    "data": {
@@ -956,7 +699,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10514": {
    "data": {
@@ -981,7 +724,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
   },
   "U10515": {
    "data": {
@@ -1006,7 +749,32 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-21"
+   "last_seen": "2026-12-22"
+  },
+  "U10516": {
+   "data": {
+    "chp_number": "517207239",
+    "company_name": "מיכל פקדונות",
+    "draft_no": 2,
+    "draft_title": "טיוטת דו\"ח הצעת מדף",
+    "id": 10516,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": "https://maya.tase.co.il/he/reports/1790217",
+    "link_trust_indenture": null,
+    "maya_report_id": 1790217,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": "Aaa.il",
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-22"
   }
  }
 }
