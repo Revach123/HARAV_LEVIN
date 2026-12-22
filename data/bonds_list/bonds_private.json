@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-22",
  "universe_started": "2026-10-29",
- "count": 721,
+ "count": 722,
  "columns": [
   "security_id",
   "security_name",
@@ -7676,6 +7676,34 @@
    "interest_frequency": ""
   },
   {
+   "security_id": 1211606,
+   "security_name": "דמרי אגח יא (בהנפקה)",
+   "symbol": "",
+   "isin": "",
+   "security_type": "אג\"ח קונצרני",
+   "asset_class": "אג\"ח קונצרני",
+   "issuer_name": "י.ח. דמרי בניה ופיתוח בע\"מ",
+   "company": "י.ח. דמרי בניה ופיתוח בע\"מ",
+   "chp_number": "511399388",
+   "agch_approved": "כן",
+   "is_private": "כן",
+   "notes": "הנפקה פתוחה עד 22/12/2026",
+   "redemption_date": "",
+   "annual_interest": 6.12,
+   "linkage": "ללא",
+   "linkage_type": "",
+   "last_price": "",
+   "annual_yield": "",
+   "base_indices": "",
+   "is_tradable": false,
+   "first_seen": "2026-12-22",
+   "listed_first_seen": "2026-10-29",
+   "midroog_rating": "A1.il",
+   "maalot_rating": "",
+   "ytm_gross": "",
+   "interest_frequency": ""
+  },
+  {
    "security_id": 1224633,
    "security_name": "דניאל פק  אגח א",
    "symbol": "דנפק.ק1",
@@ -7895,7 +7923,7 @@
    "first_seen": "2026-12-22",
    "listed_first_seen": "",
    "midroog_rating": "",
-   "maalot_rating": "",
+   "maalot_rating": "ilAAA",
    "ytm_gross": "",
    "interest_frequency": ""
   },
