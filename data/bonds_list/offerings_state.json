@@ -29,6 +29,35 @@
    "kind": "open",
    "last_seen": "2026-12-21"
   },
+  "O1223981": {
+   "data": {
+    "begins_at": "2026-12-23T12:00:00",
+    "chp_number": "520033713",
+    "ends_at": "2026-12-23T19:00:00",
+    "interest": 5.4,
+    "is_new_company": false,
+    "is_variable_interest": false,
+    "issuer_id": 333,
+    "issuer_name": "פנינסולה",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1790664",
+    "offer_number": 1223981,
+    "offer_type": "מחיר",
+    "offering_type": "הצעה אחידה",
+    "price_per_unit": 1023,
+    "securities": [
+     {
+      "linkage_type": "ללא",
+      "maalot_rating": "ilA+",
+      "midroog_rating": null,
+      "security_id": 1223999,
+      "security_name": "פנינסולה  אגח ד",
+      "security_type": "אג\"ח קונצרני"
+     }
+    ]
+   },
+   "kind": "open",
+   "last_seen": "2026-12-23"
+  },
   "O1246362": {
    "data": {
     "begins_at": "2026-12-23T09:00:00",
