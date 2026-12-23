@@ -791,6 +791,31 @@
    },
    "kind": "upcoming",
    "last_seen": "2026-12-23"
+  },
+  "U10518": {
+   "data": {
+    "chp_number": "517122495",
+    "company_name": "דניאל פקדונות",
+    "draft_no": 1,
+    "draft_title": "טיוטת דו\"ח הצעת מדף",
+    "id": 10518,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": "https://maya.tase.co.il/he/reports/1790078",
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1790038",
+    "maya_report_id": 1790821,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": "ilAAA",
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-23"
   }
  }
 }
