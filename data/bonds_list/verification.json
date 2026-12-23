@@ -1,20 +1,13 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "status": "ok",
- "datawise_date": "2026-12-21",
- "expected": 784,
- "maya": 784,
+ "datawise_date": "2026-12-22",
+ "expected": 786,
+ "maya": 786,
  "missing_in_maya": [],
  "missing_detail": [],
  "extra_in_maya": [],
  "limit": 23,
- "kept_no_terms": [
-  {
-   "security_id": 1245323,
-   "security_name": "אמפא מסחרי 3",
-   "company": "אמפא בעמ",
-   "chp_number": "510000813"
-  }
- ],
+ "kept_no_terms": [],
  "dropped_no_terms": []
 }

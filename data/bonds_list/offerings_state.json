@@ -29,6 +29,35 @@
    "kind": "open",
    "last_seen": "2026-12-21"
   },
+  "O1218114": {
+   "data": {
+    "begins_at": "2026-12-23T12:00:00",
+    "chp_number": "520041146",
+    "ends_at": "2026-12-23T19:00:00",
+    "interest": 5,
+    "is_new_company": false,
+    "is_variable_interest": false,
+    "issuer_id": 720,
+    "issuer_name": "אנלייט אנרגיה",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1790716",
+    "offer_number": 1218114,
+    "offer_type": "מחיר",
+    "offering_type": "הצעה אחידה",
+    "price_per_unit": 1013,
+    "securities": [
+     {
+      "linkage_type": "ללא",
+      "maalot_rating": "ilA",
+      "midroog_rating": "A2.il",
+      "security_id": 1218122,
+      "security_name": "אנלייט אנר אגחז",
+      "security_type": "אג\"ח קונצרני"
+     }
+    ]
+   },
+   "kind": "open",
+   "last_seen": "2026-12-23"
+  },
   "O1223981": {
    "data": {
     "begins_at": "2026-12-23T12:00:00",
