@@ -6,44 +6,44 @@
   "values_lost": 0,
   "empty_before": {
    "registrar_name": 29,
-   "biz_type": 32
+   "biz_type": 30
   },
   "empty_after": {
    "registrar_name": 29,
    "biz_type": 30
   },
-  "updated": "2026-12-22T09:34:05.823206Z",
+  "updated": "2026-12-23T09:07:25.589815Z",
   "source": "d1",
   "businesses": 1339,
   "numeric_chp": 1333,
   "found_in_registry": 1254,
   "found_ratio": 0.941,
   "failed_batches": 0,
-  "datawise_rows": 2261,
-  "datawise_date": "2026-12-21",
-  "bond_companies": 363,
+  "datawise_rows": 2266,
+  "datawise_date": "2026-12-22",
+  "bond_companies": 364,
   "changes": {
-   "registrar_name": 0,
-   "biz_type": 2,
+   "registrar_name": 1,
+   "biz_type": 0,
    "tase_has_agch": 0,
-   "registry_status": 2,
+   "registry_status": 1,
    "has_agch_any": 0,
    "permits_category": 0,
    "notes": 0
   },
   "fills_of_empty": {
    "registrar_name": 0,
-   "biz_type": 2,
+   "biz_type": 0,
    "tase_has_agch": 0,
-   "registry_status": 2,
+   "registry_status": 0,
    "has_agch_any": 0,
    "permits_category": 0
   },
   "registry_status_counts": {
    "לא ידוע": 153,
-   "פעילה": 1136,
+   "פעילה": 1135,
    "מחוסלת/חיסול": 35,
-   "בפירוק": 15
+   "בפירוק": 16
   },
   "readback_mismatches": 0,
   "mode": "applied",
@@ -52,32 +52,18 @@
  },
  "changes": [
   {
-   "id": "mxxo5y8b3t66",
-   "chp": "515492833",
+   "id": "mp64l0i0zmo5",
+   "chp": "510542855",
+   "field": "registrar_name",
+   "old": "מגידו י.ק. בע\"מ",
+   "new": "הבית הישראלי מקבוצת אאורה בע\"מ"
+  },
+  {
+   "id": "mp64lb8jxgcj",
+   "chp": "520038738",
    "field": "registry_status",
-   "old": "",
-   "new": "פעילה"
-  },
-  {
-   "id": "mxxo5y8b3t66",
-   "chp": "515492833",
-   "field": "biz_type",
-   "old": "",
-   "new": "חברה פרטית - בע\"מ"
-  },
-  {
-   "id": "mxxqffhsba9t",
-   "chp": "515655058",
-   "field": "registry_status",
-   "old": "",
-   "new": "פעילה"
-  },
-  {
-   "id": "mxxqffhsba9t",
-   "chp": "515655058",
-   "field": "biz_type",
-   "old": "",
-   "new": "חברה פרטית - בע\"מ"
+   "old": "פעילה",
+   "new": "בפרוק מרצון"
   }
  ],
  "not_found": [

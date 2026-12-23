@@ -1,2 +1,2 @@
-UPDATE businesses SET registry_status = '', biz_type = '' WHERE id = 'mxxo5y8b3t66';
-UPDATE businesses SET registry_status = '', biz_type = '' WHERE id = 'mxxqffhsba9t';
+UPDATE businesses SET registrar_name = 'מגידו י.ק. בע"מ' WHERE id = 'mp64l0i0zmo5';
+UPDATE businesses SET registry_status = 'פעילה' WHERE id = 'mp64lb8jxgcj';
