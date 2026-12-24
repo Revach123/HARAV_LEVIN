@@ -733,6 +733,31 @@
    },
    "kind": "upcoming",
    "last_seen": "2026-12-24"
+  },
+  "U10520": {
+   "data": {
+    "chp_number": "517220448",
+    "company_name": "איביאי ריב פיק",
+    "draft_no": null,
+    "draft_title": null,
+    "id": 10520,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": null,
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1791064",
+    "maya_report_id": 1791064,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-24"
   }
  }
 }

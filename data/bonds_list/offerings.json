@@ -350,6 +350,27 @@
    "chp_number": "512084336"
   },
   {
+   "id": 10520,
+   "maya_report_id": 1791064,
+   "company_name": "איביאי ריב פיק",
+   "is_new_company": false,
+   "new_company_type": null,
+   "draft_no": null,
+   "draft_title": null,
+   "link_prospectus": null,
+   "link_trust_indenture": "https://maya.tase.co.il/he/reports/1791064",
+   "link_presentation": null,
+   "securities": [
+    {
+     "security_type": "אג\"ח",
+     "name": "",
+     "maalot_rating": null,
+     "midroog_rating": null
+    }
+   ],
+   "chp_number": "517220448"
+  },
+  {
    "id": 10287,
    "maya_report_id": 1767223,
    "company_name": "עמרם את נידם",
@@ -718,6 +739,13 @@
    "name": "מיכל פקדונות",
    "statuses": [
     "בהנפקה"
+   ]
+  },
+  {
+   "chp_number": "517220448",
+   "name": "איביאי ריב פיק",
+   "statuses": [
+    "הנפקה עתידית"
    ]
   },
   {
