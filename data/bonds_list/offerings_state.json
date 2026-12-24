@@ -29,6 +29,35 @@
    "kind": "open",
    "last_seen": "2026-12-21"
   },
+  "O1244813": {
+   "data": {
+    "begins_at": "2026-12-24T12:00:00",
+    "chp_number": "517122495",
+    "ends_at": "2026-12-24T19:00:00",
+    "interest": 3.15,
+    "is_new_company": false,
+    "is_variable_interest": false,
+    "issuer_id": 2496,
+    "issuer_name": "דניאל פקדונות",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1791034",
+    "offer_number": 1244813,
+    "offer_type": "ריבית",
+    "offering_type": "הצעה אחידה",
+    "price_per_unit": 1000,
+    "securities": [
+     {
+      "linkage_type": "ללא",
+      "maalot_rating": "ilAAA",
+      "midroog_rating": null,
+      "security_id": null,
+      "security_name": "אגח ח'",
+      "security_type": "אג\"ח מובנות"
+     }
+    ]
+   },
+   "kind": "open",
+   "last_seen": "2026-12-24"
+  },
   "O1249440": {
    "data": {
     "begins_at": "2026-12-24T08:00:00",
@@ -655,31 +684,6 @@
    "kind": "upcoming",
    "last_seen": "2026-12-24"
   },
-  "U10514": {
-   "data": {
-    "chp_number": "517122495",
-    "company_name": "דניאל פקדונות",
-    "draft_no": 1,
-    "draft_title": "טיוטת דו\"ח הצעת מדף",
-    "id": 10514,
-    "is_new_company": false,
-    "link_presentation": null,
-    "link_prospectus": "https://maya.tase.co.il/he/reports/1790078",
-    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1790038",
-    "maya_report_id": 1790078,
-    "new_company_type": null,
-    "securities": [
-     {
-      "maalot_rating": "ilAAA",
-      "midroog_rating": null,
-      "name": "",
-      "security_type": "אג\"ח"
-     }
-    ]
-   },
-   "kind": "upcoming",
-   "last_seen": "2026-12-23"
-  },
   "U10515": {
    "data": {
     "chp_number": "516214871",
@@ -705,18 +709,18 @@
    "kind": "upcoming",
    "last_seen": "2026-12-24"
   },
-  "U10518": {
+  "U10519": {
    "data": {
     "chp_number": "517122495",
     "company_name": "דניאל פקדונות",
     "draft_no": 1,
     "draft_title": "טיוטת דו\"ח הצעת מדף",
-    "id": 10518,
+    "id": 10519,
     "is_new_company": false,
     "link_presentation": null,
     "link_prospectus": "https://maya.tase.co.il/he/reports/1790078",
     "link_trust_indenture": "https://maya.tase.co.il/he/reports/1790038",
-    "maya_report_id": 1790821,
+    "maya_report_id": 1791034,
     "new_company_type": null,
     "securities": [
      {
