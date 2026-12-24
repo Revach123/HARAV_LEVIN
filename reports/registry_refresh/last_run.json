@@ -6,25 +6,25 @@
   "values_lost": 0,
   "empty_before": {
    "registrar_name": 29,
-   "biz_type": 30
+   "biz_type": 31
   },
   "empty_after": {
    "registrar_name": 29,
    "biz_type": 30
   },
-  "updated": "2026-12-23T09:07:25.589815Z",
+  "updated": "2026-12-24T09:21:18.888279Z",
   "source": "d1",
-  "businesses": 1339,
-  "numeric_chp": 1333,
-  "found_in_registry": 1254,
+  "businesses": 1340,
+  "numeric_chp": 1334,
+  "found_in_registry": 1255,
   "found_ratio": 0.941,
   "failed_batches": 0,
-  "datawise_rows": 2266,
-  "datawise_date": "2026-12-22",
+  "datawise_rows": 2265,
+  "datawise_date": "2026-12-23",
   "bond_companies": 364,
   "changes": {
    "registrar_name": 1,
-   "biz_type": 0,
+   "biz_type": 1,
    "tase_has_agch": 0,
    "registry_status": 1,
    "has_agch_any": 0,
@@ -33,37 +33,44 @@
   },
   "fills_of_empty": {
    "registrar_name": 0,
-   "biz_type": 0,
+   "biz_type": 1,
    "tase_has_agch": 0,
-   "registry_status": 0,
+   "registry_status": 1,
    "has_agch_any": 0,
    "permits_category": 0
   },
   "registry_status_counts": {
    "לא ידוע": 153,
-   "פעילה": 1135,
+   "פעילה": 1136,
    "מחוסלת/חיסול": 35,
    "בפירוק": 16
   },
   "readback_mismatches": 0,
   "mode": "applied",
-  "statements_applied": 2,
+  "statements_applied": 1,
   "problems": []
  },
  "changes": [
   {
-   "id": "mp64l0i0zmo5",
-   "chp": "510542855",
-   "field": "registrar_name",
-   "old": "מגידו י.ק. בע\"מ",
-   "new": "הבית הישראלי מקבוצת אאורה בע\"מ"
+   "id": "my0owwkmykj9",
+   "chp": "516591062",
+   "field": "registry_status",
+   "old": "",
+   "new": "פעילה"
   },
   {
-   "id": "mp64lb8jxgcj",
-   "chp": "520038738",
-   "field": "registry_status",
-   "old": "פעילה",
-   "new": "בפרוק מרצון"
+   "id": "my0owwkmykj9",
+   "chp": "516591062",
+   "field": "registrar_name",
+   "old": "בד התבור קרית אתא בע\"מ",
+   "new": "בד התבור קרית אתא   בע\"מ"
+  },
+  {
+   "id": "my0owwkmykj9",
+   "chp": "516591062",
+   "field": "biz_type",
+   "old": "",
+   "new": "חברה פרטית - בע\"מ"
   }
  ],
  "not_found": [
