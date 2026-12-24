@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "upcoming": [
   {
    "id": 10489,
@@ -578,81 +578,6 @@
    "chp_number": "517207239"
   },
   {
-   "offer_number": 1246362,
-   "issuer_id": 1450,
-   "issuer_name": "מגה אור",
-   "is_new_company": false,
-   "begins_at": "2026-12-23T09:00:00",
-   "ends_at": "2026-12-23T16:00:00",
-   "offer_type": "מחיר",
-   "offering_type": "הצעה אחידה",
-   "interest": 0.97,
-   "is_variable_interest": false,
-   "price_per_unit": 1084,
-   "link_offer_report": "https://maya.tase.co.il/he/reports/1790526",
-   "securities": [
-    {
-     "security_id": 1178375,
-     "security_name": "מגה אור  אגח יא",
-     "security_type": "אג\"ח קונצרני",
-     "linkage_type": "מדד",
-     "maalot_rating": "ilAA",
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "513257873"
-  },
-  {
-   "offer_number": 1223981,
-   "issuer_id": 333,
-   "issuer_name": "פנינסולה",
-   "is_new_company": false,
-   "begins_at": "2026-12-23T12:00:00",
-   "ends_at": "2026-12-23T19:00:00",
-   "offer_type": "מחיר",
-   "offering_type": "הצעה אחידה",
-   "interest": 5.4,
-   "is_variable_interest": false,
-   "price_per_unit": 1023,
-   "link_offer_report": "https://maya.tase.co.il/he/reports/1790664",
-   "securities": [
-    {
-     "security_id": 1223999,
-     "security_name": "פנינסולה  אגח ד",
-     "security_type": "אג\"ח קונצרני",
-     "linkage_type": "ללא",
-     "maalot_rating": "ilA+",
-     "midroog_rating": null
-    }
-   ],
-   "chp_number": "520033713"
-  },
-  {
-   "offer_number": 1218114,
-   "issuer_id": 720,
-   "issuer_name": "אנלייט אנרגיה",
-   "is_new_company": false,
-   "begins_at": "2026-12-23T12:00:00",
-   "ends_at": "2026-12-23T19:00:00",
-   "offer_type": "מחיר",
-   "offering_type": "הצעה אחידה",
-   "interest": 5,
-   "is_variable_interest": false,
-   "price_per_unit": 1013,
-   "link_offer_report": "https://maya.tase.co.il/he/reports/1790716",
-   "securities": [
-    {
-     "security_id": 1218122,
-     "security_name": "אנלייט אנר אגחז",
-     "security_type": "אג\"ח קונצרני",
-     "linkage_type": "ללא",
-     "maalot_rating": "ilA",
-     "midroog_rating": "A2.il"
-    }
-   ],
-   "chp_number": "520041146"
-  },
-  {
    "begins_at": "2026-12-21T09:00:00",
    "chp_number": "520028911",
    "ends_at": "2026-12-21T15:30:00",
@@ -727,13 +652,6 @@
    "name": "מצלאוי",
    "statuses": [
     "הנפקה עתידית"
-   ]
-  },
-  {
-   "chp_number": "513257873",
-   "name": "מגה אור",
-   "statuses": [
-    "בהנפקה"
    ]
   },
   {
@@ -835,13 +753,6 @@
    ]
   },
   {
-   "chp_number": "520033713",
-   "name": "פנינסולה",
-   "statuses": [
-    "בהנפקה"
-   ]
-  },
-  {
    "chp_number": "520037789",
    "name": "מליסרון",
    "statuses": [
@@ -853,13 +764,6 @@
    "name": "אאורה",
    "statuses": [
     "הנפקה עתידית"
-   ]
-  },
-  {
-   "chp_number": "520041146",
-   "name": "אנלייט אנרגיה",
-   "statuses": [
-    "בהנפקה"
    ]
   },
   {

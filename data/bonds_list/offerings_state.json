@@ -29,93 +29,6 @@
    "kind": "open",
    "last_seen": "2026-12-21"
   },
-  "O1218114": {
-   "data": {
-    "begins_at": "2026-12-23T12:00:00",
-    "chp_number": "520041146",
-    "ends_at": "2026-12-23T19:00:00",
-    "interest": 5,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 720,
-    "issuer_name": "אנלייט אנרגיה",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1790716",
-    "offer_number": 1218114,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1013,
-    "securities": [
-     {
-      "linkage_type": "ללא",
-      "maalot_rating": "ilA",
-      "midroog_rating": "A2.il",
-      "security_id": 1218122,
-      "security_name": "אנלייט אנר אגחז",
-      "security_type": "אג\"ח קונצרני"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-23"
-  },
-  "O1223981": {
-   "data": {
-    "begins_at": "2026-12-23T12:00:00",
-    "chp_number": "520033713",
-    "ends_at": "2026-12-23T19:00:00",
-    "interest": 5.4,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 333,
-    "issuer_name": "פנינסולה",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1790664",
-    "offer_number": 1223981,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1023,
-    "securities": [
-     {
-      "linkage_type": "ללא",
-      "maalot_rating": "ilA+",
-      "midroog_rating": null,
-      "security_id": 1223999,
-      "security_name": "פנינסולה  אגח ד",
-      "security_type": "אג\"ח קונצרני"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-23"
-  },
-  "O1246362": {
-   "data": {
-    "begins_at": "2026-12-23T09:00:00",
-    "chp_number": "513257873",
-    "ends_at": "2026-12-23T16:00:00",
-    "interest": 0.97,
-    "is_new_company": false,
-    "is_variable_interest": false,
-    "issuer_id": 1450,
-    "issuer_name": "מגה אור",
-    "link_offer_report": "https://maya.tase.co.il/he/reports/1790526",
-    "offer_number": 1246362,
-    "offer_type": "מחיר",
-    "offering_type": "הצעה אחידה",
-    "price_per_unit": 1084,
-    "securities": [
-     {
-      "linkage_type": "מדד",
-      "maalot_rating": "ilAA",
-      "midroog_rating": null,
-      "security_id": 1178375,
-      "security_name": "מגה אור  אגח יא",
-      "security_type": "אג\"ח קונצרני"
-     }
-    ]
-   },
-   "kind": "open",
-   "last_seen": "2026-12-23"
-  },
   "O1249440": {
    "data": {
     "begins_at": "2026-12-24T08:00:00",
@@ -143,7 +56,7 @@
     ]
    },
    "kind": "open",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "O1251370": {
    "data": {
@@ -197,7 +110,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10287": {
    "data": {
@@ -222,7 +135,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10329": {
    "data": {
@@ -247,7 +160,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10404": {
    "data": {
@@ -272,7 +185,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10410": {
    "data": {
@@ -297,7 +210,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10420": {
    "data": {
@@ -322,7 +235,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10424": {
    "data": {
@@ -347,7 +260,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10440": {
    "data": {
@@ -372,7 +285,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10457": {
    "data": {
@@ -397,7 +310,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10462": {
    "data": {
@@ -422,7 +335,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10467": {
    "data": {
@@ -447,7 +360,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10469": {
    "data": {
@@ -472,7 +385,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10481": {
    "data": {
@@ -497,7 +410,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10484": {
    "data": {
@@ -559,7 +472,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10489": {
    "data": {
@@ -584,7 +497,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10495": {
    "data": {
@@ -609,7 +522,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10498": {
    "data": {
@@ -634,7 +547,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10502": {
    "data": {
@@ -684,7 +597,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10507": {
    "data": {
@@ -709,7 +622,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10513": {
    "data": {
@@ -740,7 +653,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10514": {
    "data": {
@@ -790,7 +703,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   },
   "U10518": {
    "data": {
@@ -815,7 +728,7 @@
     ]
    },
    "kind": "upcoming",
-   "last_seen": "2026-12-23"
+   "last_seen": "2026-12-24"
   }
  }
 }
