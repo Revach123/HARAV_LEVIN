@@ -11,7 +11,8 @@
 //  ממייל ישן מתפרשים לפי הרשימה שנשלחה בו גם אם הרשימה השתנתה מאז (טבלה join_email_lists).
 //  השליחה דרך וורדפרס (WP_MAIL_URL), עם Reply-To לכתובת ההצטרפות (JOIN_EMAIL_REPLY_TO), כדי שהתשובות יחזרו לכאן.
 //  אישור השטר: המילה "מאשר" בשורת "אישור השטר" (טעון אישור המכון).
-//  הגנה: Authorization header (Bearer <סוד> או Basic עם הסיסמה) = JOIN_EMAIL_SECRET; עד 6 תשובות לשולח ביום, 300 ביום בסך הכול.
+//  הגנה: Authorization header (Bearer <סוד> או Basic עם הסיסמה) = JOIN_EMAIL_SECRET; עד 6 תשובות לשולח ביום, 300 ביום בסך הכול;
+//  העברות למכון: עד 6 לשולח ביום, 60 בסך הכול (מעבר לזה הודעה אחת ביום למכון).
 //  בלוגים לא נרשם שום פרט אישי.
 // ============================================================================
 import { sendMail, sendConfirmation, saveConfirmationFile, CANCEL_NOTIFY_TO } from './_shared/join-mail.js';
@@ -23,6 +24,8 @@ import { buildAmp, makeToken } from './_shared/join-amp.js';
 
 const AGREEMENT_VERSION = 'מייל-1';
 const PER_SENDER_DAY = 6, ALL_DAY = 300;
+// העברות למכון (מיילים שאינם בקשת הצטרפות): מכסה נפרדת, כדי שהצפה לא תחסום את מי שמבקש להצטרף
+const FORWARD_LIMIT = { per: 6, all: 60, bucket: '*forward' };
 
 // שורות הטופס: [מפתח, כותרת, הנחיה (בסוגריים, לפני הנקודתיים), חובה]. הקריאה לפי הכותרת; ההנחיה לא חובה בתשובה.
 export const FIELDS = [
@@ -61,7 +64,7 @@ export function authProblem(request, env) {
   else if (/^(token|key)\s+/i.test(h)) given = h.replace(/^(token|key)\s+/i, '').trim();
   else if (!/\s/.test(h)) given = h;                                       // הסיסמה עצמה, בלי סוג
   if (given == null) return 'unsupported Authorization header (use Basic, Bearer, or just the password)';
-  if (given !== s) return `password does not match JOIN_EMAIL_SECRET (lengths: sent ${given.length}, site ${s.length})`;
+  if (given !== s) return 'password does not match JOIN_EMAIL_SECRET';
   return '';
 }
 export const authOk = (request, env) => !authProblem(request, env);
@@ -220,14 +223,14 @@ ${names.length ? `<div style="border-top:1px solid #cfdcdc;padding-top:12px;marg
 
 // ---- הגבלת כמות תשובות ----
 let logReady = false;
-export async function underLimit(env, sender) {
+export async function underLimit(env, sender, { per = PER_SENDER_DAY, all = ALL_DAY, bucket = '*' } = {}) {
   try {
     if (!logReady) { await env.DB.prepare('CREATE TABLE IF NOT EXISTS join_email_log (day TEXT, who TEXT, n INTEGER, PRIMARY KEY (day, who))').run(); logReady = true; }
     const day = jerusalemNow().slice(0, 10);
     const who = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sender)))].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 32);
     const get = async (w) => ((await env.DB.prepare('SELECT n FROM join_email_log WHERE day = ? AND who = ?').bind(day, w).first()) || {}).n || 0;
-    if ((await get(who)) >= PER_SENDER_DAY || (await get('*')) >= ALL_DAY) return false;
-    for (const w of [who, '*']) await env.DB.prepare('INSERT INTO join_email_log (day, who, n) VALUES (?, ?, 1) ON CONFLICT(day, who) DO UPDATE SET n = n + 1').bind(day, w).run();
+    if ((await get(who)) >= per || (await get(bucket)) >= all) return false;
+    for (const w of [who, bucket]) await env.DB.prepare('INSERT INTO join_email_log (day, who, n) VALUES (?, ?, 1) ON CONFLICT(day, who) DO UPDATE SET n = n + 1').bind(day, w).run();
     await env.DB.prepare('DELETE FROM join_email_log WHERE day < ?').bind(jerusalemNow(new Date(Date.now() - 3 * 86400000)).slice(0, 10)).run();
     return true;
   } catch { return true; }
@@ -260,6 +263,14 @@ export async function onRequestPost({ request, env }) {
     if (!filled && !/הצטרפות/.test(subject)) {             // לא בקשת הצטרפות: מועבר למכון
       // קוד אימות של העברה מ-Gmail: נשלח לתיבת ה-Gmail שביקשה את ההעברה (הכתובת שלה כתובה במייל האימות)
       let to = env.JOIN_EMAIL_ADMIN || CANCEL_NOTIFY_TO;
+      if (!(await underLimit(env, `forward:${sender}`, FORWARD_LIMIT))) {
+        // הודעה אחת ביום למכון, כדי שמייל אמיתי שלא הועבר לא ייעלם בלי ידיעה
+        if (await underLimit(env, 'forward-notice', { per: 1, all: 1, bucket: '*forward-notice' })) {
+          const note = 'הגיעו היום לכתובת ההצטרפות יותר מיילים מהמותר (מאותו שולח או בסך הכול), ולכן חלק מהם לא הועברו אליכם. אפשר לראות את השולח והכותרת שלהם בחשבון CloudMailin. בקשות הצטרפות ממשיכות להתקבל כרגיל.';
+          await sendMail(env, { to, subject: 'כתובת ההצטרפות: חלק מהמיילים לא הועברו היום', html: `<div dir="rtl" style="font-family:Arial,sans-serif"><p>${note}</p></div>`, text: note });
+        }
+        return ok('limited');
+      }
       if (/^forwarding-noreply@google\.com$/i.test(addressOf(header(msg, 'from')) || sender)) {
         const asker = (String(body).match(/[\w.+-]+@(?:gmail|googlemail)\.com/gi) || []).map((x) => x.toLowerCase()).find((x) => !/^forwarding-noreply@/.test(x));
         if (asker && (await underLimit(env, `fwd:${asker}`))) to = asker;

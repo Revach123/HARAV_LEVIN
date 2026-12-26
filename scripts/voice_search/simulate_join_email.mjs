@@ -85,7 +85,7 @@ let p = await decrypt();
 assert.equal(p.first, 'משה'); assert.equal(p.email, 'moshe@example.com'); assert.equal(p.src, 'email'); assert.equal(p.all, '');
 assert.equal(p.companies, 'אלפא בע"מ, גמא נדל"ן');
 const ex = JSON.parse(p.extra);
-assert.equal(ex['כתובת'], 'רבי עקיבא 12א, בני ברק'); assert.equal(ex['ערוץ'], 'מייל');
+assert.equal(ex['כתובת'], 'רבי עקיבא 12א'); assert.equal(ex['עיר'], 'בני ברק'); assert.equal(ex['ערוץ'], 'מייל');
 assert.equal(sent.length, 1); assert.match(sent[0].subject, /אישור הצטרפות/);
 
 // 4. כל החברות, דרך כפתור המילוי (מייל חדש, כותרת "הצטרפות - טופס ממולא")
@@ -107,6 +107,20 @@ assert.equal(r.text, 'forwarded'); assert.equal(sent[0].to, 'sl5742214@gmail.com
 assert.equal((await post(mail('mailer-daemon@x.com', 'הצטרפות', ''))).text, 'ignored');
 for (let i = 0; i < 6; i++) await post(mail('spam@x.com', 'הצטרפות', ''));
 assert.equal((await post(mail('spam@x.com', 'הצטרפות', ''))).text, 'limited');
+
+// 6ב. הגבלת העברות למכון: 6 לשולח, 60 בסך הכול, הודעה אחת ביום; בקשות הצטרפות לא נפגעות
+sent.length = 0;
+for (let i = 0; i < 6; i++) assert.equal((await post(mail('probe@example.com', 'probe', 'x'))).text, 'forwarded');
+assert.equal((await post(mail('probe@example.com', 'probe', 'x'))).text, 'limited');
+assert.equal((await post(mail('probe@example.com', 'probe', 'x'))).text, 'limited');
+assert.equal(sent.length, 7); assert.match(sent[6].subject, /לא הועברו/);
+sent.length = 0;
+let forwarded = 0;
+for (let i = 0; i < 80; i++) if ((await post(mail(`p${i}@example.com`, 'probe', 'x'))).text === 'forwarded') forwarded++;
+assert.equal(forwarded, 60 - 8); assert.equal(sent.length, forwarded);
+assert.equal((await post(mail('real@example.com', 'הצטרפות', ''))).text, 'form sent');
+// סיסמה שגויה: בלי אורך הסיסמה
+assert.doesNotMatch((await post(mail('a@b.co', 'הצטרפות', ''), 'Bearer wrong')).text, /\d/);
 
 // 7. נשלח לכתובת ה-Gmail (שמעבירה ל-CloudMailin): התשובות והכפתור לכתובת הזו
 sent.length = 0;
