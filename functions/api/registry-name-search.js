@@ -38,6 +38,8 @@ export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   const q = (url.searchParams.get("q") || "").trim();
   if (q.length < 3) return Response.json({ results: [] });
+  // הנקודה נחשבת כאות (שמות עם ראשי תיבות: "ש.א."). בנרמול היא רווח, ולכן נקודה בסוף נשמרת כרווח = סוף מילה.
+  const phrase = normB(q) + (/\.$/.test(q) ? " " : "");
   try {
     const db = env.DB1, tables = Object.keys(SUB);
     let stmts;
@@ -47,16 +49,22 @@ export async function onRequestGet({ request, env }) {
     } else {
       const words = normB(q).split(" ").filter(Boolean);
       const long = words.filter(w => w.length >= 3), short = words.filter(w => w.length < 3);
-      if (!long.length) return Response.json({ results: [], hint: "הקלד לפחות מילה אחת של 3 אותיות" });
+      if (!long.length) {                                    // רק ראשי תיבות / מילים קצרות: כל הביטוי כרצף, מתחילת מילה
+        if (!words.length || phrase.length < 3) return Response.json({ results: [], hint: "הקלד לפחות 3 תווים (נקודה נחשבת)" });
+        stmts = tables.map(t => db.prepare(
+          `SELECT DISTINCT c.id,c.name,c.status,c.${SUB[t]} AS sub FROM ${t}_fts f JOIN ${t} c ON c.id=f.id WHERE ${t}_fts MATCH ? AND (' '||c.name_norm||' ') LIKE ? ORDER BY (' '||c.name_norm||' ') LIKE ? DESC LIMIT ${PER_TABLE * 4}`
+        ).bind(ftsPhrase(phrase), `% ${phrase}%`, `% ${phrase.trim()} %`));
+      } else {
       const expr = long.map(ftsPhrase).join(" AND ");
       const like = short.map(() => " AND c.name_norm LIKE ?").join("");
       stmts = tables.map(t => db.prepare(
         `SELECT DISTINCT c.id,c.name,c.status,c.${SUB[t]} AS sub FROM ${t}_fts f JOIN ${t} c ON c.id=f.id WHERE ${t}_fts MATCH ?${like} LIMIT ${PER_TABLE * 4}`
       ).bind(expr, ...short.map(w => `%${w}%`)));
-      const phrase = normB(q);          // כל הביטוי כרצף אחד (trigram = חיפוש תת-מחרוזת): השם המדויק נכלל גם כשיש הרבה התאמות למילה בודדת
+      // כל הביטוי כרצף אחד (trigram = חיפוש תת-מחרוזת): השם המדויק נכלל גם כשיש הרבה התאמות למילה בודדת
       if (words.length > 1 && phrase.length >= 3) stmts.push(...tables.map(t => db.prepare(
         `SELECT DISTINCT c.id,c.name,c.status,c.${SUB[t]} AS sub FROM ${t}_fts f JOIN ${t} c ON c.id=f.id WHERE ${t}_fts MATCH ? LIMIT ${PER_TABLE}`
       ).bind(ftsPhrase(phrase))));
+      }
     }
     // שלוש שאילתות במקביל; כשל באחת (למשל טבלה/אינדקס חסרים) לא מפיל את האחרות - השגיאה מוחזרת ב-errors
     const out = await Promise.allSettled(stmts.map(st => st.all()));
@@ -78,7 +86,8 @@ export async function onRequestGet({ request, env }) {
     const have = new Set(results.map(r => String(r.id)));
     const words = normB(q).split(" ").filter(Boolean);
     const maya = (await loadMayaCompanies(request, env)).filter(c => c.name && !have.has(mayaKey(c)) && (/^\d+$/.test(q)
-      ? mayaKey(c).startsWith(q) : words.length && words.every(w => normB(c.name + " " + (c.short || "")).includes(w))))
+      ? mayaKey(c).startsWith(q) : words.some(w => w.length >= 3) ? words.every(w => normB(c.name + " " + (c.short || "")).includes(w))
+      : words.length && (" " + normB(c.name) + " " + normB(c.short) + " ").includes(" " + phrase)))
       .map(c => ({ id: mayaKey(c), name: c.name, kind: "maya", type: "חברה מנפיקה בבורסה", status: "", defunct: false }));
     const top = maya.length ? results.slice(0, 20 - Math.min(maya.length, 5)) : results.slice(0, 20);
     results.splice(0, results.length, ...top, ...maya.slice(0, 5));
