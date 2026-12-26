@@ -1,20 +1,13 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "status": "ok",
- "datawise_date": "2026-12-24",
+ "datawise_date": "2026-12-25",
  "expected": 786,
  "maya": 786,
  "missing_in_maya": [],
  "missing_detail": [],
  "extra_in_maya": [],
  "limit": 23,
- "kept_no_terms": [
-  {
-   "security_id": 1202555,
-   "security_name": "עמרם אברהם אגחב",
-   "company": "עמרם אברהם חברה לבנין   בע\"מ",
-   "chp_number": "513201582"
-  }
- ],
+ "kept_no_terms": [],
  "dropped_no_terms": []
 }
