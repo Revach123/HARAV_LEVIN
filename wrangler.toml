@@ -33,8 +33,7 @@ bucket_name = "harav-levin-joiners"
 IVR_REC_MIN_SEC = "1"   # הקלטה: מינימום שניות
 IVR_REC_MAX_SEC = "6"   # הקלטה: מקסימום שניות ("0" = בלי הגבלה)
 # אופציונלי (ברירות המחדל בקוד): IVR_REC_FOLDER = "/6", IVR_BACK_FOLDER = "/5"
-# הצטרפות במייל (functions/api/join-email.js): כתובת CloudMailin שאליה חוזרות התשובות. הסוד JOIN_EMAIL_SECRET מוגדר בנפרד.
-JOIN_EMAIL_REPLY_TO = "eea6f909d9fc5ae94f3b@cloudmailin.net"
+# הצטרפות במייל (functions/api/join-email.js): כתובת CloudMailin (JOIN_EMAIL_ADDRESS) והסיסמה (JOIN_EMAIL_SECRET) מוגדרות כסודות, לא כאן.
 # זיהוי דיבור בשרת ivrit.ai שלנו (Oracle "voice", ר' README). הסוד IVRIT_SECRET מוגדר בנפרד ב-Cloudflare.
 IVRIT_URL = "https://151-145-88-76.sslip.io"
 IVRIT_TIMEOUT_MS = "45000"   # השרת על מעבד: כ-17 שניות להקלטה. בשלוחת הניסויים הזיהוי ברקע, אז אין המתנה בשיחה
