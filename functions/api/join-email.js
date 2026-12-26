@@ -9,7 +9,7 @@
 //    3. קוד אימות של העברה מ-Gmail -> לתיבת ה-Gmail שביקשה את ההעברה. כל מייל אחר -> מועבר למכון (JOIN_EMAIL_ADMIN).
 //  חברות: "כל החברות", או מספרים מהרשימה שבמייל (או שמות). הרשימה נשמרת לפי "קוד רשימה" (שורה בטופס), כך שמספרים
 //  ממייל ישן מתפרשים לפי הרשימה שנשלחה בו גם אם הרשימה השתנתה מאז (טבלה join_email_lists).
-//  השליחה דרך וורדפרס (WP_MAIL_URL), עם Reply-To לכתובת ההצטרפות (JOIN_EMAIL_REPLY_TO), כדי שהתשובות יחזרו לכאן.
+//  השליחה דרך וורדפרס (WP_MAIL_URL), עם Reply-To לכתובת ההצטרפות (JOIN_EMAIL_ADDRESS), כדי שהתשובות יחזרו לכאן.
 //  אישור השטר: המילה "מאשר" בשורת "אישור השטר" (טעון אישור המכון).
 //  הגנה: Authorization header (Bearer <סוד> או Basic עם הסיסמה) = JOIN_EMAIL_SECRET; עד 6 תשובות לשולח ביום, 300 ביום בסך הכול;
 //  העברות למכון: עד 6 לשולח ביום, 60 בסך הכול (מעבר לזה הודעה אחת ביום למכון).
@@ -236,7 +236,7 @@ export async function underLimit(env, sender, { per = PER_SENDER_DAY, all = ALL_
   } catch { return true; }
 }
 
-const replyTo = (env) => addressOf(env.JOIN_EMAIL_REPLY_TO || '');
+const replyTo = (env) => addressOf(env.JOIN_EMAIL_ADDRESS || '');
 // חלק ה-AMP (טופס חי בתוך Gmail). JOIN_EMAIL_AMP = "0" מכבה.
 export async function ampPart(env, origin, to, names, code) {
   if (String(env.JOIN_EMAIL_AMP || '') === '0') return '';
@@ -285,7 +285,7 @@ export async function onRequestPost({ request, env }) {
     if (!sender || isAutomatic(msg, sender)) return ok('ignored');
     if (!(await underLimit(env, sender))) return ok('limited');
 
-    // כתובת לתשובות ולכפתור המילוי: הכתובת שאליה נשלח המייל (למשל ה-Gmail שמעביר ל-CloudMailin), ואם נשלח ישר ל-CloudMailin - JOIN_EMAIL_REPLY_TO
+    // כתובת לתשובות ולכפתור המילוי: הכתובת שאליה נשלח המייל (למשל ה-Gmail שמעביר ל-CloudMailin), ואם נשלח ישר ל-CloudMailin - JOIN_EMAIL_ADDRESS
     const toAddr = addressOf(header(msg, 'to'));
     const rt = toAddr && !/@cloudmailin\.net$/.test(toAddr) ? toAddr : replyTo(env);
     if (!filled) {                                           // בקשה ראשונה: שולחים את הטופס

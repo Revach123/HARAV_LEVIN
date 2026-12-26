@@ -20,7 +20,7 @@ let rows = NAMES.map((n) => ({ permit_name: n }));
 const sent = [], inserted = [], log = new Map(), lists = new Map();
 globalThis.fetch = async (url, init) => { sent.push({ url, ...JSON.parse(init.body) }); return new Response('{"ok":true}'); };
 const env = {
-  JOIN_EMAIL_SECRET: 'S3cret', JOIN_EMAIL_REPLY_TO: 'join@example.org', WP_MAIL_URL: 'https://wp/x', WP_MAIL_SECRET: 'w',
+  JOIN_EMAIL_SECRET: 'S3cret', JOIN_EMAIL_ADDRESS: 'join@example.org', WP_MAIL_URL: 'https://wp/x', WP_MAIL_SECRET: 'w',
   JOINERS_KEY: Buffer.alloc(32, 7).toString('base64'),
   ASSETS: { fetch: async () => new Response('[]') },
   DB: { prepare: (sql) => ({
@@ -97,7 +97,7 @@ p = await decrypt(); assert.equal(p.all, 'כן');
 // 5. מייל אחר (למשל אימות העברה מ-Gmail) -> מועבר למכון
 sent.length = 0;
 r = await post(mail('Gmail Team <forwarding-noreply@google.com>', '(#123456) Gmail Forwarding Confirmation - Receive Mail from IskaJoin@gmail.com',
-  'IskaJoin@gmail.com has requested to automatically forward mail to your email address eea6f909d9fc5ae94f3b@cloudmailin.net.\nConfirmation code: 123456'));
+  'IskaJoin@gmail.com has requested to automatically forward mail to your email address abc123@cloudmailin.net.\nConfirmation code: 123456'));
 assert.equal(r.text, 'forwarded'); assert.equal(sent[0].to, 'iskajoin@gmail.com'); assert.match(sent[0].text, /123456/);
 sent.length = 0;
 r = await post(mail('someone@example.com', 'שאלה', 'שלום'));
@@ -127,7 +127,7 @@ sent.length = 0;
 r = await post({ headers: { from: 'avi@example.com', to: 'Iska Join <IskaJoin@gmail.com>', subject: 'הצטרפות' }, plain: '' });
 assert.equal(r.text, 'form sent'); assert.equal(sent[0].reply_to, 'iskajoin@gmail.com'); assert.match(sent[0].html, /mailto:iskajoin@gmail\.com/);
 sent.length = 0;
-await post({ headers: { from: 'avi2@example.com', to: 'eea6f909d9fc5ae94f3b@cloudmailin.net', subject: 'הצטרפות' }, plain: '' });
+await post({ headers: { from: 'avi2@example.com', to: 'abc123@cloudmailin.net', subject: 'הצטרפות' }, plain: '' });
 assert.equal(sent[0].reply_to, 'join@example.org');
 
 // ---- AMP: חלק AMP נשלח עם הטופס, ושליחה מתוך המייל ----

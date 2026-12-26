@@ -40,7 +40,7 @@ export async function onRequestPost({ request, env }) {
   const cc = addressOf(String(fd.get('cc') || ''));
   if (!cc) return formPage('<p class="bad">כתובת העותק אינה תקינה</p>');
   const origin = new URL(request.url).origin;
-  const rt = addressOf(env.JOIN_EMAIL_REPLY_TO || '') || '';
+  const rt = addressOf(env.JOIN_EMAIL_ADDRESS || '') || '';
   const { names, code } = await companyList(env, origin);
   const amp = await ampPart(env, origin, GOOGLE, names, code);
   if (!amp) return formPage('<p class="bad">חלק הטופס החי לא נוצר (חסר JOIN_EMAIL_SECRET או ש-JOIN_EMAIL_AMP כבוי)</p>');
