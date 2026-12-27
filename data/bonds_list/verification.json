@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "status": "ok",
  "datawise_date": "2026-12-25",
  "expected": 786,
@@ -8,6 +8,25 @@
  "missing_detail": [],
  "extra_in_maya": [],
  "limit": 23,
- "kept_no_terms": [],
+ "kept_no_terms": [
+  {
+   "security_id": 1224112,
+   "security_name": "ספנסר אגח ז",
+   "company": "ספנסר אקוויטי גרופ לימיטד",
+   "chp_number": "1838863"
+  },
+  {
+   "security_id": 1215243,
+   "security_name": "אמ.די.ג'י אגח ט",
+   "company": "אמ.די.ג'י. ריאל אסטייט גלובל לימיטד",
+   "chp_number": "1840550"
+  },
+  {
+   "security_id": 1218023,
+   "security_name": "אמ.די.ג'י אגח י",
+   "company": "אמ.די.ג'י. ריאל אסטייט גלובל לימיטד",
+   "chp_number": "1840550"
+  }
+ ],
  "dropped_no_terms": []
 }
