@@ -1,5 +1,34 @@
 {
  "items": {
+  "O1218940": {
+   "data": {
+    "begins_at": "2026-12-28T09:00:00",
+    "chp_number": "513639013",
+    "ends_at": "2026-12-28T16:00:00",
+    "interest": 5.52,
+    "is_new_company": false,
+    "is_variable_interest": false,
+    "issuer_id": 1894,
+    "issuer_name": "נאייקס",
+    "link_offer_report": "https://maya.tase.co.il/he/reports/1791534",
+    "offer_number": 1218940,
+    "offer_type": "ריבית",
+    "offering_type": "הצעה אחידה",
+    "price_per_unit": 1000,
+    "securities": [
+     {
+      "linkage_type": "ללא",
+      "maalot_rating": null,
+      "midroog_rating": null,
+      "security_id": null,
+      "security_name": "אגח ב",
+      "security_type": "אג\"ח קונצרני"
+     }
+    ]
+   },
+   "kind": "open",
+   "last_seen": "2026-12-28"
+  },
   "O1238526": {
    "data": {
     "begins_at": "2026-12-28T09:30:00",
@@ -510,37 +539,6 @@
    "kind": "upcoming",
    "last_seen": "2026-12-28"
   },
-  "U10513": {
-   "data": {
-    "chp_number": "513639013",
-    "company_name": "נאייקס",
-    "draft_no": 2,
-    "draft_title": null,
-    "id": 10513,
-    "is_new_company": false,
-    "link_presentation": null,
-    "link_prospectus": null,
-    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1790046",
-    "maya_report_id": 1790046,
-    "new_company_type": null,
-    "securities": [
-     {
-      "maalot_rating": null,
-      "midroog_rating": null,
-      "name": "",
-      "security_type": "אג\"ח"
-     },
-     {
-      "maalot_rating": null,
-      "midroog_rating": null,
-      "name": "",
-      "security_type": "אג\"ח"
-     }
-    ]
-   },
-   "kind": "upcoming",
-   "last_seen": "2026-12-28"
-  },
   "U10519": {
    "data": {
     "chp_number": "517122495",
@@ -605,6 +603,87 @@
     "maya_report_id": 1791538,
     "new_company_type": null,
     "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": "Aaa.il",
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-28"
+  },
+  "U10522": {
+   "data": {
+    "chp_number": "516202736",
+    "company_name": "פרופדו",
+    "draft_no": null,
+    "draft_title": null,
+    "id": 10522,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": null,
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1759931",
+    "maya_report_id": 1791494,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-28"
+  },
+  "U10523": {
+   "data": {
+    "chp_number": "517207239",
+    "company_name": "מיכל פקדונות",
+    "draft_no": 1,
+    "draft_title": "טיוטת דו\"ח הצעת מדף",
+    "id": 10523,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": "https://maya.tase.co.il/he/reports/1791571",
+    "link_trust_indenture": null,
+    "maya_report_id": 1791571,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": "Aaa.il",
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-28"
+  },
+  "U10524": {
+   "data": {
+    "chp_number": "513639013",
+    "company_name": "נאייקס",
+    "draft_no": 2,
+    "draft_title": null,
+    "id": 10524,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": null,
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1790046",
+    "maya_report_id": 1791534,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     },
      {
       "maalot_rating": null,
       "midroog_rating": null,
