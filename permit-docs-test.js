@@ -2850,15 +2850,15 @@
     if (!r) return;
     if (r.undecryptable) { alert("לא ניתן לערוך רשומה שלא פוענחה."); return; }
     overlay("pd-jedit", `<div class="pd-head"><b>${id ? "עריכת מצטרף: " + E(jName(r)) : "הוספת מצטרף ידנית"}</b></div>
-      <div style="padding:14px;display:grid;gap:8px" id="pd-jf" data-id="${E(id)}">
+      <div style="padding:14px;display:grid;gap:8px;overflow:auto;flex:1 1 auto;min-height:0" id="pd-jf" data-id="${E(id)}">
         ${JF.map(([k, l]) => `<label class="pd-sub">${l}<input class="pd-in" data-k="${k}" value="${E(r[k] || "")}" style="width:100%" ${k === "email" || k === "id_number" || k === "phone" ? 'dir="ltr"' : ""} autocomplete="off"></label><div class="pd-sub" data-e="${k}" style="color:#c0392b"></div>`).join("")}
         <label class="pd-sub">חברות שנבחרו<textarea class="pd-in" data-k="companies" rows="3" style="width:100%">${E(r.companies || "")}</textarea></label>
         <label class="pd-sub"><input type="checkbox" data-k="all" ${r.all ? "checked" : ""}> לבחירת כל החברות שנרשמו וירשמו בהמשך</label>
         <label class="pd-sub">שדות נוספים / הערות<textarea class="pd-in" data-k="extra" rows="2" style="width:100%">${E(r.extra || "")}</textarea></label>
         <label class="pd-sub">${id ? "תאריך ביטול (ריק = לא ביטל)" : "תאריך הרשמה (ריק = היום)"}<input class="pd-in" type="date" data-k="${id ? "cancelled_at" : "submitted_at"}" value="${E(((id ? r.cancelled_at : r.submitted_at) || "").slice(0, 10))}"></label>
         <div class="pd-sub" data-e="cancelled_at submitted_at" id="pd-jerr" style="color:#c0392b"></div>
-        <div style="display:flex;gap:8px;justify-content:flex-end"><button class="pd-btn" id="pd-jsave" onclick="PD._jSave()">שמירה</button><button class="pd-mini" onclick="PD._close('pd-jedit')">ביטול</button></div>
-      </div>`);
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex:none;padding:10px 14px;border-top:1px solid #e0ddd8"><button class="pd-btn primary" id="pd-jsave" onclick="PD._jSave()">שמירה</button><button class="pd-mini" onclick="PD._close('pd-jedit')">ביטול</button></div>`);
   }
   async function jSave() {
     const box = $("pd-jf"); if (!box) return;
@@ -2875,6 +2875,7 @@
       const errs = (e.data && e.data.errors) || null;
       if (errs) for (const [k, m] of Object.entries(errs)) { const t = box.querySelector(`[data-e~="${k}"]`) || $("pd-jerr"); if (t) t.textContent = m; }
       else { $("pd-jerr").textContent = e.message || "שגיאה"; }
+      [...box.querySelectorAll("[data-e]")].find(el => el.textContent)?.scrollIntoView({ block: "center" });          // הודעת השגיאה עלולה להיות מחוץ לחלק הנראה של הטופס
     }
   }
   function jDel(id) {
