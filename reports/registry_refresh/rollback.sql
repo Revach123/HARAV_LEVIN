@@ -1,0 +1,1 @@
+UPDATE businesses SET registry_status = '', registrar_name = 'רייק התחדשות בע"מ', biz_type = '' WHERE id = 'my7bgswiyvrs';
