@@ -308,27 +308,6 @@
    "chp_number": "514481233"
   },
   {
-   "id": 10523,
-   "maya_report_id": 1791571,
-   "company_name": "מיכל פקדונות",
-   "is_new_company": false,
-   "new_company_type": null,
-   "draft_no": 1,
-   "draft_title": "טיוטת דו\"ח הצעת מדף",
-   "link_prospectus": "https://maya.tase.co.il/he/reports/1791571",
-   "link_trust_indenture": null,
-   "link_presentation": null,
-   "securities": [
-    {
-     "security_type": "אג\"ח",
-     "name": "",
-     "maalot_rating": null,
-     "midroog_rating": "Aaa.il"
-    }
-   ],
-   "chp_number": "517207239"
-  },
-  {
    "id": 10424,
    "maya_report_id": 1780929,
    "company_name": "סלדן",
@@ -566,6 +545,31 @@
  ],
  "open": [
   {
+   "offer_number": 1250836,
+   "issuer_id": 2551,
+   "issuer_name": "מיכל פקדונות",
+   "is_new_company": false,
+   "begins_at": "2026-12-30T08:00:00",
+   "ends_at": "2026-12-30T15:30:00",
+   "offer_type": "ריבית",
+   "offering_type": "הצעה אחידה",
+   "interest": 3.15,
+   "is_variable_interest": false,
+   "price_per_unit": 1000,
+   "link_offer_report": "https://maya.tase.co.il/he/reports/1792226",
+   "securities": [
+    {
+     "security_id": null,
+     "security_name": "אג\"ח ח",
+     "security_type": "אג\"ח מובנות",
+     "linkage_type": "ללא",
+     "maalot_rating": null,
+     "midroog_rating": "Aaa.il"
+    }
+   ],
+   "chp_number": "517207239"
+  },
+  {
    "begins_at": "2026-12-28T09:00:00",
    "chp_number": "513639013",
    "ends_at": "2026-12-28T16:00:00",
@@ -710,7 +714,7 @@
    "chp_number": "517207239",
    "name": "מיכל פקדונות",
    "statuses": [
-    "הנפקה עתידית"
+    "בהנפקה"
    ]
   },
   {
