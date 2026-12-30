@@ -1,25 +1,19 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "status": "ok",
- "datawise_date": "2026-12-28",
- "expected": 788,
- "maya": 788,
+ "datawise_date": "2026-12-29",
+ "expected": 787,
+ "maya": 787,
  "missing_in_maya": [],
  "missing_detail": [],
  "extra_in_maya": [],
  "limit": 23,
  "kept_no_terms": [
   {
-   "security_id": 1181676,
-   "security_name": "מצלאוי-ס אג ז",
-   "company": "מצלאוי חברה לבנין בע\"מ",
-   "chp_number": "512726712"
-  },
-  {
-   "security_id": 1103084,
-   "security_name": "נתיביגז אגחא-רמ",
-   "company": "נתיבי הגז הטבעי לישראל בע\"מ",
-   "chp_number": "513436394"
+   "security_id": 1246347,
+   "security_name": "מיכל פק אגח ד",
+   "company": "מיכל פקדונות בע\"מ",
+   "chp_number": "517207239"
   }
  ],
  "dropped_no_terms": []
