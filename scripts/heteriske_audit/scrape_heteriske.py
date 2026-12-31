@@ -59,6 +59,26 @@ def detect_last_page(html: str) -> int:
     return max(nums) if nums else 1
 
 
+def card_links(soup):
+    """
+    קוד -> קישור "לצפיה בהיתר עסקה" מתוך הכרטיס של אותו עסק בלבד.
+    לא להצמיד קישורים לכרטיסים לפי סדר ההופעה: יש כרטיסים בלי קישור, והם מזיזים את כל הבאים אחריהם.
+    הכרטיס = האב הגדול ביותר של שורת הקוד שמכיל קוד אחד בלבד.
+    """
+    def codes_in(el):
+        return sum(1 for s in el.stripped_strings if CODE_RE.match(s))
+
+    links = {}
+    for node in soup.find_all(string=lambda s: s and CODE_RE.match(s.strip())):
+        card = node.parent
+        while card.parent is not None and codes_in(card.parent) == 1:
+            card = card.parent
+        link = next((a["href"] for a in card.find_all("a", href=True)
+                     if "לצפיה בהיתר עסקה" in a.get_text()), "")
+        links[CODE_RE.match(node.strip()).group(1)] = link
+    return links
+
+
 def parse_page(html: str):
     """
     מפרק עמוד יחיד לרשימת עסקים.
@@ -66,17 +86,12 @@ def parse_page(html: str):
     """
     soup = BeautifulSoup(html, "html.parser")
 
-    # כל קישורי "לצפיה בהיתר עסקה" בסדר הופעתם בדף - אלה קבצי ה-PDF/Drive
-    permit_links = [
-        a["href"] for a in soup.find_all("a", href=True)
-        if "לצפיה בהיתר עסקה" in a.get_text()
-    ]
+    links_by_code = card_links(soup)
 
     text = soup.get_text("\n")
     lines = [ln.strip() for ln in text.split("\n") if ln.strip()]
 
     businesses = []
-    link_idx = 0
     for i, line in enumerate(lines):
         m = CODE_RE.match(line)
         if not m:
@@ -90,8 +105,7 @@ def parse_page(html: str):
         if i + 3 < len(lines) and "לצפיה" not in lines[i + 3]:
             location = lines[i + 3]
 
-        link = permit_links[link_idx] if link_idx < len(permit_links) else ""
-        link_idx += 1
+        link = links_by_code.get(code, "")
 
         businesses.append({
             "code": code,
