@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "status": "ok",
- "datawise_date": "2026-12-29",
+ "datawise_date": "2026-12-30",
  "expected": 787,
  "maya": 787,
  "missing_in_maya": [],
@@ -10,10 +10,88 @@
  "limit": 23,
  "kept_no_terms": [
   {
-   "security_id": 1246347,
-   "security_name": "מיכל פק אגח ד",
-   "company": "מיכל פקדונות בע\"מ",
-   "chp_number": "517207239"
+   "security_id": 1193192,
+   "security_name": "דה לסר אגח ח",
+   "company": "דה לסר גרופ לימיטד",
+   "chp_number": "1427976"
+  },
+  {
+   "security_id": 1143379,
+   "security_name": "אוריין אגח ב",
+   "company": "אוריין ש.מ. בע\"מ",
+   "chp_number": "511068256"
+  },
+  {
+   "security_id": 1161769,
+   "security_name": "ירושליםהנ אגחטו",
+   "company": "ירושלים מימון והנפקות (2005) בע\"מ",
+   "chp_number": "513682146"
+  },
+  {
+   "security_id": 1183623,
+   "security_name": "פרשקובסקי אגחיד",
+   "company": "פרשקובסקי השקעות ובניין בע\"מ",
+   "chp_number": "513817817"
+  },
+  {
+   "security_id": 1134048,
+   "security_name": "הראל הנפק אגח י",
+   "company": "הראל ביטוח מימון והנפקות בע\"מ",
+   "chp_number": "513834200"
+  },
+  {
+   "security_id": 1196542,
+   "security_name": "אב-גד אגח ב",
+   "company": "אב-גד החזקות בע\"מ",
+   "chp_number": "514091685"
+  },
+  {
+   "security_id": 1203504,
+   "security_name": "מגוריט אגח ו",
+   "company": "מגוריט ישראל בע\"מ",
+   "chp_number": "515434074"
+  },
+  {
+   "security_id": 1198175,
+   "security_name": "אנשי העיר אגח א",
+   "company": "אנשי העיר מקבוצת רוטשטיין  בע\"מ",
+   "chp_number": "515790855"
+  },
+  {
+   "security_id": 7150410,
+   "security_name": "אזורים אגח 13",
+   "company": "אזורים חברה להשקעות בפתוח ובבנין בעמ",
+   "chp_number": "520025990"
+  },
+  {
+   "security_id": 1204692,
+   "security_name": "מנרב אגח ה",
+   "company": "קבוצת מנרב  בע\"מ",
+   "chp_number": "520034505"
+  },
+  {
+   "security_id": 2380053,
+   "security_name": "ממן אגח ג",
+   "company": "ממן-מסופי מטען וניטול בע\"מ",
+   "chp_number": "520036435"
+  },
+  {
+   "security_id": 1172956,
+   "security_name": "אלומיי אג ד",
+   "company": "אלומיי קפיטל בע\"מ",
+   "chp_number": "520039868"
+  },
+  {
+   "security_id": 1162353,
+   "security_name": "קרדן נדלן אגח ד",
+   "company": "קרדן נדל\"ן יזום ופיתוח בע\"מ",
+   "chp_number": "520041005"
+  },
+  {
+   "security_id": 1138940,
+   "security_name": "סאמיט אגח ח",
+   "company": "סאמיט אחזקות נדל\"ן  בע\"מ",
+   "chp_number": "520043720"
   }
  ],
  "dropped_no_terms": []
