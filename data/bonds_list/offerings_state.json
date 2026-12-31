@@ -698,6 +698,56 @@
    },
    "kind": "upcoming",
    "last_seen": "2026-12-31"
+  },
+  "U10526": {
+   "data": {
+    "chp_number": "515434074",
+    "company_name": "מגוריט",
+    "draft_no": 1,
+    "draft_title": "טיוטת דו\"ח הצעת מדף",
+    "id": 10526,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": "https://maya.tase.co.il/he/reports/1793113",
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1793113",
+    "maya_report_id": 1793113,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": "A2.il",
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-31"
+  },
+  "U10527": {
+   "data": {
+    "chp_number": "512287517",
+    "company_name": "רותם שני",
+    "draft_no": null,
+    "draft_title": null,
+    "id": 10527,
+    "is_new_company": false,
+    "link_presentation": null,
+    "link_prospectus": null,
+    "link_trust_indenture": "https://maya.tase.co.il/he/reports/1793131",
+    "maya_report_id": 1793131,
+    "new_company_type": null,
+    "securities": [
+     {
+      "maalot_rating": null,
+      "midroog_rating": null,
+      "name": "",
+      "security_type": "אג\"ח"
+     }
+    ]
+   },
+   "kind": "upcoming",
+   "last_seen": "2026-12-31"
   }
  }
 }
