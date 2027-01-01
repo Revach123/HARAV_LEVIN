@@ -12,21 +12,21 @@
    "registrar_name": 29,
    "biz_type": 30
   },
-  "updated": "2026-12-31T09:54:02.556778Z",
+  "updated": "2027-01-01T10:13:40.468423Z",
   "source": "d1",
   "businesses": 1343,
   "numeric_chp": 1336,
   "found_in_registry": 1257,
   "found_ratio": 0.941,
   "failed_batches": 0,
-  "datawise_rows": 2265,
-  "datawise_date": "2026-12-30",
-  "bond_companies": 363,
+  "datawise_rows": 2247,
+  "datawise_date": "2026-12-31",
+  "bond_companies": 362,
   "changes": {
    "registrar_name": 0,
    "biz_type": 0,
-   "tase_has_agch": 0,
-   "registry_status": 0,
+   "tase_has_agch": 1,
+   "registry_status": 1,
    "has_agch_any": 0,
    "permits_category": 0,
    "notes": 0
@@ -41,16 +41,31 @@
   },
   "registry_status_counts": {
    "לא ידוע": 153,
-   "פעילה": 1139,
-   "מחוסלת/חיסול": 35,
+   "פעילה": 1138,
+   "מחוסלת/חיסול": 36,
    "בפירוק": 16
   },
   "readback_mismatches": 0,
   "mode": "applied",
-  "statements_applied": 0,
+  "statements_applied": 2,
   "problems": []
  },
- "changes": [],
+ "changes": [
+  {
+   "id": "mp64l5zbaen5",
+   "chp": "520036435",
+   "field": "tase_has_agch",
+   "old": "יש",
+   "new": "אין"
+  },
+  {
+   "id": "mp64lak9cmj5",
+   "chp": "513686154",
+   "field": "registry_status",
+   "old": "פעילה",
+   "new": "מחוסלת עקב מיזוג"
+  }
+ ],
  "not_found": [
   {
    "id": "mp64j1qp0r2p",
