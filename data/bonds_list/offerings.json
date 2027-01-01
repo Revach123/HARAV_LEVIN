@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "upcoming": [
   {
    "id": 10489,
@@ -566,60 +566,6 @@
  ],
  "open": [
   {
-   "begins_at": "2026-12-28T09:00:00",
-   "chp_number": "513639013",
-   "ends_at": "2026-12-28T16:00:00",
-   "interest": 5.52,
-   "is_new_company": false,
-   "is_variable_interest": false,
-   "issuer_id": 1894,
-   "issuer_name": "נאייקס",
-   "link_offer_report": "https://maya.tase.co.il/he/reports/1791534",
-   "offer_number": 1218940,
-   "offer_type": "ריבית",
-   "offering_type": "הצעה אחידה",
-   "price_per_unit": 1000,
-   "securities": [
-    {
-     "linkage_type": "ללא",
-     "maalot_rating": null,
-     "midroog_rating": null,
-     "security_id": null,
-     "security_name": "אגח ב",
-     "security_type": "אג\"ח קונצרני"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-12-28"
-  },
-  {
-   "begins_at": "2026-12-28T09:30:00",
-   "chp_number": "516214871",
-   "ends_at": "2026-12-28T17:30:00",
-   "interest": 4.74,
-   "is_new_company": false,
-   "is_variable_interest": false,
-   "issuer_id": 1978,
-   "issuer_name": "אלומה",
-   "link_offer_report": "https://maya.tase.co.il/he/reports/1791425",
-   "offer_number": 1238526,
-   "offer_type": "ריבית",
-   "offering_type": "הצעה אחידה",
-   "price_per_unit": 1000,
-   "securities": [
-    {
-     "linkage_type": "מדד",
-     "maalot_rating": null,
-     "midroog_rating": null,
-     "security_id": null,
-     "security_name": "אג\"ח ג'",
-     "security_type": "אג\"ח קונצרני"
-    }
-   ],
-   "carried": true,
-   "last_seen": "2026-12-28"
-  },
-  {
    "begins_at": "2026-12-30T08:00:00",
    "chp_number": "517207239",
    "ends_at": "2026-12-30T15:30:00",
@@ -694,8 +640,7 @@
    "chp_number": "513639013",
    "name": "נאייקס",
    "statuses": [
-    "הנפקה עתידית",
-    "בהנפקה"
+    "הנפקה עתידית"
    ]
   },
   {
@@ -724,13 +669,6 @@
    "name": "פרופדו",
    "statuses": [
     "הנפקה עתידית"
-   ]
-  },
-  {
-   "chp_number": "516214871",
-   "name": "אלומה",
-   "statuses": [
-    "בהנפקה"
    ]
   },
   {
