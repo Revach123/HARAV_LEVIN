@@ -1,13 +1,38 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "status": "ok",
- "datawise_date": "2026-12-31",
- "expected": 773,
- "maya": 773,
+ "datawise_date": "2027-01-01",
+ "expected": 775,
+ "maya": 775,
  "missing_in_maya": [],
  "missing_detail": [],
  "extra_in_maya": [],
  "limit": 23,
- "kept_no_terms": [],
+ "kept_no_terms": [
+  {
+   "security_id": 1197953,
+   "security_name": "מקס איט הת ד-רמ",
+   "company": "מקס איט פיננסים בע\"מ",
+   "chp_number": "512905423"
+  },
+  {
+   "security_id": 1225010,
+   "security_name": "מקס איט הת ו-רמ",
+   "company": "מקס איט פיננסים בע\"מ",
+   "chp_number": "512905423"
+  },
+  {
+   "security_id": 1251883,
+   "security_name": "מקס איט התח ד",
+   "company": "מקס איט פיננסים בע\"מ",
+   "chp_number": "512905423"
+  },
+  {
+   "security_id": 1251891,
+   "security_name": "מקס איט התח ו",
+   "company": "מקס איט פיננסים בע\"מ",
+   "chp_number": "512905423"
+  }
+ ],
  "dropped_no_terms": []
 }
